@@ -1,7 +1,7 @@
 "use client";
 import {useRef,useState,useEffect} from 'react';
 import {ArrowLeft,ArrowRight,RotateCw,ExternalLink,Monitor,Smartphone} from 'lucide-react';
-export default function LabBrowser({src,srcDoc,title='Application preview',frameRef,children}){
+export default function LabBrowser({src,srcDoc,title='Application preview',frameRef,children,srcDocSandbox='allow-scripts'}){
  const own=useRef(),frame=frameRef||own;
  const [address,setAddress]=useState(src||''),[entries,setEntries]=useState(src?[src]:[]),[index,setIndex]=useState(src?0:-1),[mobile,setMobile]=useState(false),[notice,setNotice]=useState('');
  useEffect(()=>{if(src){setEntries([src]);setIndex(0);setAddress(src);}else{setEntries([]);setIndex(-1);setAddress('');}},[src]);
@@ -18,6 +18,6 @@ export default function LabBrowser({src,srcDoc,title='Application preview',frame
    {current&&<a href={current} target="_blank" rel="noopener noreferrer" aria-label="Open application in a browser tab"><ExternalLink size={15}/></a>}
   </div>
   {notice&&<p role="status">{notice}</p>}
-  <div className="lab-browser-page">{src||srcDoc?<iframe ref={frame} title={title} src={srcDoc?undefined:current} srcDoc={srcDoc} sandbox={srcDoc?'allow-scripts':'allow-scripts allow-forms allow-same-origin'} allow="cross-origin-isolated"/>:children||<p>Run the app to view its page here.</p>}</div>
+  <div className="lab-browser-page">{src||srcDoc?<iframe ref={frame} title={title} src={srcDoc?undefined:current} srcDoc={srcDoc} sandbox={srcDoc?srcDocSandbox:'allow-scripts allow-forms allow-same-origin'} allow="cross-origin-isolated"/>:children||<p>Run the app to view its page here.</p>}</div>
  </div>;
 }

@@ -32,7 +32,9 @@ test("two-mission Level 1: own-account draft, stage gates, stale writes, atomic 
     const view=(await dayOneSnapshot(p,at(12))).records.find(r=>r.userId===p._id);assert.deepEqual(view.claimCheckDraft.answers,check);assert.equal(view.levelOne.claimCheckRequired,true);
     await assert.rejects(dayOneAction(p,"claim-check-draft",{...command,answers:{...check,finding:"another draft"}},at(12)),e=>e.status===409);
     command.draftVersion=1;
-    await assert.rejects(dayOneAction(p,"claim-check-submit",{...command,answers:{...check,source:"https://chatgpt.com/share/another-chat"}},at(13)));
+    await assert.rejects(dayOneAction(p,"claim-check-submit",{...command,answers:{...check,source:"https://chatgpt.com/share/another-chat"}},at(13)),e=>e.status===400&&e.field==="source"&&/independent HTTPS/.test(e.message));
+    await assert.rejects(dayOneAction(p,"claim-check-submit",{...command,answers:{...check,finding:"Too short"}},at(13)),e=>e.status===400&&e.field==="finding"&&/20 words/.test(e.message));
+    assert.deepEqual((await read()).data.claimCheckDraft.answers,check,"rejected submission preserves saved answers");
     await Promise.all([dayOneAction(p,"claim-check-submit",command,at(14)),dayOneAction(p,"claim-check-submit",command,at(14))]);
     record=await read();assert.equal(progress(record.data)[1].available,true);assert.equal(record.data.levelOne.automatic.completed,true);assert.equal(record.data.levelOne.automatic.stars,3);assert.equal((await models.User.findById(p._id).lean()).xp,150);assert.equal(await models.LevelOneReward.countDocuments({userId:p._id}),1);
     await dayOneAction(p,"claim-check-submit",command,at(100));assert.equal((await read()).data.levelOne.automatic.stars,3,"retry retains the original completion time");

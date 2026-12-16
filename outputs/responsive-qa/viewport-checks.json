@@ -1,0 +1,42 @@
+[
+  {
+    "answerColumns": "256px",
+    "headerBottom": 136,
+    "panelTop": 202,
+    "scrollWidth": 320,
+    "tabsTop": 146,
+    "width": 320
+  },
+  {
+    "answerColumns": "326.4px",
+    "headerBottom": 136,
+    "panelTop": 202,
+    "scrollWidth": 390,
+    "tabsTop": 146,
+    "width": 390
+  },
+  {
+    "answerColumns": "306.5px 35px 306.5px",
+    "headerBottom": 91,
+    "panelTop": 138,
+    "scrollWidth": 768,
+    "tabsTop": 100,
+    "width": 768
+  },
+  {
+    "answerColumns": "358.5px 35px 358.5px",
+    "headerBottom": 62,
+    "panelTop": 112,
+    "scrollWidth": 844,
+    "tabsTop": 66,
+    "width": 844
+  },
+  {
+    "answerColumns": "521.7px 35px 521.7px",
+    "headerBottom": 91,
+    "panelTop": 138,
+    "scrollWidth": 1280,
+    "tabsTop": 100,
+    "width": 1280
+  }
+]

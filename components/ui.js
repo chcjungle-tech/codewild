@@ -69,9 +69,12 @@ export function Modal({
         root.current.querySelectorAll(
           'button:not(:disabled),input,select,textarea,a[href],[tabindex="0"]',
         ),
-      ).filter((el) => el.getClientRects().length);
+      ).filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
     controls()[0]?.focus();
     function onKey(e) {
+      // Portrait entry hides the game and its portals without discarding drafts.
+      // A hidden dialog must not trap focus behind that entry screen.
+      if (!root.current.getClientRects().length || getComputedStyle(root.current).visibility === "hidden") return;
       // Only the top dialog handles keyboard input when a celebration overlays a level.
       if (
         Array.from(document.querySelectorAll('[aria-modal="true"]')).at(-1) !==

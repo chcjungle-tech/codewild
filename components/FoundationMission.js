@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "./WorkspaceLink";
 import {
   Play,
   Save,
@@ -475,7 +476,9 @@ export default function FoundationMission({
           action === "SAVE_REPAIR"
             ? "Progress saved."
             : action === "SUBMIT"
-              ? "Investigation accepted. Opening your next task…"
+              ? response.work.state === "ACCEPTED"
+                ? "Investigation accepted. Your completed task is saved."
+                : "Investigation submitted. Check the saved task status."
               : "Checks finished.",
         );
       } else {
@@ -542,6 +545,7 @@ export default function FoundationMission({
     }
     if (explanation.trim().length < 30) {
       showDebrief();
+      debriefRef.current?.focus();
       setNotice(
         "Tell us what you investigated and why the repair works before completing the task.",
       );
@@ -763,7 +767,12 @@ export default function FoundationMission({
           }
         />
       )}
-      {notice && !panel && (
+      {workspaceOnly && !staff && work.state === "ACCEPTED" && !panel && <section className="foundation-completion" aria-label="Task completion">
+        <h4>Task {work.taskNumber ?? work.taskIndex + 1} completed</h4>
+        <p>Your repair and explanation are saved. Open Objectives to choose your next assigned task or view team progress.</p>
+        <Link className="lab-tool lab-primary" href={`/gamer/objectives?level=${work.level}`}>View next objective</Link>
+      </section>}
+      {notice && !panel && !(workspaceOnly && work.state === "ACCEPTED") && (
         <p
           className="foundation-action-status"
           role="status"
@@ -1096,14 +1105,14 @@ export default function FoundationMission({
               checks: "Solution checks",
               restore: "Restore default code",
               lighter: "Use a lighter starter",
-              debrief: "Submit your investigation",
+              debrief: work.state === "ACCEPTED" ? "Task completed" : "Submit your investigation",
             }[panel]
           }
           onClose={() => {
             if (!operation) setPanel(null);
           }}
         >
-          {notice && (
+          {notice && !(workspaceOnly && work.state === "ACCEPTED") && (
             <p
               className="foundation-action-status"
               role="status"
@@ -1297,6 +1306,11 @@ export default function FoundationMission({
               {notice && <p role="status">{notice}</p>}
             </>
           )}
+          {panel === "debrief" && workspaceOnly && !staff && work.state === "ACCEPTED" && <section className="foundation-completion" aria-label="Task completion">
+            <h4>Task {work.taskNumber ?? work.taskIndex + 1} completed</h4>
+            <p>Your repair and explanation are saved. Open Objectives to choose your next assigned task or view team progress.</p>
+            <Link className="lab-tool lab-primary" href={`/gamer/objectives?level=${work.level}`}>View next objective</Link>
+          </section>}
           {panel === "debrief" && !readOnly && (
             <>
               <label>

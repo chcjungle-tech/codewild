@@ -34,7 +34,7 @@ export function WeekOneStarGuideContent({ day, result }) {
           [
             Clock3,
             "Transmit before time runs out",
-            "Meet the effort checks above and submit both missions within their own saved timers. Starting later levels does not restart an earlier timer.",
+            "Meet the effort checks above and submit both missions before the shared level deadline. Older attempts keep their original saved deadlines. Opening the second mission does not restart the timer.",
           ],
         ]
       : []),

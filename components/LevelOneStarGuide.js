@@ -57,7 +57,7 @@ export function LevelOneStarGuideContent({ record, now }) {
           [
             Send,
             "Beat your research deadline",
-            "Meet every objective above and submit your shared chat before the deadline.",
+            record?.levelOne?.claimCheckRequired ? "Meet every objective above and submit both your shared chat and Mission 2 claim check before the same saved deadline." : "Meet every objective above and submit your shared chat before the deadline.",
           ],
         ]
       : []),

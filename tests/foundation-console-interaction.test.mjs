@@ -143,6 +143,40 @@ test("Objectives retry and quit open the avatar and acknowledge before a stalled
 const button = (tree, name) =>
   find(tree, (node) => node.type === "button" && label(node) === name);
 
+test("HTML Run app opens the actual isolated screen without waiting for a Node provider", async () => {
+  const render = await componentHarness("components/FoundationRuntime.js");
+  const files = { "public/assignment.json": JSON.stringify({ kind: "html", file: "public/camp.html" }), "public/camp.html": '<h1>My actual draft</h1><input aria-label="Crew name">' };
+  const props = { files, level: 1 };
+  await button(render(props), "Run app").props.onClick();
+  let tree = render(props);
+  assert.match(label(tree), /Screen preview ready/);
+  const preview = find(tree, node => node.props?.title === "Private HTML\/CSS screen preview");
+  assert.match(preview.props.srcDoc, /My actual draft/);
+  assert.equal(preview.props.srcDocSandbox, "");
+  assert.equal(button(tree, "Test runtime").props.disabled, false);
+  button(tree, "Stop").props.onClick();
+  tree = render(props);
+  assert.equal(find(tree, node => node.props?.title === "Private HTML\/CSS screen preview"), null);
+});
+
+test("accepted Code Lab tasks show a saved completion and a next-objective action instead of waiting for automatic navigation", async () => {
+  const render = await componentHarness("components/FoundationMission.js");
+  const props = { work: { _id: "completed", userId: "own", level: 1, taskIndex: 0, state: "ACCEPTED", canWork: false, version: 2,
+    puzzle: { files: { "camp.js": "saved repair" }, requirements: [] }, result: { passed: true } },
+    workspaceOnly: true, staff: false, busy: false, player: { _id: "own" } };
+  let tree = render(props);
+  assert.match(label(tree), /Task 1 completed/);
+  assert.equal(button(tree, "Submit task"), null);
+  assert.equal(find(tree, node => node.props?.href === "/gamer/objectives?level=1").props.children, "View next objective");
+  render.state[6] = "debrief";
+  render.state[5] = "Investigation accepted. Opening your next task…";
+  tree = render(props);
+  assert.ok(find(tree, node => node.props?.title === "Task completed"));
+  assert.match(label(tree), /Your repair and explanation are saved/);
+  assert.doesNotMatch(label(tree), /Opening your next task/);
+  assert.ok(find(tree, node => node.props?.href === "/gamer/objectives?level=1"));
+});
+
 test("typing explanation notes during a check keeps the valid result and leaves the notes unsaved", async () => {
   const render = await componentHarness("components/FoundationMission.js");
   const files = { "camp.js": "const repair = 'kept';" };

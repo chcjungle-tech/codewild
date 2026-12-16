@@ -60,6 +60,7 @@ import PlayerProfile from "./PlayerProfile";
 import AttendancePrompt from "./AttendancePrompt";
 import StaffHelpInbox, { useStaffHelpInbox, StaffHelpButton, StaffHelpBanner } from "./StaffHelpInbox";
 import { attendanceArrivalKey } from "@/lib/attendance-arrival.js";
+import { uiPromptDismissed, dismissUiPrompt, clearUiPrompt } from "@/lib/player-ui-session.js";
 import { WorkspaceContext } from "./WorkspaceContext";
 import TeamCompletionAnnouncements from "./LevelCompletion";
 import TeamHandoffNotice from "./TeamHandoffNotice";
@@ -128,7 +129,7 @@ export default function Arena({
   useEffect(()=>setLeagueOpen(false),[user?._id]);
   const [attendanceOpen,setAttendanceOpen]=useState(false);
   const attendanceArrivals=useRef(new Set());
-  useEffect(()=>{attendanceArrivals.current.clear();setProfileOpen(false);setAttendanceOpen(false);},[user?._id]);
+  useEffect(()=>{attendanceArrivals.current.clear();setProfileOpen(false);setAttendanceOpen(false);setMobile(false);setCharacterPicker(false);setLauncher(false);setToast(null);},[user?._id]);
   useEffect(()=>setAttendanceOpen(false),[screen]);
   const offset = useRef(0),
     busy = useRef(null),
@@ -163,15 +164,19 @@ export default function Arena({
   const arrivalMode = playerMode && data?.story?.crashReady && !["notifications", "week-one-ask-mc"].includes(screen);
   const showEntryLoading = useGameEntryLoading(user?.mustChangePassword ? null : user?._id, Boolean(data), error);
   const arrivalKey=attendanceArrivalKey(data);
+  const avatarPromptKey=collegeStorageKey(`vow:avatar-dismissed:${user?._id}`);
+  const attendancePromptKey=arrivalKey ? collegeStorageKey(`vow:arrival-dismissed:${arrivalKey}`) : null;
+  const closeAvatar=()=>{if(!data?.story?.characterSelectionRequired)dismissUiPrompt(avatarPromptKey);setCharacterPicker(false);};
+  const closeAttendance=()=>{dismissUiPrompt(attendancePromptKey);setAttendanceOpen(false);};
   useEffect(()=>{
     if(!arrivalKey || showEntryLoading || launcher || characterPicker || profileOpen || user?.mustChangePassword)return;
     if(attendanceArrivals.current.has(arrivalKey))return;
     attendanceArrivals.current.add(arrivalKey);
-    setAttendanceOpen(true);
+    if(!uiPromptDismissed(attendancePromptKey))setAttendanceOpen(true);
   },[arrivalKey,showEntryLoading,launcher,characterPicker,profileOpen,user?.mustChangePassword]);
-  const clockTab=Boolean(playerMode && data?.playSession && data.playSession.attendanceRequired!==false && !showEntryLoading && !characterPicker && !profileOpen && !launcher && (attendanceOpen || (arrivalKey && !attendanceArrivals.current.has(arrivalKey))));
+  const clockTab=Boolean(playerMode && data?.playSession && data.playSession.attendanceRequired!==false && !showEntryLoading && !characterPicker && !profileOpen && !launcher && (attendanceOpen || (arrivalKey && !attendanceArrivals.current.has(arrivalKey) && !uiPromptDismissed(attendancePromptKey))));
   useEffect(()=>{
-    if(playerMode && (data?.story?.characterSelectionRequired || (data?.user && !data.user.avatar && !data.user.characterHidden))&&!flightMode&&!profileOpen&&!launcher)setCharacterPicker(true);
+    if(playerMode && (data?.story?.characterSelectionRequired || (data?.user && !data.user.avatar && !data.user.characterHidden && !uiPromptDismissed(avatarPromptKey)))&&!flightMode&&!profileOpen&&!launcher)setCharacterPicker(true);
   },[data?.user?._id,data?.user?.avatarVersion,data?.story?.characterSelectionRequired,playerMode,flightMode,profileOpen,launcher]);
   const playerNavigation = useRef(null);
   const playerNavigationTrigger = useRef(null);
@@ -532,6 +537,8 @@ export default function Arena({
 
       if (tenancy) { window.location.assign(college?.slug ? `/c/${college.slug}` : "/gamer/dashboard"); return; }
       setUser(null);
+      clearUiPrompt(avatarPromptKey);
+      clearUiPrompt(attendancePromptKey);
       stateSignature.current = null;
       setData(null);
       setError("");
@@ -741,6 +748,10 @@ export default function Arena({
                 </Link>
               );
             })}
+            {playerMode && data && !flightMode && <button type="button" className="nav-item" onClick={() => {
+              setMobile(false);
+              window.dispatchEvent(new Event("vow-monitor-open-crew"));
+            }}><Radio size={18} /><span>Your crew</span></button>}
           </nav>
           {playerMode && data && !flightMode && (
             <button
@@ -909,6 +920,7 @@ export default function Arena({
                   </span>
                 </button>
               )}
+              {playerMode && flightMode && <span className="flight-companion-slot" data-flight-companion-slot />}
             </div>
           </header>
           {error && (
@@ -921,7 +933,7 @@ export default function Arena({
           <main id="main-content" className="main-content" data-screen={clockTab?"clock-in":screen}>
             <StaffHelpBanner help={staffHelp} compact={screen!=="dashboard"}/>
             {staffHelp.enabled&&<div hidden={!staffHelp.open} inert={!staffHelp.open||undefined}><StaffHelpInbox key={helpScope} help={staffHelp}/></div>}
-            {clockTab && <AttendancePrompt key={data.user._id} data={data} act={act} now={clock} open close={()=>setAttendanceOpen(false)}/>}
+            {clockTab && <AttendancePrompt key={data.user._id} data={data} act={act} now={clock} open close={closeAttendance}/>}
             <div className="workspace-page-content" hidden={clockTab || staffHelp.open} inert={clockTab || staffHelp.open || undefined}>
               {data?.programme && (!playerMode || !["dashboard", "week-one-games"].includes(screen)) && <p className="field-brief" aria-label="Current programme"><strong>{programmeFlow(data).label}</strong><span>{programmeFlow(data).progression}</span></p>}
               {children}
@@ -948,7 +960,7 @@ export default function Arena({
           <CharacterPicker
             data={data}
             act={act}
-            close={() => setCharacterPicker(false)}
+            close={closeAvatar}
           />
         )}
         {profileOpen && data && <PlayerProfile data={data} close={()=>setProfileOpen(false)} onChooseCharacter={()=>{setProfileOpen(false);setCharacterPicker(true);}}/>}

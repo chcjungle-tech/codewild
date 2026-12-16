@@ -1,0 +1,17 @@
+{
+  "savedWorkbook": "D:\\Projects\\Jungle\\outputs\\day1-uat-20261212\\CODEWILD_Day_1_UAT_12_Dec_2026.xlsx",
+  "sheets": 7,
+  "cases": {
+    "CC checklist": 22,
+    "MC checklist": 16,
+    "Player checklist": 24
+  },
+  "total": 62,
+  "allCasesNotRun": true,
+  "savedSummary": "Not complete",
+  "freezePanes": "C6 on role checklists",
+  "styleCheck": "passed",
+  "formulaCheck": "passed",
+  "sourceReviewOnly": true,
+  "todayUatExecuted": false
+}

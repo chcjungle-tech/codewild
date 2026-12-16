@@ -64,7 +64,7 @@ test("the real map presents ten sequential full-stack levels and never leaks rep
     progress.map((l) => [l._id, l.state]),
   );
 });
-test("unfinished existing expeditions stay resumable while new and already-started full-stack games use the ten-level trail", () => {
+test("saved expeditions retain their trail while new and already-started full-stack games use the ten-level trail", () => {
   assert.equal(defaultPhaseTwoTrail({}), "academy");
   const ongoing = { alumniMap: [{ sprintId: "old", state: "ACTIVE" }] };
   assert.equal(defaultPhaseTwoTrail(ongoing), "legacy");
@@ -76,7 +76,8 @@ test("unfinished existing expeditions stay resumable while new and already-start
     defaultPhaseTwoTrail({
       alumniMap: [{ sprintId: "old", state: "CLEARED" }],
     }),
-    "academy",
+    "legacy",
+    "Completed sprint history remains on its saved programme rather than being reassigned",
   );
   assert.equal(
     defaultPhaseTwoTrail({ projectAttempts: [{ status: "ACTIVE" }] }),

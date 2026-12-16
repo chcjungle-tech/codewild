@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Eye,EyeOff,Maximize2,Minimize2,RotateCcw} from 'lucide-react';
 import {collegeStorageKey} from '@/lib/college-fetch.js';
 import {defaultLabLayout,normalizeLabLayout,labGeometry,resizeLabPair} from '@/lib/lab-layout.js';
+import LabFullscreenButton from './LabFullscreenButton';
 
 export default function LabWorkspace({children,panels,storageKey='code-lab',flatten=[]}){
  const root=useRef(),grid=useRef(),cleanup=useRef(),latest=useRef();
@@ -59,6 +60,7 @@ export default function LabWorkspace({children,panels,storageKey='code-lab',flat
     <button type="button" title={`Maximize ${panel.label}`} aria-label={maximized===panel.id?`Restore ${panel.label}`:`Maximize ${panel.label}`} onClick={()=>{setLayout(old=>({...old,hidden:old.hidden.filter(id=>id!==panel.id)}));setMaximized(maximized===panel.id?null:panel.id);}}>{maximized===panel.id?<Minimize2 size={14}/>:<Maximize2 size={14}/>}</button>
    </div>)}</div>
    <div className="lab-layout-options">
+    <LabFullscreenButton selector=".lab-workspace" label="Code Lab workspace" native={false} />
     <button type="button" onClick={()=>setLayout(old=>({...old,below:!old.below}))}>{layout.below?'Preview beside editor':'Preview below editor'}</button>
     <button type="button" aria-label="Decrease code font size" disabled={layout.fontSize<=12} onClick={()=>setLayout(old=>({...old,fontSize:old.fontSize-1}))}>A−</button><span>{layout.fontSize}px</span><button type="button" aria-label="Increase code font size" disabled={layout.fontSize>=22} onClick={()=>setLayout(old=>({...old,fontSize:old.fontSize+1}))}>A+</button>
     <button type="button" aria-label="Change code line spacing" onClick={()=>setLayout(old=>({...old,lineHeight:old.lineHeight>=2?1.5:Math.round((old.lineHeight+.1)*10)/10}))}>Lines {layout.lineHeight}</button>

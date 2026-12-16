@@ -1,7 +1,7 @@
 export default function TrophyConductRules() {
   return (
-    <details className="game-rule-disclosure">
-      <summary>Trophies, divisions and fair play</summary>
+    <section className="game-rule-disclosure">
+      <h3>Trophies, divisions and fair play</h3>
       <p>
         Trophies recognise completed, validated work. Deadlines, conduct
         violations, failed attempts, asking for help and energy recovery do not
@@ -20,6 +20,6 @@ export default function TrophyConductRules() {
         move your league or division down. Decisions retain their evidence,
         reviewer and audit trail.
       </p>
-    </details>
+    </section>
   );
 }

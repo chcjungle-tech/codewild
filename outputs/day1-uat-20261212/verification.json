@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "CC checklist": 22,
+    "MC checklist": 16,
+    "Player checklist": 24
+  },
+  "total": 62,
+  "allTestsInitially": "Not run",
+  "statusChangeAndBlockedTestsPassed": true,
+  "sourceCommit": "16a4f1c",
+  "appChanged": false,
+  "externalChecks": "BLOCKED",
+  "ends": {
+    "CC checklist": 28,
+    "MC checklist": 22,
+    "Player checklist": 30,
+    "Day 1 flow": 16,
+    "Rewards and exceptions": 24,
+    "Issue log": 26,
+    "Run guide": 32
+  }
+}

@@ -66,6 +66,22 @@
   z-index: 2;
   pointer-events: none;
 }
+/* The message and its replies share one scroll area. Limiting only the
+   speech bubble leaves the reply rows outside short landscape viewports. */
+.foundation-avatar-conversation > .team-handoff-chat {
+  min-height: 0;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  scrollbar-width: thin;
+  padding: 3px;
+}
+.foundation-avatar-conversation .foundation-conversation-bubble {
+  max-height: none;
+  overflow: visible;
+}
+.foundation-conversation-bubble > header > button { min-width: 44px; min-height: 44px; flex-shrink: 0; }
 .foundation-conversation-character {
   position: relative;
   display: flex;
@@ -330,7 +346,7 @@
     padding: 12px 14px;
   }
   .foundation-conversation-message p {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.65;
   }
   .foundation-conversation-message h4 {
@@ -340,6 +356,8 @@
     left: 12px;
     bottom: 12px;
   }
+  .foundation-avatar-conversation > .team-handoff-chat { max-height: calc(100dvh - 36px); }
+  .foundation-conversation-replies .lab-tool { min-height: 44px; font-size: 13px; }
 }
 @media (max-width: 420px) {
   .foundation-avatar-conversation {

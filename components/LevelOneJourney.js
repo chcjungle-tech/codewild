@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,6 +14,46 @@ import {
 } from "lucide-react";
 import useSavedWork, { flushPendingWork } from "./useSavedWork";
 import LevelOneResult from "./LevelOneResult";
+import LevelOneStarGuide from "./LevelOneStarGuide";
+import { claimCheckIssues, claimFindingWords } from "@/lib/first-discovery-check.js";
+import { submitClaimCheck } from "@/lib/claim-check-client.js";
+
+export function ClaimCheckBrief({ record, now }) {
+  const researchQuestion = record.researchAssignment?.question?.prompt ||
+    record.config?.genres?.find(genre => genre.id === record.genreId)?.question;
+  return <section className="claim-check-brief" aria-label="Mission 2 requirements">
+    <h4>Your Mission 2 question</h4>
+    <p>Which specific claim from your Mission 1 research should you trust? Check it against an independent source. Does the source support it, challenge it, or leave it uncertain? Explain what you found and why.</p>
+    {researchQuestion && <div><h4>Your original research question</h4><p>{researchQuestion}</p></div>}
+    <p>Choose a claim from your own submitted chat about that question. You are checking the evidence behind that claim; you do not need to investigate a new topic.</p>
+    <LevelOneStarGuide record={record} now={now} />
+    <p>Stars cover both missions together. Mission 2 uses the same timer and saved deadline as Mission 1.</p>
+    <h4>How to complete Mission 2</h4>
+    <ol>
+      <li>Copy one specific factual claim from your Mission 1 chat: 20–600 characters.</li>
+      <li>Read an independent source and paste its full https:// link. Use an article, official page or study, not another AI chat.</li>
+      <li>Choose Supported, Challenged or Still uncertain. Any of the three is valid when explained.</li>
+      <li>Write at least 20 words (up to 1,200 characters). Explain what the source says, how it compares with the claim, and what you would trust now.</li>
+      <li>Choose Complete the claim check. Wait for confirmation and your Level 1 result.</li>
+    </ol>
+    <section className="claim-check-example" aria-label="Complete example answer">
+      <h4>Complete example answer</h4>
+      <p>This fictional example shows the answer format. For your submission, choose a claim from your own Mission 1 chat, read a relevant source and write your own explanation.</p>
+      <p><strong>Example research question:</strong> How should a college portal protect students’ private records?</p>
+      <dl>
+        <dt>Claim</dt>
+        <dd>Once a person signs in to a college portal, they should be allowed to view every student’s private records.</dd>
+        <dt>Source link</dt>
+        <dd><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html</a></dd>
+        <dt>Verdict</dt>
+        <dd>Challenged</dd>
+        <dt>Explanation</dt>
+        <dd>I checked OWASP’s guidance on authorization. It explains that signing in establishes someone’s identity but does not give them permission to access every record. The application must check whether that person is allowed to access the requested information. Therefore, I would not trust the claim. A student should only see records they are authorized to view, and teachers should receive access according to their responsibilities.</dd>
+      </dl>
+      <p><strong>Why this is complete:</strong> it names a specific claim, gives an independent HTTPS source, selects a verdict and explains the evidence in more than 20 words. Three stars still depend on both missions and the shared deadline.</p>
+    </section>
+  </section>;
+}
 
 export function firstResearchReady(record) {
   const c = record.levelOne?.automatic?.checks;
@@ -30,6 +70,13 @@ export default function LevelOneJourney({
 }) {
   const [mission, setMission] = useState(null),
     [error, setError] = useState("");
+  const journey = useRef(null);
+  useEffect(() => {
+    // Mission cards can be clicked after scrolling. Start the next mission at
+    // its heading instead of retaining that unrelated scroll position.
+    const scroller = journey.current?.closest(".sky-mission");
+    if (scroller) scroller.scrollTop = 0;
+  }, [mission]);
   const researchReady = firstResearchReady(record),
     checkReady = Boolean(
       record.claimCheck?.at &&
@@ -47,6 +94,7 @@ export default function LevelOneJourney({
   };
   return (
     <section
+      ref={journey}
       className={`first-discovery-journey ${mission ? "has-mission" : ""}`}
       aria-label="Level 1 two-mission journey"
     >
@@ -94,8 +142,8 @@ export default function LevelOneJourney({
               <span>MISSION 02 / VERIFY</span>
               <h4>Check before you trust.</h4>
               <p>
-                Take one claim from your research. Check another source and
-                explain what you would trust.
+                Which claim from your research should you trust? Check it
+                against an independent source and explain your conclusion.
               </p>
               <strong>
                 {!researchReady ? (
@@ -147,6 +195,8 @@ export default function LevelOneJourney({
 }
 
 export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
+  const submitting = useRef(false);
+  const claimInput = useRef(null), resultPanel = useRef(null);
   const current = record.submissions.at(-1),
     draft = record.claimCheckDraft,
     initial =
@@ -186,34 +236,22 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
     }),
   });
   useEffect(() => work.syncVersion(draft?.revision || 0), [draft?.revision]);
+  useEffect(() => { if (done && !revising) resultPanel.current?.focus(); }, [done, revising]);
   const visible = answers;
-  const update = (key, value) => setAnswers((a) => ({ ...a, [key]: value }));
+  const issues = claimCheckIssues(answers);
+  const update = (key, value) => { setError(""); setAnswers((a) => ({ ...a, [key]: value })); };
   const submit = async () => {
-    if (busy || !open) return;
+    if (busy || submitting.current || !open || readOnly) return;
     setError("");
     try {
-      const pending = work.flush();
+      submitting.current = true;
       setBusy(true);
-      await pending;
-      if (
-        !(await act(
-          "day1/claim-check-submit",
-          {
-            ownerId: record.userId,
-            researchRevisionId: current?.id,
-            answers: visible,
-            draftVersion: work.getVersion(),
-          },
-          "Your claim check and Level 1 result are saved.",
-        ))
-      )
-        throw Error(
-          "Your check was not confirmed. Your notes are kept here; retry.",
-        );
+      await submitClaimCheck({ answers: visible, work, act, ownerId: record.userId, researchRevisionId: current?.id });
       setRevising(false);
     } catch (e) {
       setError(e.message);
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   };
@@ -238,10 +276,12 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
         setBusy(true);
         setError("");
         try {
-          if (!await act("day1/claim-check-start", { ownerId: record.userId, researchRevisionId: current?.id }, "Mission 2 started. Your energy is unchanged."))
+          if (!await act("day1/claim-check-start", { ownerId: record.userId, researchRevisionId: current?.id }, "Mission 2 started. Your energy is unchanged.", { throwOnError: true }))
             setError("Mission start was not confirmed. Try again or ask Help Desk for recovery.");
+        } catch (failure) { setError(failure.message);
         } finally { setBusy(false); }
       }}>{busy ? "Starting…" : "Start Mission 2"}</button>
+      <ClaimCheckBrief record={record} now={now} />
     </div>
   );
   return (
@@ -254,6 +294,7 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
             Pick one specific claim from your chat. Investigate it beyond the
             AI’s answer.
           </p>
+          {(!done || revising) && <button type="button" className="btn" onClick={() => claimInput.current?.focus()}>Go to answer fields</button>}
         </div>
         <img
           src="/images/pip/pip-thinking.webp"
@@ -273,19 +314,21 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
           min left
         </small>
       </header>
+      <ClaimCheckBrief record={record} now={now} />
+      {!open && <p role="status">This mission is currently read-only. Your saved notes remain available; ask MC or CC about reopening it.</p>}
       {error && (
         <p className="claim-error" role="alert">
           {error}
         </p>
       )}
-      {expired && !done && (
+      {expired && !done && open && (
         <p className="claim-error">
           Your research window has ended. You can still finish this check; a
           late completion does not earn the on-time star.
         </p>
       )}
       {done && !revising ? (
-        <div className="claim-check-result">
+        <div className="claim-check-result" ref={resultPanel} tabIndex={-1} aria-label="Saved claim-check result">
           <ShieldCheck size={45} />
           <h4>Your judgement is recorded.</h4>
           <p>{record.claimCheck.finding}</p>
@@ -309,6 +352,8 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
               <label htmlFor="claim-statement">What did the AI claim?</label>
               <textarea
                 id="claim-statement"
+                ref={claimInput}
+                aria-describedby="claim-statement-help"
                 data-pip-target="claim-check"
                 rows={2}
                 maxLength={600}
@@ -318,6 +363,7 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
                 onChange={(e) => update("claim", e.target.value)}
                 placeholder="Choose one specific statement from your research…"
               />
+              <small id="claim-statement-help">{visible.claim.trim().length}/600 characters; minimum 20.</small>
               {current?.url && (
                 <a href={current.url} target="_blank" rel="noopener noreferrer">
                   <ExternalLink size={13} /> Open your research chat
@@ -332,6 +378,7 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
               <label htmlFor="claim-source">Which source did you check?</label>
               <input
                 id="claim-source"
+                aria-describedby="claim-source-help"
                 type="url"
                 maxLength={2000}
                 value={visible.source}
@@ -340,7 +387,7 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
                 onChange={(e) => update("source", e.target.value)}
                 placeholder="https://… independent source"
               />
-              <p>
+              <p id="claim-source-help">
                 Read the source yourself. Another AI conversation is not an
                 independent check.
               </p>
@@ -378,6 +425,7 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
             </label>
             <textarea
               id="claim-finding"
+              aria-describedby="claim-finding-help"
               rows={2}
               maxLength={1200}
               value={visible.finding}
@@ -386,10 +434,11 @@ export function ClaimCheck({ record, act, now, open, onContinue, nextLevel }) {
               onChange={(e) => update("finding", e.target.value)}
               placeholder="Explain the check and your judgement in a few sentences (at least 20 words)…"
             />
-            <small>
-              “Still uncertain” is a valid conclusion when you explain why.
+            <small id="claim-finding-help">
+              {claimFindingWords(visible.finding)} words; minimum 20. {visible.finding.length}/1,200 characters. “Still uncertain” is valid when you explain why.
             </small>
           </section>
+          {Object.keys(issues).length > 0 && <section aria-label="Before you submit"><h4>Still needed before submission</h4><ul>{Object.entries(issues).map(([key,message])=><li key={key}>{message}</li>)}</ul></section>}
           <footer>
             <small role="status">
               {busy

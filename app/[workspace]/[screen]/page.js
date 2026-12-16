@@ -58,6 +58,7 @@ async function renderPage({ params, searchParams }, college) {
       screen={screen}
       objectives={objectives}
       objectiveLevel={query?.level}
+      objectivePhase={query?.phase}
     />
   );
 }

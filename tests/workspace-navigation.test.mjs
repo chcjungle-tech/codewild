@@ -69,3 +69,14 @@ test("legacy player presentation preserves existing identity, team, balances and
   assert.ok(!("weekOneEnergy" in data.user));
   assert.equal(user.weekOneEnergy, 5);
 });
+
+test("expedition players can revisit Phase 1 without replacing their Phase 2 navigation", () => {
+  const data = { story: { flight: false }, user: { role: "GAMER" } };
+  const nav = workspaceNavigation("GAMER", { data });
+  assert.equal(nav.filter(entry => entry[1] === "week-one-games").length, 1);
+  assert.equal(nav.find(entry => entry[1] === "week-one-games")[2], "Phase 1 · Flight levels");
+  assert.ok(nav.some(entry => entry[1] === "dashboard"));
+  assert.ok(nav.some(entry => entry[1] === "objectives"));
+  assert.ok(validProgrammeScreen("GAMER", "week-one-games"));
+  assert.ok(!workspaceNavigation("GAMER", { data: { story: { flight: true } } }).some(entry => entry[0] === "P1"));
+});

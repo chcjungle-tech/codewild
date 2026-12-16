@@ -12,6 +12,7 @@ import { reconcileLevelOne } from "../lib/level-one.js";
 import { reconcileFlightReward, flightLevelId } from "../lib/week-one-levels.js";
 import { beginRetryRewards, retryRewardTotals } from "../lib/retry-rewards.js";
 import { recoverMissionEnergy, missionRecoverySnapshot } from "../lib/mission-energy.js";
+import { playerStage } from "../lib/player-stage.js";
 
 test("retry rewards preserve trophies, grant a small best-star bonus and reduced XP exactly once",()=>{
   const level={history:[],creditedTrophies:25,creditedXp:125};
@@ -46,7 +47,17 @@ test("all five levels retry expired work transactionally, preserve evidence and 
       await models.WeekOneAttempt.create({_id:"attempt-"+day,cohortId:"alpha",userId:"p",day,activityId:days[day-1].content.activities[0].id,version:3,data:{activity:days[day-1].content.activities[0],startedAt:old,deadline:old,draft:{notes:"Saved unfinished draft"},submissions:[]}});
     }
     const getLevel=async day=>day===1?models.DayOneRecord.findById("alpha:p"):models.WeekOneLevel.findById(flightLevelId("alpha","p",day));
+    const released = { policy:"FIVE_LEVEL_COMPLETION", entries:{p:{teamId:"crew",releasedAt:now.toISOString()}}, releases:[{teams:[{id:"crew",members:["p"]}]}] };
+    // A released-stage checkpoint lets the same retry journey verify that
+    // revisiting old missions cannot undo team release or Phase 2 source.
+    await models.AcademyProject.create({_id:"phase-two-source",enrollmentId:"saved-enrollment",cohortId:"alpha",teamId:"crew",version:7,files:{"src/App.jsx":"saved Phase 2 work"}});
+    const savedProject = await models.AcademyProject.findById("phase-two-source").lean();
     for(const day of [1,2,3,4,5]){
+      if(day===3){
+        await models.WeekOneProgram.updateOne({_id:"alpha"},{$set:{"data.flightGraduation":released}});
+        await models.User.updateOne({_id:"p"},{$set:{teamId:"crew"}});
+        assert.equal((await playerStage(player)).stage,"EXPEDITION");
+      }
       await models.User.updateOne({_id:"p"},{$set:{energy:day===5?1:3}});
       const response=await Promise.all([programAction(player,"level-retry",{day,attempt:1},now),programAction(player,"level-retry",{day,attempt:1},now)]);
       assert.ok(response.some(value=>value.alreadyRetried));
@@ -83,6 +94,10 @@ test("all five levels retry expired work transactionally, preserve evidence and 
       assert.equal(settled.creditedXp,(day<=2?0:75*day)+Math.floor(125*day/4));
     }
     assert.equal(await models.Energy.countDocuments({eventKey:/^retry:/}),5);
+    assert.equal((await playerStage(player)).stage,"EXPEDITION","Phase 1 retries never move a released player back to flight");
+    assert.equal((await models.User.findById("p").lean()).teamId,"crew");
+    assert.deepEqual((await models.WeekOneProgram.findById("alpha").lean()).data.flightGraduation,released);
+    assert.deepEqual(await models.AcademyProject.findById("phase-two-source").lean(),savedProject,"Phase 2 source and version survive Phase 1 retries");
     assert.equal((await missionRecoverySnapshot(player)).cases.length,0,"refilling energy while lives remain does not open recovery");
     await models.User.updateOne({_id:"p"},{$set:{hp:1,energy:1}});
     await Promise.all([programAction(player,"level-retry",{day:5,attempt:2},now),programAction(player,"level-retry",{day:5,attempt:2},now)]);

@@ -1,0 +1,155 @@
+{
+  "workbook": "D:\\Projects\\Jungle\\outputs\\day1-uat-20261212\\CODEWILD_Day_1_UAT_12_Dec_2026.xlsx",
+  "expected": "Helvetica Neue",
+  "pass": true,
+  "checked": {
+    "titleRanges": 7,
+    "theme": 2,
+    "normal": 1,
+    "worksheets": 7,
+    "cells": 668
+  },
+  "titleRanges": {
+    "Run guide!B2:D2": {
+      "expectedColumns": 3,
+      "missing": [],
+      "extendsTo": []
+    },
+    "Day 1 flow!B2:H2": {
+      "expectedColumns": 7,
+      "missing": [],
+      "extendsTo": []
+    },
+    "CC checklist!B2:I2": {
+      "expectedColumns": 8,
+      "missing": [],
+      "extendsTo": []
+    },
+    "MC checklist!B2:I2": {
+      "expectedColumns": 8,
+      "missing": [],
+      "extendsTo": []
+    },
+    "Player checklist!B2:I2": {
+      "expectedColumns": 8,
+      "missing": [],
+      "extendsTo": []
+    },
+    "Rewards and exceptions!B2:E2": {
+      "expectedColumns": 4,
+      "missing": [],
+      "extendsTo": []
+    },
+    "Issue log!B2:J2": {
+      "expectedColumns": 9,
+      "missing": [],
+      "extendsTo": []
+    }
+  },
+  "gutters": {
+    "Run guide": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "Day 1 flow": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "CC checklist": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "MC checklist": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "Player checklist": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "Rewards and exceptions": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "Issue log": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    }
+  },
+  "resultBodies": {},
+  "periodHeaders": {},
+  "supportingLabels": {},
+  "neutralHeaders": [
+    "CC checklist!B5:I5",
+    "Day 1 flow!B5:H5",
+    "Issue log!B5:J5",
+    "MC checklist!B5:I5",
+    "Player checklist!B5:I5",
+    "Rewards and exceptions!B5:E5",
+    "Run guide!B5:D5"
+  ],
+  "centerValues": {
+    "Run guide!D29:D32": 4
+  },
+  "authoredProse": {},
+  "stackedText": {},
+  "decisionFontSizes": {
+    "Run guide": {
+      "bodySizePt": 10,
+      "checkedCells": 8
+    },
+    "Day 1 flow": {
+      "bodySizePt": 10,
+      "checkedCells": 10
+    },
+    "CC checklist": {
+      "bodySizePt": 10,
+      "checkedCells": 0
+    },
+    "MC checklist": {
+      "bodySizePt": 10,
+      "checkedCells": 0
+    },
+    "Player checklist": {
+      "bodySizePt": 10,
+      "checkedCells": 0
+    },
+    "Rewards and exceptions": {
+      "bodySizePt": 10,
+      "checkedCells": 0
+    },
+    "Issue log": {
+      "bodySizePt": 10,
+      "checkedCells": 0
+    }
+  },
+  "violations": {},
+  "examples": {},
+  "coverGeometry": {},
+  "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check.",
+  "printLayout": {
+    "pass": true,
+    "mismatchedParts": []
+  }
+}

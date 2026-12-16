@@ -1,5 +1,35 @@
 # Level 1: explore and verify
 
+## Mission 2 completion checklist
+
+The mission now shows its requirements before Start and beside the answer form:
+
+It also displays the explicit Mission 2 question, the player's original research
+question, and a complete fictional example with labelled Claim, Source link,
+Verdict and Explanation. The example uses OWASP's authorization guidance to
+challenge the idea that signing in grants access to all private student records.
+It stays visible without a dropdown and never fills or replaces the player's answers.
+
+1. Choose a specific claim from the submitted research, 20–600 characters.
+2. Read an independent source and supply its HTTPS URL, up to 2,000 characters.
+3. Choose Supported, Challenged or Still uncertain. All three are valid conclusions.
+4. Explain the source, comparison and judgement in at least 20 words, up to 1,200 characters.
+5. Complete the claim check and wait for its saved result.
+
+Live character/word counts and a missing-requirements list use the same validation
+rules as submission. Rejections display the actual reason in the mission and keep
+the answers. Submission validates first, waits for an acknowledged draft save and
+uses that save's version. Failed or duplicate submissions do not grant extra rewards.
+
+Stars belong to Level 1 as a whole, covering both missions. Complete relevant,
+readable research and the independent check for one star. Stronger research also
+needs three player messages, three AI responses, a comparison and an HTTPS source
+in the conversation. With both missions complete, that stronger research earns
+three stars on time or two outside the saved deadline. Mission 2 shares the original
+research timer. An independent-source URL alone does not replace the required
+source link inside the research chat. The star guide now explicitly names both
+submissions in its deadline requirement.
+
 New research-mode Level 1 attempts have two concepts:
 
 1. **Explore with AI.** Keep the existing genre/question reservation, acknowledgement, server timer and public-chat reading. Ask useful follow-up questions and compare evidence.

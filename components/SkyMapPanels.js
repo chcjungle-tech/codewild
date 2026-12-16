@@ -33,7 +33,7 @@ export default function SkyMapPanels({
 }) {
   if (!panel) return null;
   const prepared = Boolean(data.weekOneProgram?.days?.length);
-  const boarded = data.story.introComplete;
+  const boarded = !data.story?.flight || data.story.introComplete;
   const fly = (day) => {
     close();
     onFly(day);

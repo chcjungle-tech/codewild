@@ -28,6 +28,7 @@ import { foundationRuntimeFiles, needsRuntimeMarkup, runtimeSourceWarnings } fro
 import { foundationAppRuntimeFiles, foundationPreviewPath } from "@/lib/foundation-runtime-preview.js";
 import LabBrowser from './LabBrowser';
 import LabTerminalOutput from './LabTerminalOutput';
+import { foundationScreenPreview } from "@/lib/foundation-screen-preview.js";
 
 const stages = {
   idle: "Ready to investigate",
@@ -35,6 +36,7 @@ const stages = {
   installing: "Installing packages",
   starting: "Starting app",
   running: "App ready",
+  "screen-preview": "Screen preview ready",
   testing: "Running runtime tests",
   passed: "Runtime tests passed",
   failed: "Needs attention",
@@ -73,7 +75,8 @@ export default function FoundationRuntime({
     [failure, setFailure] = useState(null),
     [needsReconnect, setNeedsReconnect] = useState(false),
     [preview, setPreview] = useState(""),
-    [logsOpen, setLogsOpen] = useState(false);
+    [logsOpen, setLogsOpen] = useState(false),
+    [screenPreview, setScreenPreview] = useState("");
   const busy = ["preparing", "installing", "starting", "testing"].includes(
     stage,
   );
@@ -109,6 +112,7 @@ export default function FoundationRuntime({
     lock.current = false;
     setStage("stopped");
     setPreview("");
+    setScreenPreview("");
   }
   async function run(mode) {
     if (lock.current) return;
@@ -141,6 +145,7 @@ export default function FoundationRuntime({
     setLogsOpen(false);
     setLog("");
     setPreview("");
+    setScreenPreview("");
     lastFiles.current = files;
     lastSource.current = sourceLabel;
     try {
@@ -150,6 +155,14 @@ export default function FoundationRuntime({
       if (previous) {
         previous.kill();
         await wait(previous.exit);
+      }
+      const screen = mode === "app" ? foundationScreenPreview(files) : null;
+      if (screen) {
+        if (!current()) return;
+        setScreenPreview(screen);
+        update("screen-preview");
+        append("Rendered your assigned HTML/CSS in an isolated screen preview. Use Check solution to validate the task. Node.js tests are available separately through Test runtime.\n");
+        return;
       }
       if (!window.crossOriginIsolated) {
         setNeedsReconnect(true);
@@ -309,7 +322,7 @@ export default function FoundationRuntime({
         setError(result.message);
         setStage(result.kind === "code" ? "code-error" : "environment-error");
         setLogsOpen(result.kind !== "code");
-        if (["STARTUP_TIMEOUT", "STARTUP_CANCELLED"].includes(cause.code)) releaseRuntime();
+        if (["STARTUP_TIMEOUT", "STARTUP_CANCELLED"].includes(cause.code)) { releaseRuntime(); setNeedsReconnect(true); }
       }
     } finally {
       if (current()) {
@@ -334,14 +347,14 @@ export default function FoundationRuntime({
         <span className="foundation-runtime-status" role="status">
           {busy ? (
             <LoaderCircle className="lab-spin" size={14} />
-          ) : stage === "running" || stage === "passed" ? (
+          ) : stage === "running" || stage === "screen-preview" || stage === "passed" ? (
             <CheckCircle2 size={14} />
           ) : null}
           {stages[stage]}
         </span>
       </header>
       <p className="foundation-output-source">
-        {lastSource.current || sourceLabel} · isolated browser runner
+        {lastSource.current || sourceLabel} · {screenPreview ? "isolated HTML/CSS screen preview" : "isolated browser runner"}
       </p>
       {toolbar}
       <div className="foundation-runtime-tools">
@@ -351,7 +364,7 @@ export default function FoundationRuntime({
           onClick={() => run("app")}
         >
           <Play size={15} />
-          {preview ? "Run again" : "Run app"}
+          {preview || screenPreview ? "Run again" : "Run app"}
         </button>
         <button
           className="lab-tool"
@@ -362,7 +375,7 @@ export default function FoundationRuntime({
           <FlaskConical size={15} />
           Test runtime
         </button>
-        {(busy || stage === "running") && (
+        {(busy || stage === "running" || stage === "screen-preview") && (
           <button className="lab-tool" onClick={stop}>
             <Square size={14} />
             Stop
@@ -399,7 +412,7 @@ export default function FoundationRuntime({
           Code changed. Run again to update this output.
         </p>
       )}
-      {preview ? (
+      {screenPreview ? <LabBrowser title="Private HTML/CSS screen preview" srcDoc={screenPreview} srcDocSandbox="" /> : preview ? (
         <LabBrowser
           title="Private running full-stack application"
           src={preview}

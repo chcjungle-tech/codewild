@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {claimCheckAnswers,completedClaimCheck} from "../lib/first-discovery-check.js";
+import {claimCheckAnswers,completedClaimCheck,claimCheckIssues,claimFindingWords} from "../lib/first-discovery-check.js";
 import {scoreLevelOne} from "../lib/level-one-rules.js";
 import {conversation} from "./level-one-rules.test.mjs";
 import {build} from "esbuild";
@@ -8,10 +8,37 @@ import {createRequire} from "node:module";
 import {resolve} from "node:path";
 import React from "react";
 import {renderToStaticMarkup} from "react-dom/server";
+import {submitClaimCheck} from "../lib/claim-check-client.js";
 export const check={claim:"The AI claims electric vehicles always cost less to run than petrol vehicles.",source:"https://example.org/transport-study",verdict:"UNCERTAIN",finding:"I compared the running costs in the source with the AI claim. The estimates depend on electricity prices, driving distance and maintenance, so I would not trust the word always."};
 test("the claim check accepts justified uncertainty and rejects AI links, invented verdicts and empty explanations",()=>{
   assert.deepEqual(claimCheckAnswers(check,true),check);
   for(const extra of [{source:"https://chatgpt.com/share/again"},{source:"javascript:alert(1)"},{source:"https://reader:secret@example.org"},{verdict:"TRUE"},{finding:"It is correct"},{claim:"Cars"}])assert.throws(()=>claimCheckAnswers({...check,...extra},true));
+});
+test("claim-check feedback names every missing field and matches server acceptance",()=>{
+  assert.deepEqual(Object.keys(claimCheckIssues({})),["claim","source","verdict","finding"]);
+  assert.equal(claimFindingWords("one two three"),3);
+  for(const verdict of ["SUPPORTED","CHALLENGED","UNCERTAIN"]){
+    assert.deepEqual(claimCheckIssues({...check,verdict}),{});
+    assert.equal(claimCheckAnswers({...check,verdict},true).verdict,verdict);
+  }
+  assert.throws(()=>claimCheckAnswers({...check,finding:"Too short"},true),e=>e.status===400&&e.field==="finding"&&/20 words/.test(e.message));
+});
+test("claim-check submission validates first, uses the acknowledged draft version and preserves exact server errors",async()=>{
+  const calls=[];let version=2;
+  const work={flush:async(_,options)=>{assert.equal(options.force,true);calls.push("saved");version=3;},getVersion:()=>version};
+  const answers=structuredClone(check);
+  const act=async(route,body,message,options)=>{
+    calls.push("submitted");assert.equal(route,"day1/claim-check-submit");
+    assert.equal(body.draftVersion,3);assert.equal(body.ownerId,"p");assert.equal(body.researchRevisionId,"r");
+    assert.deepEqual(body.answers,check);assert.equal(options.throwOnError,true);return {success:true};
+  };
+  const args={answers,work,act,ownerId:"p",researchRevisionId:"r"};
+  await assert.rejects(submitClaimCheck({...args,answers:{...answers,finding:"short"}}),/20 words/);
+  assert.deepEqual(calls,[],"invalid input never autosaves or submits");
+  await submitClaimCheck(args);assert.deepEqual(calls,["saved","submitted"]);
+  const failure=Error("Your claim check changed in another tab. Reopen the saved check before editing.");
+  await assert.rejects(submitClaimCheck({...args,act:async()=>{throw failure;}}),e=>e===failure);
+  assert.deepEqual(answers,check,"submission failure never clears the editor's answers");
 });
 test("new Level 1 needs both concepts, binds the check to the research revision and preserves old results",()=>{
   const data={levelOne:{claimCheckRequired:true},config:{genres:[{id:"g",question:"Investigate research about Automobiles and show sources and reasoning."}]},genreId:"g",acknowledgedAt:"2026-11-02T03:30:00Z",startedAt:"2026-11-02T03:30:00Z",deadline:"2026-11-02T05:00:00Z"};
@@ -31,6 +58,38 @@ test("the first-level hub exposes two concepts with a locked second mission, and
   const hub=render(m.exports.default,{record,children:()=>React.createElement("p",null,"research"),now:new Date("2026-11-02T04:00Z"),open:true});
   assert.match(hub,/MISSION 01 \/ EXPLORE/);assert.match(hub,/MISSION 02 \/ VERIFY/);assert.match(hub,/Complete Mission 1 first/);assert.match(hub,/disabled/);
   record.levelOne.automatic={checks:{checkpoints:true,readable:true,related:true}};record.submissions=[{id:"r",url:"https://chatgpt.com/share/research"}];record.claimCheckDraft={answers:check,revision:3,researchRevisionId:"r"};
+  record.researchAssignment={question:{prompt:"How should a college portal protect private student records?"}};
   const form=render(m.exports.ClaimCheck,{record,now:new Date("2026-11-02T04:00Z"),open:true});
   assert.ok(form.includes(check.claim));assert.match(form,/aria-pressed="true"/);assert.match(form,/Still uncertain/);assert.match(form,/Saved check restored/);
+  assert.match(form,/How to complete Mission 2/);
+  assert.match(form,/Complete example answer/);
+  assert.match(form,/Example research question/);
+  assert.match(form,/<dt>Claim<\/dt>/);
+  assert.match(form,/Authorization_Cheat_Sheet\.html/);
+  assert.match(form,/<dt>Verdict<\/dt><dd>Challenged<\/dd>/);
+  assert.match(form,/<dt>Explanation<\/dt>/);
+  assert.match(form,/I checked OWASP/);
+  assert.match(form,/For your submission, choose a claim from your own Mission 1 chat/);
+  assert.match(form,/Your Mission 2 question/);
+  assert.match(form,/Which specific claim from your Mission 1 research should you trust/);
+  assert.match(form,/How should a college portal protect private student records/);
+  assert.match(form,/20–600 characters/);
+  assert.match(form,/aria-haspopup="dialog"/);
+  assert.match(form,/How to earn 3 stars/);
+  assert.match(form,/same timer/);
+  assert.match(form,/minimum 20/);
+  assert.doesNotMatch(form,/Still needed before submission/);
+  const empty=render(m.exports.ClaimCheck,{record:{...record,claimCheckDraft:undefined},now:new Date("2026-11-02T04:00Z"),open:true});
+  assert.match(empty,/Still needed before submission/);
+  assert.match(empty,/0 words; minimum 20/);
+  assert.match(empty, /id="claim-source"[^>]*value=""/);
+  const start=render(m.exports.ClaimCheck,{record:{...record,missionEnergy:{policy:"free-missions-v2"}},now:new Date("2026-11-02T04:00Z"),open:true});
+  assert.match(start,/Start Mission 2/);
+  assert.match(start,/How to complete Mission 2/);
+  assert.match(start,/How to earn 3 stars/);
+  assert.match(start,/aria-haspopup="dialog"/);
+  assert.match(start,/Your original research question/);
+  assert.match(start,/Complete example answer/);
+  const historical=render(m.exports.ClaimCheckBrief,{record:{config:{genres:[{id:"g",question:"The original historical question"}]},genreId:"g"}});
+  assert.match(historical,/The original historical question/);
 });

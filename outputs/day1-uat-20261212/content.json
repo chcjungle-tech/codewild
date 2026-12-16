@@ -1,0 +1,836 @@
+{
+  "counts": {
+    "CC checklist": 22,
+    "MC checklist": 16,
+    "Player checklist": 24
+  },
+  "total": 62,
+  "flow": [
+    [
+      1,
+      "Configure and release",
+      "Before players start",
+      "CC publishes rules, prepares and opens Day 1, publishes agenda.",
+      "MC checks roster, timings and instructions.",
+      "Player signs in to correct cohort and reads rules.",
+      "Day is OPEN and agenda visible."
+    ],
+    [
+      2,
+      "Check-in and SOD",
+      "At start, before research",
+      "CC confirms saved attendance policy and cutoffs.",
+      "MC checks missing check-ins/SOD and records factual observations.",
+      "Player checks in, saves SOD, reads and acknowledges agenda.",
+      "Saved receipts and acknowledgement; no duplicate rewards."
+    ],
+    [
+      3,
+      "Choose a genre",
+      "Before Start",
+      "CC has approved the released question set.",
+      "MC observes without giving the solution.",
+      "Player chooses a genre, reads question and acknowledges challenge.",
+      "Correct assigned question and acknowledgement retained."
+    ],
+    [
+      4,
+      "Research and independence",
+      "90 minutes from Start for new scheduled baseline",
+      "CC decides documented extensions only when justified.",
+      "MC provides access/submission help; observes without coaching answers.",
+      "Player begins timer, researches independently and checks claims.",
+      "Same question/deadline after refresh; independent evidence."
+    ],
+    [
+      5,
+      "Submit evidence",
+      "Before research deadline",
+      "CC opens current shared thread and verifies access.",
+      "MC follows up missing submissions and escalates access problems.",
+      "Player submits full shareable external AI thread; corrects before sealing.",
+      "Submitted latest revision accessible and attributable."
+    ],
+    [
+      6,
+      "Monitor and observe",
+      "Runs alongside Steps 2–9",
+      "CC monitors cohort and review gaps.",
+      "MC records SOD/EOD/acknowledgement/response evidence and reasons.",
+      "Player responds honestly and checks save status.",
+      "Operational evidence saved; private baseline stays CC-only."
+    ],
+    [
+      7,
+      "Question Hour",
+      "After each player seals and CC verifies; Quest must be open",
+      "CC prepares Week 1 groups, assigns MCs and releases Quest.",
+      "Assigned MC answers Help and judges competition questions.",
+      "Player seals final baseline, then submits private questions.",
+      "Gate respected; no minimum score; 2 competition slots/week."
+    ],
+    [
+      8,
+      "Award review and preparation",
+      "Before close: review only",
+      "CC checks earned trophies and prepares recognition evidence. Final Champion selection waits until Step 10.",
+      "MC provides evidence-backed recommendations.",
+      "Player reads rewards and ledger; no public Champion reveal expected today.",
+      "Trophies and /33 marks separate. No premature selection or reveal."
+    ],
+    [
+      9,
+      "EOD reflection",
+      "Before scheduled finish",
+      "CC checks missing reflections before closing.",
+      "MC reminds missing players and verifies saved EODs.",
+      "Player answers all four prompts and saves reflection.",
+      "Saved reflection and timestamp; timely reward +4."
+    ],
+    [
+      10,
+      "Assess and day close",
+      "Close at/after finish; assessment can remain pending",
+      "CC saves and approves private /33 ratings, closes Day 1, resolves submissions and selects private Champion when eligible.",
+      "MC hands over unresolved evidence, questions and UAT issues.",
+      "Player confirms saved work is retained and day is read-only.",
+      "No automatic removal. Public Champion release remains a later Week 1 action."
+    ]
+  ],
+  "rules": [
+    [
+      "Current Day 1 policy",
+      "Reward version day1-v1.2",
+      "Use the player’s saved version. Older v1.1 awards +4 for timely SOD instead of agenda. Never rewrite an old release to match this test.",
+      "Read saved reward version in Game Rules > Rewards and penalties > Day 1."
+    ],
+    [
+      "Check-in",
+      "+1 trophy",
+      "At/before saved clock cutoff. New setup describes start +30 minutes. Attendance grace/energy is separate.",
+      "Compare receipt, cutoff and ledger."
+    ],
+    [
+      "SOD",
+      "0 separate trophies",
+      "Save before research Start. This is still an operational preparation marker.",
+      "Do not report missing SOD payout as a defect on v1.2."
+    ],
+    [
+      "Agenda",
+      "+4 trophies",
+      "View and acknowledge between official start and start +30 clock minutes.",
+      "CC must publish promptly. Read alone is not acknowledgement."
+    ],
+    [
+      "Research acknowledgement",
+      "+5 / +2 / 0 trophies",
+      "Within 30 working minutes / more than 30 through 60 / later than 60.",
+      "Record availability and acknowledgement timestamps."
+    ],
+    [
+      "Research submission",
+      "+6 trophies",
+      "Qualifying on-time submission with current CC verification. Delayed CC review does not change submission time.",
+      "Draft alone is insufficient. Revisions retain history and need current verification."
+    ],
+    [
+      "EOD",
+      "+4 trophies",
+      "Saved by closing cutoff. Complete reflection, not just a local draft or spoken transcript.",
+      "Compare player and staff saved timestamps."
+    ],
+    [
+      "Operational total",
+      "20 trophies maximum",
+      "1 + 4 + 5 + 6 + 4. Quest, marks and other currencies are separate.",
+      "Do not expect 20 if a qualifying event was missed."
+    ],
+    [
+      "Private baseline",
+      "33 marks maximum",
+      "Current approved D05 replacement. Equal AI/human weighting under the saved rubric. Only CC assesses and approves.",
+      "Do not put private criterion ratings or participant conversations into a shared UAT issue log."
+    ],
+    [
+      "Research expiry",
+      "Reject new writes; keep saved work",
+      "New scheduled baseline: 90 minutes from Start, unchanged by refresh. CC-only audited extension.",
+      "Use spare test player for expiry. Do not change device clocks or an existing assigned deadline."
+    ],
+    [
+      "Late check-in energy",
+      "Saved configuration applies",
+      "Enabled shift policy may charge energy, with configured grace/base/cap/doubling. Workbook Week 1 no-energy statement conflicts with this.",
+      "CC must record agreed expectation. Mark disputed energy case Blocked and escalate instead of inventing a rule."
+    ],
+    [
+      "Question Quest gate",
+      "Submit + seal + CC access verification",
+      "Quest also must be released. No minimum score or completed marking requirement. Answers/coaching wait until sealing.",
+      "Sealing freezes baseline evidence. Resolve link corrections first."
+    ],
+    [
+      "Week 1 Quest points",
+      "ZERO 0, GOOD 10, STRONG 20, OUTSTANDING 30",
+      "Two competition slots/player/week; maximum 60. A submitted zero consumes a slot. Help earns no points and uses no slot.",
+      "Private group queue assigned by CC. MC judges with reason."
+    ],
+    [
+      "Champion selection",
+      "Private, after Day 1 close",
+      "Resolve every submitted baseline. Select highest approved candidate; document ties.",
+      "Step 8 is review/preparation. Selection completes after Step 10 close, not before."
+    ],
+    [
+      "Champion public release",
+      "Later Week 1 action",
+      "Requires later Week 1 closure, review/signoff/publication and saved earliest reveal conditions.",
+      "Not a required public announcement during today’s Day 1 test."
+    ],
+    [
+      "Low marks or missed work",
+      "Review and recovery, not automatic removal",
+      "No blanket automatic expulsion, zero mark or account deletion follows from low Day 1 marks.",
+      "Missing, inaccessible and unassessed work must be named, not silently treated as passed."
+    ],
+    [
+      "External tools",
+      "Blocked until access works",
+      "External AI login, sharing, network, email and hosted provider checks are not certified by this workbook.",
+      "Use approved access. Capture visible errors. Never paste passwords or tokens in evidence."
+    ],
+    [
+      "Programme mismatch",
+      "Stop and confirm route",
+      "Completion flight / Academy keep different policies. Enter Level 1 or Automatic progression may signal another route or attendance exemption.",
+      "CC confirms saved cohort settings. Record actual screen; do not force-convert an existing cohort."
+    ]
+  ],
+  "cc": [
+    [
+      "CC-01",
+      "1 Configure and release",
+      "Cohort and access\nWeek 1 & Recovery > Game Configuration > Advanced Day 1 schedule and research setup > Day 1 setup",
+      "Sign in as CC. Select the agreed UAT college and cohort. Confirm it is a scheduled six-week cohort, not completion flight or Academy.",
+      "Correct test roster and Day 1 setup are shown. Stop if Automatic level progression or a completion-only route is shown.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-02",
+      "1 Configure and release",
+      "Game Rules\nWeek 1 & Recovery > Rules & Audit",
+      "Before opening Day 1, publish the approved scheduled Game Rules. Ask the player and MC to read the same version.",
+      "Published version is visible to all three roles. Opening a scheduled day requires published rules.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-03",
+      "1 Configure and release",
+      "Schedule and research\nWeek 1 & Recovery > Game Configuration > Advanced Day 1 schedule and research setup > Day 1 setup",
+      "For a new test cohort set 12 Dec 2026, agreed start and finish, and confirm Asia/Kolkata. Review four genres/questions. Confirm a 90-minute baseline. Save draft.",
+      "Draft shows the agreed date, times and questions. Saving a draft does not let players start. Existing released cohorts keep their saved timing/questions.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-04",
+      "1 Configure and release",
+      "Prepare Day 1\nWeek 1 & Recovery > Game Configuration > Advanced Day 1 schedule and research setup > Day 1 setup",
+      "Review the questions and schedule, then click Prepare Day 1. If you change a prepared draft, use Prepare updated setup.",
+      "Prepared state is shown. The current draft must match the prepared version before opening. Preparation alone does not open the day.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-05",
+      "1 Configure and release",
+      "Open and agenda\nWeek 1 & Recovery > Command Centre > Mission release and schedule controls > Week 1 day release",
+      "Click Open Day 1. Enter the approved agenda and click Publish agenda to Announcements immediately.",
+      "Day 1 is OPEN. Players can check in and enter research. The same published agenda appears in Meeting Announcements.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-06",
+      "1 Configure and release",
+      "Release preservation\nWeek 1 & Recovery > Game Configuration > Advanced Day 1 schedule and research setup > Day 1 setup",
+      "After opening, inspect the schedule/questions. Revisit an existing test assignment without changing it.",
+      "Released controls are locked. Existing questions, deadlines, progress and results are retained. Do not reset or reassign players for this check.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-07",
+      "2 Check-in and SOD",
+      "Attendance policy\nWeek 1 & Recovery > Rules & Audit > Rewards and penalties > Attendance and penalties; Attendance",
+      "Record the saved shift, grace, late-charge setting and trophy cutoff in Run guide. Explain any Week 1 late-energy conflict before the timed test.",
+      "Check-in trophy eligibility and attendance energy are distinct. Missing or disputed settings are recorded as Blocked, not assumed to be zero or one.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-08",
+      "4 Research independence",
+      "Authorised support\nWeek 1 & Recovery > Command Centre > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Agree with MC that only access/submission support is allowed during the independent baseline. If a genuine extension is required, enter deadline and evidence in Extend the Day 1 research window.",
+      "Only CC grants the scheduled baseline extension, with a recorded reason. No answer coaching or silent timer reset. Use a spare test player for extension testing.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-09",
+      "5 Submit evidence",
+      "Verify current link\nWeek 1 & Recovery > Command Centre > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "After the player submits, open the full shared conversation. Select Accessible / verified and Save link verification with a factual note.",
+      "The current revision is verified. Qualifying on-time submission earns 6 trophies. Later staff review does not make on-time work late.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-10",
+      "5 Submit evidence",
+      "Inaccessible link exception\nWeek 1 & Recovery > Command Centre > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "With a spare test player, review a link you cannot open. Record Inaccessible / correction needed and a reason. Request correction before sealing.",
+      "The player sees a correction reason. An inaccessible link is not treated as verified. A revised link needs current verification and keeps previous revisions.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-11",
+      "6 Monitor and observe",
+      "Cohort oversight\nWeek 1 & Recovery > Command Centre > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Use the cohort search and Missing submission / Missing EOD / Review submissions filters. Open two different players.",
+      "Each record shows the correct player, timestamps, submitted link and review state. No player evidence is attributed to another person.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-12",
+      "6 Monitor and observe",
+      "Private baseline boundaries\nWeek 1 & Recovery > Command Centre > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Compare CC review with MC and player screens without sharing CC credentials.",
+      "Only CC sees private baseline marking controls and ranking. MC can review operational evidence without private scores. Players do not see private ratings or another player’s baseline.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-13",
+      "7 Question Hour",
+      "Prepare Week 1 Quest\nQuestion Quest > Week 1 (/centre-command/question-quest)",
+      "Confirm saved temporary research groups and assign the correct MC to every group. Click Prepare weekly Quest. Enter a release reason and click Release Quest.",
+      "Week 1 Quest is OPEN with intended groups/MCs. It does not create formal Week 2 teams or alter baseline assignments/deadlines.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-14",
+      "7 Question Hour",
+      "Baseline gate\nQuestion Quest > Week 1 (/centre-command/question-quest) and Week 1 & Recovery > Command Centre > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Ask the player to seal the final submitted baseline. Verify access to that current submission. Let the player retry Question Quest.",
+      "A submitted, sealed, currently CC-verified baseline can enter an open Quest. Baseline marking and a minimum score are not entry requirements.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-15",
+      "8 Award review",
+      "Operational rewards\nWeek 1 & Recovery > Command Centre > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review > Submission revisions and reward audit",
+      "Compare the player’s saved reward policy and earned items with Rewards and exceptions. Reopen the review without changing it.",
+      "Current policy maximum is 20 operational trophies. No duplicate reward appears. Trophies stay separate from the private baseline /33.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-16",
+      "8 Award review",
+      "Champion sequencing\nWeek 1 & Recovery > Final Results & Allocation > Day 1 champion > Research Champion",
+      "Before day close, inspect Champion eligibility. Do not announce a winner. If using a spare cohort, attempt selection with a documented reason.",
+      "Selection before Day 1 closes is blocked. Step 8 is preparation only. Final selection occurs after close and resolution of submitted baselines.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-17",
+      "9 EOD reflection",
+      "EOD completeness\nWeek 1 & Recovery > Command Centre > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Before finish time, ask MC for missing EODs. Review a saved player reflection and timestamp.",
+      "Reflection is attributed to the correct player. Timely EOD earns 4 trophies. A draft or unsaved voice transcript is not a submitted EOD.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-18",
+      "10 Assess and close",
+      "Private baseline /33\nWeek 1 & Recovery > Command Centre > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "For a verified submission, enter evidence-based External AI and Human ratings for each displayed criterion, add rationale and Save private baseline ratings. Then Approve private baseline.",
+      "Current approved baseline remains out of 33, using the saved rubric and equal AI/human weighting. Blank or out-of-range ratings must not be approved. No marks are invented.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-19",
+      "10 Assess and close",
+      "Day close\nWeek 1 & Recovery > Command Centre > Mission release and schedule controls > Week 1 day release",
+      "Before finish, confirm Close Day 1 is disabled. At/after finish and after EOD checks, click Close Day 1. Refresh player and MC screens.",
+      "Day 1 becomes CLOSED/read-only. Existing work and ledgers remain. Assessment reviews may remain pending and must be tracked. Day 2 is not automatically opened by this checklist.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-20",
+      "10 Assess and close",
+      "Private Champion selection\nWeek 1 & Recovery > Final Results & Allocation > Day 1 champion > Research Champion",
+      "After close, resolve every submitted baseline. Select a highest approved baseline candidate and save a reason. If tied, document CC’s selection.",
+      "Only eligible highest-approved candidates are accepted. The decision remains private. There is no automatic tie-break or public Day 1 winner announcement.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-21",
+      "10 Assess and close",
+      "Defer public Champion release\nWeek 1 & Recovery > Final Results & Allocation > Day 1 champion > Research Champion",
+      "Inspect the saved earliest-reveal information. Leave public release for the later Week 1 result-publication process.",
+      "Day 1 UAT does not require a public badge/prompt release. Release needs later Week 1 closure/signoff/publication conditions and the saved reveal time.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "CC-22",
+      "10 Assess and close",
+      "UAT disposition\nThis workbook > Issue log and Run guide",
+      "Review every Fail and Blocked row with MC. Record defect owners and retest outcomes. Sign off only the scope actually tested.",
+      "No Not run or Blocked test is claimed as passed. Provider checks remain Blocked until tested with approved access. Existing cohort history is retained.",
+      "Not run",
+      "",
+      ""
+    ]
+  ],
+  "mc": [
+    [
+      "MC-01",
+      "1 Configure and release",
+      "MC readiness\nWeek 1 & Recovery > Mission Control",
+      "Sign in with the assigned MC account. Confirm the agreed college, cohort, player roster, Day 1 status and published rules.",
+      "MC sees the correct cohort and current scheduled policy. MC has no authority to configure, open or close this scheduled day.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-02",
+      "2 Check-in and SOD",
+      "Morning attendance\nWeek 1 & Recovery > Mission Control > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Ask players to check in and save SOD before research Start. Search each test player in the overview and compare timestamps with the player screen.",
+      "Check-in and SOD are saved for the correct player. They are separate actions. SOD is an operational marker with no separate current-version trophy bonus.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-03",
+      "2 Check-in and SOD",
+      "Find the agenda\nWeek 1 & Recovery > Classes & Announcements",
+      "Confirm CC’s agenda is visible. Observe whether players independently find Meeting Announcements and acknowledge it. Record evidence without doing it for them.",
+      "Agenda acknowledgement is a separate action from SOD and check-in. Timely acknowledgement follows the saved policy.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-04",
+      "3 Choose a genre",
+      "Selection support\nWeek 1 & Recovery > Mission Control > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Ask the player to choose their genre and read the released question aloud in their own words. Check the same genre in the overview.",
+      "Assigned genre/question agrees across screens. Do not change questions or coach the solution. Existing bank-based cohorts retain their own selection flow.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-05",
+      "4 Research independence",
+      "Observe independent work\nWeek 1 & Recovery > Mission Control > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Observe a normal research attempt. Record factual preparation, acknowledgement and useful response evidence. Help only with access or submission mechanics.",
+      "The player owns the research and external AI conversation. Answers/coaching wait until the baseline is sealed. Do not infer behaviour merely from a trophy total.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-06",
+      "4 Research independence",
+      "Request extension\nWeek 1 & Recovery > Mission Control > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "If a player has a genuine blocker, record its time and evidence and ask CC for a decision. Do not edit the scheduled research window yourself.",
+      "MC cannot grant a scheduled baseline extension. CC’s approved extension and reason are visible when applied.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-07",
+      "5 Submit evidence",
+      "Submission follow-up\nWeek 1 & Recovery > Mission Control > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Use Missing submission and Review submissions filters. Confirm the shared thread was actually submitted, not just typed into a draft. Escalate link problems to CC.",
+      "Submitted evidence and latest revision are identifiable. CC performs scheduled usability verification. Drafts are not counted as submissions.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-08",
+      "6 Monitor and observe",
+      "Authorised marker review\nWeek 1 & Recovery > Mission Control > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review > Behaviour marker",
+      "Choose the observed marker and authorised decision. Add a factual reason and Save marker review. Reopen the record.",
+      "Operational review retains decision, actor and evidence. MC does not gain CC’s private assessment, baseline approval or Champion authority.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-09",
+      "6 Monitor and observe",
+      "Privacy boundary\nWeek 1 & Recovery > Mission Control > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "Inspect available review sections and ranking areas as MC. Do not use CC login for this check.",
+      "No private baseline ratings or CC-only baseline ranking is shown. Report any exposure as a critical defect.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-10",
+      "7 Question Hour",
+      "Assigned private queue\nQuestion Quest > Week 1 (/commander/question-quest)",
+      "Open Week 1 after CC releases Quest. Confirm the temporary groups assigned to you. Inspect a question from your assigned group.",
+      "Only assigned private questions are available. An unassigned MC must not gain another group’s private queue.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-11",
+      "7 Question Hour",
+      "Help versus competition\nQuestion Quest > Week 1 (/commander/question-quest)",
+      "Respond to one Help question after the player clears the baseline gate. Inspect its slot/point treatment against one competition question.",
+      "Help is separate from competition: it uses no competition slot and earns no Quest points.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-12",
+      "7 Question Hour",
+      "Judge question quality\nQuestion Quest > Week 1 (/commander/question-quest) > question card",
+      "For a competition question, choose ZERO, GOOD, STRONG or OUTSTANDING, enter supporting evidence/reason and Record judgement.",
+      "Week 1 points are 0 / 10 / 20 / 30 respectively. Judgement is saved against the correct question. A sincere zero can still be genuine participation.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-13",
+      "8 Award review",
+      "Evidence for recognition\nWeek 1 & Recovery > Research Showcase; Challenges & Rewards",
+      "Record factual observations and recommendations for CC. Ask the player to review their reward ledger. Do not publish a private baseline ranking or announce Research Champion.",
+      "Recommendations are distinct from final CC decisions. No made-up numerical bonus is promised for a named recognition.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-14",
+      "9 EOD reflection",
+      "Reflection follow-up\nWeek 1 & Recovery > Mission Control > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review > Missing EOD",
+      "Before finish time, identify missing reflections. Ask players to answer all EOD prompts and save. Verify saved status and time.",
+      "Players save their own reflections. Missing/late EOD does not earn the timely 4 trophies. Do not close the day on CC’s behalf.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-15",
+      "10 Assess and close",
+      "End-of-day handoff\nWeek 1 & Recovery > Mission Control and this workbook",
+      "Give CC a list of missing submissions, inaccessible links, observed markers, missing EODs, unresolved questions and UAT defects.",
+      "CC has a named follow-up for each unresolved item. Pending reviews are not described as passed or completed.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "MC-16",
+      "10 Assess and close",
+      "Read-only review\nWeek 1 & Recovery > Mission Control > Level 1 evidence and operational controls > Open Day 1 submissions, markers and reviews > Review",
+      "After CC closes Day 1, refresh the overview and inspect saved evidence.",
+      "Day status and saved work remain visible. MC cannot reopen/close the scheduled day or approve private baseline marks.",
+      "Not run",
+      "",
+      ""
+    ]
+  ],
+  "players": [
+    [
+      "P-01",
+      "1 Before release",
+      "Player access\nWeek 1 & Recovery > My Day",
+      "Sign in as the agreed test player before CC opens Day 1. Read the current day status.",
+      "Closed/not-yet-open research cannot start. Correct personal account and cohort are shown. Do not select a different programme to bypass the gate.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-02",
+      "2 Check-in and SOD",
+      "Check-in\nWeek 1 & Recovery > My Day > Daily camp check-in",
+      "After CC opens Day 1, click Check in at camp once. Record the saved timestamp. Refresh and inspect again.",
+      "A saved check-in receipt appears. On-time current Day 1 check-in earns 1 trophy, without duplication after refresh. Attendance energy uses the saved shift.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-03",
+      "2 Check-in and SOD",
+      "SOD\nWeek 1 & Recovery > My Day > Start-of-day reflection",
+      "Write your own focus for today and click Save SOD before beginning research. Refresh.",
+      "SOD text persists for your account. Current day1-v1.2 gives no separate SOD trophy bonus. Older saved versions must match their displayed policy.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-04",
+      "2 Check-in and SOD",
+      "Published agenda\nWeek 1 & Recovery > Meeting Announcements",
+      "Click Open the agenda, read it, then click I have read today's agenda within 30 minutes of official start. Refresh.",
+      "Acknowledgement persists and earns 4 trophies under the current Day 1 policy. Opening the page alone is not acknowledgement.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-05",
+      "3 Choose a genre",
+      "Released question\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission",
+      "Choose one of the four configured genres and click Choose genre. Read the question. If this retained release instead shows cards/question-lock controls, follow that displayed flow.",
+      "The selected genre and assigned question are shown. Do not expect new cohorts to use the older seven-card bank flow.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-06",
+      "3 Choose a genre",
+      "Challenge acknowledgement\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission",
+      "Click Acknowledge challenge and note the time since availability. Refresh.",
+      "Acknowledgement persists. Within 30 working minutes earns 5 trophies, more than 30 through 60 earns 2, and later earns none.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-07",
+      "4 Research independence",
+      "Begin baseline\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission",
+      "Check your SOD is saved, then click Begin 90-minute baseline on a new scheduled test release. Note the start and remaining time.",
+      "The timer starts once. An existing released cohort uses its saved duration. Do not change an old cohort just to make it show 90 minutes.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-08",
+      "4 Research independence",
+      "Timer persistence\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission",
+      "During research, note the timer, refresh once, then sign out/in if practical. Return to the same mission.",
+      "Assigned question, start and deadline persist. Refresh/re-login does not restart the allowance or change questions.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-09",
+      "4 Research independence",
+      "Independent evidence\nYour own external AI tool and Week 1 & Recovery > My Games > Individual discovery mission / Your discovery mission",
+      "Research independently in a fresh external AI conversation. Verify claims and record your own questions and checks. Ask MC only for access/submission help.",
+      "The eventual shared thread contains your actual investigation. No answer coaching before sealing. External tool access problems are recorded as Blocked.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-10",
+      "5 Submit evidence",
+      "Draft versus submission\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission > External AI conversation-thread URL",
+      "Create a share link for the full conversation. Paste it and wait for draft-save status. Refresh before submitting.",
+      "The saved draft restores for your account. A draft is not a submitted baseline and does not earn the submission reward.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-11",
+      "5 Submit evidence",
+      "Submit shared thread\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission",
+      "Before your timer expires, submit using Submit AI thread / Transmit research chat, as displayed. Open the saved link in another signed-out browser if permitted.",
+      "Submission confirmation, timestamp and verification state appear. CC can open the full thread without using your private login. If share access fails, report it.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-12",
+      "5 Submit evidence",
+      "Correct a link before sealing\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission",
+      "On a spare test player, submit an accessible revised link before deadline with a reason. Ask CC to verify the current revision.",
+      "Previous submission revisions remain. Current revision needs verification. Do not seal until the evidence is final.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-13",
+      "6 Monitor and observe",
+      "Respond to MC\nWeek 1 & Recovery > My Day or displayed Workplace communication section",
+      "Give a factual response when MC asks for a status or technical explanation. Save Record workplace response if that control is present.",
+      "Response belongs to you and retains its timestamp. MC can record authorised observations. There is no invented automatic response bonus.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-14",
+      "7 Question Hour",
+      "Seal final baseline\nQuestion Quest > Week 1 (/gamer/question-quest)",
+      "After final submission, click Seal submitted baseline. If your link still needs correction, stop and resolve it with CC first.",
+      "Sealing freezes the submitted independent evidence. Do not expect to edit the baseline after sealing. No minimum baseline score is required.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-15",
+      "7 Question Hour",
+      "Quest entry gate\nQuestion Quest > Week 1 (/gamer/question-quest)",
+      "Try access before sealing or CC verification using a spare player. Then return after sealing, current CC verification and Quest release.",
+      "Before prerequisites: baseline-pending explanation, no coaching/competition submission. After prerequisites: open Quest becomes available without waiting for marking.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-16",
+      "7 Question Hour",
+      "Private question\nQuestion Quest > Week 1 (/gamer/question-quest)",
+      "Submit one Help question and one Competition question using Submit privately. Note slots before and after.",
+      "Only your authorised private queue receives the text. Help leaves competition slots unchanged. Competition consumes one of two weekly slots.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-17",
+      "7 Question Hour",
+      "Two-slot limit\nQuestion Quest > Week 1 (/gamer/question-quest)",
+      "On a spare player, submit two competition questions, then try a third. Review your MC judgement.",
+      "Third weekly competition entry is blocked. A successfully submitted ZERO still consumes a slot. Failed requests do not consume slots. Week 1 grade points are 0/10/20/30.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-18",
+      "8 Award review",
+      "Reward guide and ledger\nWeek 1 & Recovery > Challenges & Rewards; Game Rules > Rewards and penalties",
+      "Open Day 1 reward rules and compare your actually earned items with the saved policy and ledger. Refresh once.",
+      "Current maximum is 20 trophies. SOD, marks /33 and Quest points are separate. Refresh does not duplicate trophies. Private Champion decision is not publicly announced today.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-19",
+      "9 EOD reflection",
+      "Four reflection prompts\nWeek 1 & Recovery > My Day > End-of-day reflection",
+      "Before finish time answer: what explored, what surprised you, what verified, and what to investigate differently. Complete each prompt and Save reflection. Refresh.",
+      "All submitted answers persist for you. Timely EOD earns 4 trophies. A draft is not a completed reflection.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-20",
+      "9 EOD reflection",
+      "Voice and text fallback\nWeek 1 & Recovery > My Day > End-of-day reflection",
+      "On a spare player, try Dictate reflection if available. Review/correct the transcript before saving. If microphone access is unavailable, use text.",
+      "Voice is not submitted merely by speaking. Text remains usable. Record browser/device permissions rather than treating unavailable speech as a lost research attempt.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-21",
+      "10 After close",
+      "Read-only evidence\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission and Week 1 & Recovery > My Day",
+      "After CC closes Day 1, refresh and try to change submitted evidence or add a late reflection on a spare player.",
+      "Closed day remains read-only with saved history retained. Do not bypass the restriction using another account or programme. No automatic expulsion for low marks.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-22",
+      "Exception: expiry",
+      "Research deadline\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission",
+      "Use a spare test player. Save a draft, let its actual baseline timer expire, then try saving/submitting. Record time and error.",
+      "New scheduled baseline writes stop after expiry. Saved work remains. Only a documented CC extension reopens an authorised research window.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-23",
+      "Exception: device",
+      "Phone or narrow screen\nWeek 1 & Recovery > My Day; Week 1 & Recovery > My Games > Individual discovery mission / Your discovery mission; Question Quest > Week 1 (/gamer/question-quest)",
+      "Repeat navigation on the actual test phone/browser. Check fields, buttons, timer and reward rules. Record device/browser.",
+      "Core steps remain readable and usable. Do not claim physical-device testing from a desktop-only run.",
+      "Not run",
+      "",
+      ""
+    ],
+    [
+      "P-24",
+      "Exception: session",
+      "Private drafts\nWeek 1 & Recovery > My Games > Individual discovery mission / Your discovery mission and Question Quest > Week 1 (/gamer/question-quest)",
+      "Save a draft on spare Player A, sign out, then sign in as spare Player B in the same browser.",
+      "Player B cannot see Player A’s saved draft, private question or baseline. Record any exposure immediately.",
+      "Not run",
+      "",
+      ""
+    ]
+  ]
+}

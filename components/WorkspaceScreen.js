@@ -75,7 +75,7 @@ export default function WorkspaceScreen(props) {
     </>
   );
 }
-function WorkspaceBody({ screen, objectives, objectiveLevel }) {
+function WorkspaceBody({ screen, objectives, objectiveLevel, objectivePhase }) {
   const { data, user, act, clock, notify, error, refresh } = useWorkspace();
   // These staff tools load their own scoped data and do not need the game snapshot.
   if (user && user.role !== "GAMER") {
@@ -115,8 +115,10 @@ function WorkspaceBody({ screen, objectives, objectiveLevel }) {
         !["week-one-ask-mc", "notifications"].includes(screen)))
   )
     return <SkyFlightMap data={data} act={act} now={clock} />;
-  if (data.story?.flight && screen === "week-one-games")
+  if (role === "GAMER" && screen === "week-one-games")
     return <SkyFlightMap data={data} act={act} now={clock} />;
+  if (screen === "objectives" && role === "GAMER" && objectivePhase === "1")
+    return <PlayerObjectives key={user._id} levels={objectives || []} initialLevel={objectiveLevel} />;
   if (screen === "before-you-board" && role === "GAMER" && !data.story?.flight)
     return <PhaseTwoFieldGuidePage key={user._id} data={data} />;
   if (screen === "objectives" && role === "GAMER" && !data.story?.flight)

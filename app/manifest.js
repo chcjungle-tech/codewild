@@ -6,7 +6,7 @@ export default function manifest() {
     description: brand.description,
     start_url: "/",
     display: "standalone",
-    orientation: "any",
+    orientation: "landscape",
     background_color: "#061b14",
     theme_color: "#102d20",
     icons: [192, 512].map((size) => ({

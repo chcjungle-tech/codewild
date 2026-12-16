@@ -133,18 +133,27 @@ async function harness(entry = "components/PlayerMonitorAgent.js") {
     mod.exports,
   );
   return {
-    render() {
+    render(screen = "ide") {
       cursor = 0;
       refCursor = 0;
       return mod.exports.default({
         user: { _id: "player", teamId: "team" },
-        screen: "ide",
+        screen,
       });
     },
     effects,
     state,
   };
 }
+
+test("working pages keep forms clear while the map shortcut and active sharing controls remain available", async () => {
+  const app = await harness();
+  assert.ok(button(app.render("dashboard"), "Crew"));
+  for (const screen of ["week-one-ask-mc", "daily-journal", "calendar", "notifications", "ide"])
+    assert.equal(button(app.render(screen), "Crew"), null);
+  app.state[4] = true;
+  assert.ok(button(app.render("week-one-ask-mc"), "Stop sharing"));
+});
 test("capture requires a player click, late capture is stopped after navigation, and no draft enters telemetry", async () => {
   const previous = {
     window: globalThis.window,

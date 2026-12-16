@@ -224,8 +224,8 @@ export default function TrophyLeague({ trophies = 0, compact = false }) {
               </li>
             ))}
           </ol>
-          <details className="game-rule-disclosure">
-            <summary>How promotion and demotion work</summary>
+          <section className="game-rule-disclosure">
+            <h3>How promotion and demotion work</h3>
             <p>
               Earn trophies from completed missions and approved work to advance
               through Division I, II and III, then enter the next league. Your
@@ -236,7 +236,7 @@ export default function TrophyLeague({ trophies = 0, compact = false }) {
               reset or daily decay. XP levels and staff-published assessment
               marks remain separate.
             </p>
-          </details>
+          </section>
           <TrophyConductRules />
           <Link className="btn" href="/gamer/week-one-ask-mc">
             Ask about a result correction

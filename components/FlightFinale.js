@@ -1,6 +1,6 @@
 "use client";
 import FlightLevelRetry from "./FlightLevelRetry";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Compass,
   Check,
@@ -46,6 +46,8 @@ export default function FlightFinale({
     [error, setError] = useState("");
   const activity = activities.find((a) => a.id === selected),
     record = p.attempts.find((r) => r.activityId === selected);
+  const scroller = useRef(null);
+  useEffect(() => { if (scroller.current) scroller.current.scrollTop = 0; }, [selected, record?._id]);
   const savedLevel = p.levelResults?.find(
     (r) => r.day === dayNumber && r.userId === data.user._id,
   );
@@ -155,7 +157,7 @@ export default function FlightFinale({
         </div>
       ) : (
         <>
-          <div className="finale-scroll">
+          <div className="finale-scroll" ref={scroller}>
             {dayNumber === 4 ? (
               <InvestigationDeck {...props} />
             ) : (

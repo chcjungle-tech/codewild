@@ -59,11 +59,13 @@ export default function PlayerMonitorAgent({ user, screen }) {
       setCrew(false);
       setBuild(true);
     };
+    const openCrew = () => { setBuild(false); setCrew(true); };
     for (const type of ["pointerdown", "keydown", "touchstart"])
       window.addEventListener(type, activity, { passive: true });
     window.addEventListener("vow-monitor-task", task);
     window.addEventListener("vow-monitor-help", help);
     window.addEventListener("vow-monitor-open-build", openBuild);
+    window.addEventListener("vow-monitor-open-crew", openCrew);
     async function tick() {
       const activeMedia = media.current;
       try {
@@ -101,6 +103,7 @@ export default function PlayerMonitorAgent({ user, screen }) {
       window.removeEventListener("vow-monitor-task", task);
       window.removeEventListener("vow-monitor-help", help);
       window.removeEventListener("vow-monitor-open-build", openBuild);
+      window.removeEventListener("vow-monitor-open-crew", openCrew);
       stop();
     };
   }, [user._id, user.teamId]);
@@ -214,8 +217,8 @@ export default function PlayerMonitorAgent({ user, screen }) {
   }
   return (
     <>
-      <div className="monitor-player-tools">
-        {screen !== "ide" && <button
+      {(screen === "dashboard" || sharing) && <div className="monitor-player-tools">
+        {screen === "dashboard" && <button
           type="button"
           className="lab-tool"
           onClick={() => setCrew(true)}
@@ -234,7 +237,7 @@ export default function PlayerMonitorAgent({ user, screen }) {
             </button>
           </span>
         )}
-      </div>
+      </div>}
       {!sharing && pulse?.session?.state === "REQUESTED" && (
         <section className="monitor-notice" aria-label="Screen-sharing request" role="status">
           <p>

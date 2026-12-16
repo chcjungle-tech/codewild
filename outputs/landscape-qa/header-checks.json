@@ -1,0 +1,331 @@
+[
+  {
+    "avatar": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 44,
+      "x": 12,
+      "y": 10
+    },
+    "controls": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 556,
+      "x": 314,
+      "y": 10
+    },
+    "height": 320,
+    "identity": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 245,
+      "x": 12,
+      "y": 10
+    },
+    "overflow": 0,
+    "profile": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 438,
+      "x": 402,
+      "y": 10
+    },
+    "trophies": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 398,
+      "x": 314,
+      "y": 10
+    },
+    "vitals": {
+      "bottom": 33,
+      "centerY": 28,
+      "right": 245,
+      "x": 151,
+      "y": 24
+    },
+    "width": 568
+  },
+  {
+    "avatar": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 44,
+      "x": 12,
+      "y": 10
+    },
+    "controls": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 655,
+      "x": 413,
+      "y": 10
+    },
+    "height": 375,
+    "identity": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 254,
+      "x": 12,
+      "y": 10
+    },
+    "overflow": 0,
+    "profile": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 537,
+      "x": 501,
+      "y": 10
+    },
+    "trophies": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 497,
+      "x": 413,
+      "y": 10
+    },
+    "vitals": {
+      "bottom": 33,
+      "centerY": 28,
+      "right": 254,
+      "x": 162,
+      "y": 24
+    },
+    "width": 667
+  },
+  {
+    "avatar": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 44,
+      "x": 12,
+      "y": 10
+    },
+    "controls": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 728,
+      "x": 486,
+      "y": 10
+    },
+    "height": 600,
+    "identity": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 322,
+      "x": 12,
+      "y": 10
+    },
+    "overflow": 0,
+    "profile": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 610,
+      "x": 574,
+      "y": 10
+    },
+    "trophies": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 570,
+      "x": 486,
+      "y": 10
+    },
+    "vitals": {
+      "bottom": 36,
+      "centerY": 28,
+      "right": 322,
+      "x": 162,
+      "y": 21
+    },
+    "width": 740
+  },
+  {
+    "avatar": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 44,
+      "x": 12,
+      "y": 10
+    },
+    "controls": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 832,
+      "x": 590,
+      "y": 10
+    },
+    "height": 464,
+    "identity": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 302,
+      "x": 12,
+      "y": 10
+    },
+    "overflow": 0,
+    "profile": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 714,
+      "x": 678,
+      "y": 10
+    },
+    "trophies": {
+      "bottom": 46,
+      "centerY": 28,
+      "right": 674,
+      "x": 590,
+      "y": 10
+    },
+    "vitals": {
+      "bottom": 34,
+      "centerY": 28,
+      "right": 302,
+      "x": 162,
+      "y": 22
+    },
+    "width": 844
+  },
+  {
+    "avatar": {
+      "bottom": 82,
+      "centerY": 46,
+      "right": 94,
+      "x": 22,
+      "y": 10
+    },
+    "controls": {
+      "bottom": 73,
+      "centerY": 46,
+      "right": 1002,
+      "x": 623,
+      "y": 18
+    },
+    "height": 768,
+    "identity": {
+      "bottom": 82,
+      "centerY": 46,
+      "right": 442,
+      "x": 22,
+      "y": 10
+    },
+    "overflow": 0,
+    "profile": {
+      "bottom": 62,
+      "centerY": 46,
+      "right": 883,
+      "x": 850,
+      "y": 29
+    },
+    "trophies": {
+      "bottom": 73,
+      "centerY": 46,
+      "right": 760,
+      "x": 623,
+      "y": 18
+    },
+    "vitals": {
+      "bottom": 81,
+      "centerY": 74,
+      "right": 442,
+      "x": 106,
+      "y": 66
+    },
+    "width": 1024
+  },
+  {
+    "avatar": {
+      "bottom": 82,
+      "centerY": 46,
+      "right": 94,
+      "x": 22,
+      "y": 10
+    },
+    "controls": {
+      "bottom": 73,
+      "centerY": 46,
+      "right": 1344,
+      "x": 965,
+      "y": 18
+    },
+    "height": 768,
+    "identity": {
+      "bottom": 82,
+      "centerY": 46,
+      "right": 442,
+      "x": 22,
+      "y": 10
+    },
+    "overflow": 0,
+    "profile": {
+      "bottom": 62,
+      "centerY": 46,
+      "right": 1225,
+      "x": 1192,
+      "y": 29
+    },
+    "trophies": {
+      "bottom": 73,
+      "centerY": 46,
+      "right": 1102,
+      "x": 965,
+      "y": 18
+    },
+    "vitals": {
+      "bottom": 81,
+      "centerY": 74,
+      "right": 442,
+      "x": 106,
+      "y": 66
+    },
+    "width": 1366
+  },
+  {
+    "avatar": {
+      "bottom": 82,
+      "centerY": 46,
+      "right": 94,
+      "x": 22,
+      "y": 10
+    },
+    "controls": {
+      "bottom": 73,
+      "centerY": 46,
+      "right": 1898,
+      "x": 1519,
+      "y": 18
+    },
+    "height": 1080,
+    "identity": {
+      "bottom": 82,
+      "centerY": 46,
+      "right": 442,
+      "x": 22,
+      "y": 10
+    },
+    "overflow": 0,
+    "profile": {
+      "bottom": 62,
+      "centerY": 46,
+      "right": 1779,
+      "x": 1746,
+      "y": 29
+    },
+    "trophies": {
+      "bottom": 73,
+      "centerY": 46,
+      "right": 1656,
+      "x": 1519,
+      "y": 18
+    },
+    "vitals": {
+      "bottom": 81,
+      "centerY": 74,
+      "right": 442,
+      "x": 106,
+      "y": 66
+    },
+    "width": 1920
+  }
+]

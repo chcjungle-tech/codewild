@@ -342,17 +342,18 @@ export default function SkyFlightMap({ data, act, now = new Date() }) {
         hidden={[1, 2, 3, 4, 5].includes(mission)}
       >
         <header className="sky-heading">
-          <ViewObjectivesLink level={mission || 1} ownerId={data.user._id} />
           <div>
             <span className="sky-eyebrow">CHAPTER 01 / THE FLIGHT</span>
-            <h1>Your flight</h1>
+            <h1>{data.story?.flight ? "Your flight" : "Phase 1 · Flight levels"}</h1>
+            {!data.story?.flight && <p>View your earlier work, continue an available mission or retry a level. Your Phase 2 crew and progress stay saved.</p>}
             <p>Choose a checkpoint. First attempts are free; retrying a level costs 1 energy.</p>
             {(data.user.hp === 0 || data.user.energy === 0) && (
               <p role="status">You can keep playing. <Link href="/gamer/week-one-ask-mc">Ask Help Desk</Link> to review your energy balance.</p>
             )}
           </div>
           <div className="sky-header-tools">
-            <ViewObjectivesLink level={selectedDay || 1} ownerId={data.user._id} />
+            {!data.story?.flight && <Link className="btn primary" href="/gamer/dashboard">Return to Phase 2</Link>}
+            <ViewObjectivesLink level={selectedDay || 1} ownerId={data.user._id} phase="1" />
             <button
               className="sky-progress"
               disabled={Boolean(travelling)}
@@ -648,7 +649,7 @@ export default function SkyFlightMap({ data, act, now = new Date() }) {
                 ))}
               </ol>
             )}
-            {!data.story.introComplete ? (
+            {data.story?.flight && !data.story.introComplete ? (
               <div className="sky-onboarding">
                 <Compass size={36} />
                 <h3>Welcome aboard, explorer.</h3>

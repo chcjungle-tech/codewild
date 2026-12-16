@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
-export default function LabFullscreenButton({ selector, label }) {
+export default function LabFullscreenButton({ selector, label, native = true }) {
   const button = useRef(),
     [active, setActive] = useState(false);
   const targetElement=()=>{const target=button.current?.closest(selector);return target?.dataset?.labFlatten==='true'?(target.querySelector('[data-lab-panel="editor"]')||target):target;};
@@ -47,6 +47,7 @@ export default function LabFullscreenButton({ selector, label }) {
         .querySelectorAll(".lab-expanded")
         .forEach((n) => n.classList.remove("lab-expanded"));
       try {
+        if (!native) throw Error("Use the in-page focus layout");
         if (!target.requestFullscreen) throw Error("Fullscreen unavailable");
         await target.requestFullscreen();
       } catch {

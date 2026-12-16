@@ -1,0 +1,220 @@
+/* Player layouts share a predictable HUD clearance. Keep these rules after
+   scene styles so older landscape offsets cannot override portrait layouts. */
+.sky-heading > div:not(.sky-header-tools) { min-width: 0; }
+.flight-companion-slot { position: relative; display: block; flex: 0 0 52px; width: 52px; height: 44px; pointer-events: auto; }
+.jungle-world .player-topbar .flight-companion-slot .flight-companion {
+  position: relative; inset: auto; width: 52px; height: 44px; z-index: 145;
+}
+.flight-companion-slot .flight-kiko-avatar { padding: 0; min-height: 44px; height: 44px; }
+.flight-companion-slot .flight-kiko-avatar img { width: 48px; height: 40px; }
+.flight-companion-slot .flight-kiko-avatar > span { display: none; }
+.flight-companion-slot .flight-kiko-message { top: calc(100% + 10px); bottom: auto; max-height: calc(100dvh - 88px); overflow-y: auto; }
+.game-rule-disclosure h3 { font-size: 18px; margin: 0 0 10px; }
+.jungle-world .modal > .panel-heading .icon-btn { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+.player-arena .workspace > .connection-error { position: absolute; top: 94px; left: 12px; right: 12px; z-index: 20; border-radius: 8px; padding: 10px 14px; }
+.player-arena .workspace:has(> .connection-error) .main-content:has(.empty) { padding-top: 164px !important; }
+.claim-evidence-pair { grid-template-columns: minmax(0, 1fr) 35px minmax(0, 1fr); }
+.claim-check-board { overflow: visible; overflow-wrap: anywhere; }
+.claim-check-board input, .claim-check-board textarea { scroll-margin-block: 24px; }
+.claim-check-board textarea { min-height: 120px; }
+.claim-check-board #claim-finding { min-height: 160px; }
+.claim-check-brief { max-width: 78ch; }
+.claim-check-board > footer { flex-wrap: wrap; }
+.first-discovery-journey:has(.claim-check-board),
+.first-discovery-journey:has(.discovery-mission-hub) { padding-bottom: 80px; }
+.flight-companion { bottom: max(12px, env(safe-area-inset-bottom)); }
+/* Keep the companion in its own bottom corner, below mission actions. */
+body:has(.is-mission-tab) .flight-companion { bottom: max(12px, env(safe-area-inset-bottom)); }
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .sky-journey .sky-heading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sky-heading p { max-width: 55ch; }
+  .sky-header-tools { flex-wrap: wrap; }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .jungle-world .player-arena .workspace > .player-topbar {
+    height: 136px;
+    min-height: 136px;
+    padding: 8px 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    background: #0a231df5;
+    align-items: start;
+  }
+  .player-topbar .topbar-right { gap: 4px; max-width: 126px; }
+  .player-topbar .topbar-right > button,
+  .player-topbar .topbar-right > a { min-width: 36px; min-height: 36px; }
+  .player-name-line > strong { overflow-wrap: anywhere; }
+  .player-experience { gap: 4px; }
+  .player-xp-bar { width: 50px; }
+  .sky-journey .sky-heading {
+    top: 148px; left: 16px; right: 16px;
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sky-heading h1 { font-size: 28px; margin: 5px 0; }
+  .sky-heading p { max-width: 42ch; font-size: 14px; line-height: 1.45; }
+  .sky-header-tools { flex-wrap: wrap; gap: 6px; }
+  .sky-header-tools a, .sky-header-tools button { min-height: 44px; font-size: 13px; }
+  .sky-journey .sky-flight-note { display: none; }
+  .sky-journey .sky-compass { display: none; }
+  .sky-journey .sky-mission-dock {
+    left: 16px; right: 16px; bottom: 148px; width: auto;
+    flex-wrap: wrap; text-align: left; padding: 14px;
+  }
+  .sky-mission-dock > div:nth-child(2) { flex-basis: 100%; }
+  .sky-mission-dock h2, .sky-mission-dock p { display: none; }
+  .sky-journey .sky-action-rail { bottom: 12px; }
+  .sky-action-rail > button span { font-size: 10px; }
+  .sky-journey .sky-side-arrow.map-scroll-left { left: 12px; }
+  .player-arena:has(.is-mission-tab) .map-nav-toggle:not(.is-open) {
+    top: 146px; left: 10px; width: 44px; height: 44px;
+  }
+  .flight-page-tabs { top: 146px; left: 60px; right: 12px; gap: 6px; }
+  .flight-page-tabs > button { min-width: 0; min-height: 44px; padding: 8px; font-size: 14px; }
+  .flight-page-tabs > #flight-discovery-tab { flex: 1; }
+  .flight-mission-tab-content,
+  .flight-mission-tab-content:has(.discovery-mission-hub),
+  .flight-mission-tab-content:has(.claim-check-board) { top: 202px; }
+  .discovery-mission-hub { width: 100%; padding: 20px 16px; }
+  .discovery-mission-hub h3 { font-size: 30px; }
+  .discovery-mission-hub > header p { font-size: 17px; }
+  .discovery-concept-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .discovery-concept-cards > button { padding: 22px; gap: 12px; }
+  .discovery-concept-cards h4 { font-size: 26px; }
+  .discovery-mission-hub > footer { flex-wrap: wrap; line-height: 1.5; }
+  .claim-check-board { width: calc(100% - 24px); padding: 18px; border-radius: 16px; }
+  .claim-check-board > header { flex-wrap: wrap; gap: 12px; }
+  .claim-check-board > header > div { min-width: 0; flex: 1 1 100%; }
+  .claim-check-board > header h3 { font-size: 28px; line-height: 1.2; }
+  .claim-check-board > header img { display: none; }
+  .claim-check-board > header p { font-size: 16px; }
+  .claim-check-board > header span,
+  .claim-evidence-pair section > span,
+  .claim-judgement > span { font-size: 11px; letter-spacing: .1em; }
+  .claim-check-brief { font-size: 16px; }
+  .claim-check-example { padding: 14px; }
+  .claim-evidence-pair, .claim-judgement > div { grid-template-columns: minmax(0, 1fr); }
+  .claim-bridge { display: none; }
+  .claim-evidence-pair section { padding: 16px; min-width: 0; }
+  .claim-evidence-pair label, .claim-judgement label { font-size: 20px; line-height: 1.35; }
+  .claim-check-board > footer { align-items: stretch; flex-direction: column; }
+  .claim-check-board .discovery-submit { width: 100%; min-height: 48px; }
+  .claim-check-result { padding: 18px 0; }
+  .claim-check-result > p { font-size: 17px; }
+  .discovery-back { min-height: 44px; margin: 4px 12px; }
+  .jungle-world .modal.star-guide-window { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .star-hunt-rewards { gap: 6px; }
+  .star-hunt-rewards button { min-width: 0; }
+  .flight-companion { width: 100px; right: 12px; bottom: 80px; }
+  .flight-kiko-avatar { min-height: 44px; padding: 4px 8px; }
+  .flight-kiko-avatar img { width: 42px; height: 36px; }
+  .flight-kiko-avatar small { display: none; }
+  .flight-kiko-message { max-height: calc(100dvh - 160px); overflow-y: auto; }
+  .jungle-world .star-guide-window .icon-btn { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .claim-check-board > header img { animation: none; }
+}
+@media (max-height: 540px) and (orientation: landscape), (max-width: 767px) and (orientation: landscape) {
+  /* Match the working-page theme specificity so its 68px minimum cannot
+     push a compact HUD below the mission clearance. */
+  body.jungle-world .arena.player-arena:not(.expedition-mode):not(.arrival-mode):not(.sky-map-mode) .workspace > .player-topbar {
+    min-height: 56px;
+    height: 56px;
+  }
+  body.jungle-world .player-arena.field-mode .expedition-heading {
+    min-height: 0;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  body.jungle-world .player-arena.field-mode .expedition-heading h1 { font-size: 26px; margin: 6px 0; }
+  body.jungle-world .player-arena.field-mode .expedition-heading p { margin: 6px 0; font-size: 14px; line-height: 1.5; }
+  .player-arena.field-mode .scene-instruction { margin-top: 6px; }
+  .player-arena.field-mode .field-brief { margin-block: 0 8px; padding-bottom: 6px; gap: 6px 12px; font-size: 11px; }
+  .player-arena.field-mode .field-brief a { min-height: 36px; padding-block: 6px; }
+  .player-arena.expedition-mode .game-map-heading { top: 70px; left: 76px; }
+  .player-arena.expedition-mode .game-map-heading h1 { font-size: 26px; }
+  .player-arena.expedition-mode .game-map-heading > span { font-size: 9px; }
+  .player-arena .lab-tool:has(> svg) { min-height: 44px; }
+  body:has(.jungle-game) .monitor-player-tools { left: 12px; right: auto; }
+  .camp-arrival { padding-top: 64px; min-height: 100dvh; }
+  .camp-arrival-heading { margin: 0 12px 10px; }
+  .camp-arrival-scene { min-height: 0; grid-template-columns: minmax(120px,.5fr) minmax(0,1.5fr); padding: 16px; gap: 18px; }
+  .camp-arrival-avatar img { height: 190px; }
+  .camp-arrival-dialogue { padding: 20px; }
+  .player-arena .workspace > .connection-error { top: 64px; }
+  .player-arena .workspace:has(> .connection-error) .main-content:has(.empty) { padding-top: 124px !important; }
+  .level-two-scene .l2-field-console { overflow-y: auto; }
+  .jungle-world .level-two-scene textarea.l2-evidence-input { min-height: 100px; flex-shrink: 0; }
+  .l2-field-console .l2-console-actions { flex-shrink: 0; padding-bottom: 6px; }
+  body.jungle-world .arena.player-arena .workspace > .player-topbar {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 56px; height: 56px; gap: 12px; padding: 4px 12px;
+    align-items: center;
+  }
+  .player-arena .player-topbar .player-identity { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; width: auto; min-width: 0; }
+  .player-arena .player-topbar .player-profile-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .player-arena .player-topbar .player-vitals { margin-top: 0; flex-wrap: nowrap; }
+  body.jungle-world .player-arena .player-topbar .player-profile-heading > .avatar { width: 32px; height: 36px; min-width: 32px; }
+  .player-arena .player-topbar .player-experience, .player-arena .player-topbar .player-name-line > span { display: none; }
+  .player-arena .player-name-line { min-width: 0; }
+  .player-arena .player-topbar .player-name-line strong { max-width: clamp(70px, 16vw, 140px); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player-arena .player-topbar .topbar-right { width: max-content; max-width: none; flex-wrap: nowrap; justify-self: end; gap: 4px; }
+  .player-arena .player-topbar .player-honours { display: flex; flex: 0 0 auto; padding: 0; border: 0; }
+  .player-arena .player-honours .player-streak-count, .player-arena .player-honours .player-team-name { display: none; }
+  .player-arena .player-honours .league-hud { min-width: 54px; width: auto; padding: 6px 8px; min-height: 36px; }
+  .player-arena .player-honours .league-hud > :first-child, .player-arena .league-hud strong { display: none; }
+  .player-arena .player-topbar .player-honours .league-hud small { display: flex; font-size: 11px; white-space: nowrap; }
+  .player-arena .player-topbar .icon-btn { min-width: 36px; width: 36px; height: 36px; }
+  .is-mission-tab .flight-page-tabs { top: 66px; }
+  .is-mission-tab .flight-page-tabs > button { min-height: 40px; }
+  .player-arena:has(.is-mission-tab) .map-nav-toggle:not(.is-open) { top: 66px; }
+  .flight-mission-tab-content,
+  .flight-mission-tab-content:has(.discovery-mission-hub),
+  .flight-mission-tab-content:has(.claim-check-board) { top: 112px; }
+  .sky-journey .sky-heading {
+    top: 70px; left: 76px; right: 12px; gap: 12px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .sky-heading .sky-eyebrow, .sky-heading p, .sky-flight-note, .sky-compass { display: none; }
+  .sky-heading h1 { font-size: 26px; margin: 0; }
+  .sky-header-tools { gap: 6px; }
+  .sky-header-tools button, .sky-header-tools a { min-height: 44px; padding: 8px 10px; }
+  .sky-journey .sky-mission-dock {
+    left: auto; right: 76px; bottom: 12px;
+    width: clamp(190px, calc(100% - 450px), 330px);
+    padding: 8px; border-radius: 12px;
+  }
+  .sky-mission-dock > div { display: none; }
+  .sky-mission-dock .sky-enter { width: 100%; min-height: 44px; padding: 10px; font-size: 15px; }
+  .sky-journey .sky-action-rail {
+    left: 12px; right: auto; bottom: 12px; transform: none;
+    width: min(350px, calc(100% - 300px)); max-width: none; gap: 4px; padding: 6px;
+  }
+  .sky-action-rail > button { flex: 1; min-width: 0; min-height: 44px; padding: 4px; }
+  .sky-action-rail > button span { font-size: 10px; }
+  .sky-journey .sky-station-ring { width: 64px; height: 64px; }
+  .sky-journey .sky-station-label { gap: 3px; padding: 7px 10px; }
+  .sky-station-label small { display: none; }
+  .sky-journey .sky-station-label strong { font-size: 17px; }
+  .sky-station > .sky-station-stars { position: absolute; top: -16px; left: 50%; transform: translateX(-50%) scale(.7); }
+  .flight-companion { width: 48px; right: 12px; bottom: 12px; }
+  .flight-kiko-avatar { min-height: 44px; padding: 0; }
+  .flight-kiko-avatar img { width: 46px; height: 40px; }
+  .flight-kiko-avatar > span { display: none; }
+  .flight-kiko-message { max-height: calc(100dvh - 88px); overflow-y: auto; }
+  .discovery-mission-hub { padding: 12px 24px; }
+  .discovery-mission-hub > header { margin-bottom: 18px; }
+  .discovery-concept-cards > button { min-height: 210px; }
+  .claim-check-board { width: min(1160px, calc(100% - 48px)); }
+  .claim-check-board > header h3 { font-size: 28px; }
+  .claim-check-locked > svg { display: none; }
+  .claim-check-locked > h3 { font-size: 26px; margin: 0 0 8px; }
+  .claim-check-board .discovery-submit { min-height: 44px; font-size: 16px; }
+  .claim-check-board input, .claim-check-board textarea { font-size: 16px; }
+  .claim-judgement button { min-height: 64px; }
+}

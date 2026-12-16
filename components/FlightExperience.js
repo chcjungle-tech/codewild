@@ -114,21 +114,20 @@ export default function FlightExperience({
     }
     let portal = document.body;
     function findTarget() {
-      const next =
-        Array.from(document.querySelectorAll('[aria-modal="true"]')).at(-1) ||
-        document.body;
-      portal = next;
+      const modal = document.querySelector('[aria-modal="true"]');
+      const next = modal ? null : document.querySelector('[data-flight-companion-slot]') || document.body;
+      portal = next || document.body;
       setTarget((old) => (old === next ? old : next));
     }
     const observer = new MutationObserver((records) => {
       if (
         !portal.isConnected ||
         records.some((record) =>
-          [...record.addedNodes].some(
+          [...record.addedNodes, ...record.removedNodes].some(
             (node) =>
               node.nodeType === 1 &&
-              (node.matches('[aria-modal="true"]') ||
-                node.querySelector('[aria-modal="true"]')),
+              (node.matches('[aria-modal="true"],[data-flight-companion-slot]') ||
+                node.querySelector('[aria-modal="true"],[data-flight-companion-slot]')),
           ),
         )
       )
@@ -163,7 +162,7 @@ export default function FlightExperience({
       window.removeEventListener("vow:flight-scene", scopeChange);
       window.removeEventListener("vow:flight-feedback", feedback);
     };
-  }, [scope, data.user._id]);
+  }, [scope, data.user._id, ready]);
   useEffect(() => {
     if (!connected || !ready) {
       baseline.current = true;

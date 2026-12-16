@@ -96,6 +96,7 @@ import "./team-repository.css";
 import { brand } from "@/lib/brand.js";
 import OrientationFrame from "@/components/OrientationFrame";
 import "./question-quest-mobile.css";
+import "./player-responsive.css";
 export const metadata = {
   title: brand.title,
   applicationName: brand.name,

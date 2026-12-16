@@ -1,0 +1,212 @@
+[
+  {
+    "headerControls": {
+      "bottom": 46,
+      "right": 556,
+      "x": 458,
+      "y": 10
+    },
+    "height": 320,
+    "help": {
+      "bottom": 308,
+      "right": 556,
+      "x": 508,
+      "y": 264
+    },
+    "identity": {
+      "bottom": 52,
+      "right": 258,
+      "x": 12,
+      "y": 4
+    },
+    "mapControls": {
+      "bottom": 308,
+      "right": 280,
+      "x": 12,
+      "y": 229
+    },
+    "missionAction": {
+      "bottom": 308,
+      "right": 492,
+      "x": 302,
+      "y": 244
+    },
+    "overflow": 0,
+    "width": 568
+  },
+  {
+    "headerControls": {
+      "bottom": 46,
+      "right": 655,
+      "x": 413,
+      "y": 10
+    },
+    "height": 375,
+    "help": {
+      "bottom": 363,
+      "right": 655,
+      "x": 607,
+      "y": 319
+    },
+    "identity": {
+      "bottom": 43,
+      "right": 244,
+      "x": 12,
+      "y": 13
+    },
+    "mapControls": {
+      "bottom": 363,
+      "right": 362,
+      "x": 12,
+      "y": 301
+    },
+    "missionAction": {
+      "bottom": 363,
+      "right": 591,
+      "x": 374,
+      "y": 299
+    },
+    "overflow": 0,
+    "width": 667
+  },
+  {
+    "headerControls": {
+      "bottom": 46,
+      "right": 832,
+      "x": 590,
+      "y": 10
+    },
+    "height": 390,
+    "help": {
+      "bottom": 378,
+      "right": 832,
+      "x": 784,
+      "y": 334
+    },
+    "identity": {
+      "bottom": 43,
+      "right": 292,
+      "x": 12,
+      "y": 13
+    },
+    "mapControls": {
+      "bottom": 378,
+      "right": 362,
+      "x": 12,
+      "y": 296
+    },
+    "missionAction": {
+      "bottom": 378,
+      "right": 768,
+      "x": 438,
+      "y": 314
+    },
+    "overflow": 0,
+    "width": 844
+  },
+  {
+    "headerControls": {
+      "bottom": 73,
+      "right": 1002,
+      "x": 623,
+      "y": 18
+    },
+    "height": 768,
+    "help": {
+      "bottom": 756,
+      "right": 1004,
+      "x": 862,
+      "y": 693
+    },
+    "identity": {
+      "bottom": 82,
+      "right": 442,
+      "x": 22,
+      "y": 10
+    },
+    "mapControls": {
+      "bottom": 756,
+      "right": 687,
+      "x": 337,
+      "y": 691
+    },
+    "missionAction": {
+      "bottom": 674,
+      "right": 1000,
+      "x": 570,
+      "y": 530
+    },
+    "overflow": 0,
+    "width": 1024
+  },
+  {
+    "headerControls": {
+      "bottom": 73,
+      "right": 1344,
+      "x": 965,
+      "y": 18
+    },
+    "height": 768,
+    "help": {
+      "bottom": 756,
+      "right": 1346,
+      "x": 1204,
+      "y": 693
+    },
+    "identity": {
+      "bottom": 82,
+      "right": 442,
+      "x": 22,
+      "y": 10
+    },
+    "mapControls": {
+      "bottom": 756,
+      "right": 858,
+      "x": 508,
+      "y": 691
+    },
+    "missionAction": {
+      "bottom": 674,
+      "right": 1342,
+      "x": 912,
+      "y": 530
+    },
+    "overflow": 0,
+    "width": 1366
+  },
+  {
+    "headerControls": {
+      "bottom": 73,
+      "right": 1898,
+      "x": 1519,
+      "y": 18
+    },
+    "height": 1080,
+    "help": {
+      "bottom": 1068,
+      "right": 1900,
+      "x": 1758,
+      "y": 1005
+    },
+    "identity": {
+      "bottom": 82,
+      "right": 442,
+      "x": 22,
+      "y": 10
+    },
+    "mapControls": {
+      "bottom": 1068,
+      "right": 1135,
+      "x": 785,
+      "y": 1003
+    },
+    "missionAction": {
+      "bottom": 986,
+      "right": 1896,
+      "x": 1466,
+      "y": 842
+    },
+    "overflow": 0,
+    "width": 1920
+  }
+]
