@@ -80,6 +80,11 @@ const textField = (name, label, min = 10) => ({
   min,
 });
 
+function EvidenceSection({ title, children }) {
+  const [visible, setVisible] = useState(false);
+  return <section className="day-one-evidence-section"><button type="button" className="btn small" aria-expanded={visible} onClick={() => setVisible(value => !value)}>{visible ? "Hide" : "Show"} {title}</button>{visible && <div>{children}</div>}</section>;
+}
+
 export function DayOneCheckIn({ data, act, now }) {
   const r = own(data),
     c = r?.config || data.dayOne?.config;
@@ -156,8 +161,7 @@ export function DayOneRewards({ data }) {
           <p>{r.champion.prompt}</p>
         </div>
       )}
-      <details>
-        <summary>Trophy evidence and amendment history</summary>
+      <EvidenceSection title="trophy evidence and amendment history">
         {r.ledger.map((l) => (
           <div className="ledger-row" key={l.id}>
             <Trophy size={17} />
@@ -178,7 +182,7 @@ export function DayOneRewards({ data }) {
             Qualifying events appear here as your day progresses.
           </p>
         )}
-      </details>
+      </EvidenceSection>
     </Panel>
   );
 }
@@ -298,19 +302,7 @@ export function DiscoveryMission({
             />
           )}
         {c.selectionMode !== "research-2026-11-12" && !r.acknowledgedAt && (
-          <Form
-            key={`genre-${r.version}`}
-            fields={[
-              {
-                name: "genreId",
-                label: "Choose your research genre",
-                options: c.genres.map((g) => ({ value: g.id, label: g.name })),
-              },
-            ]}
-            initial={{ genreId: r.genreId }}
-            submit="Choose genre"
-            onSubmit={(v) => send(act, "genre", r, v)}
-          />
+          <section aria-label="Choose your research genre"><h3>Choose one research genre</h3><p>Genres may be shared with other learners. Your selected question is locked when you acknowledge the challenge.</p><div className="button-row">{c.genres.map(genre => <button key={genre.id} type="button" className={`btn ${r.genreId===genre.id?"primary":""}`} aria-pressed={r.genreId===genre.id} onClick={() => send(act,"genre",r,{genreId:genre.id})}>{genre.name}</button>)}</div></section>
         )}
         {g && (
           <>
@@ -350,8 +342,8 @@ export function DiscoveryMission({
           <>
             <p className="muted">
               Find today's agenda in{" "}
-              <Link href="/gamer/daily-journal">
-                Meeting Announcements in your journal
+              <Link href="/gamer/week-one-announcements">
+                Meeting Announcements
               </Link>
               . Acknowledge within 30 minutes of the official start for 4
               trophies.
@@ -408,8 +400,7 @@ export function DiscoveryMission({
             {r.verification?.reason && (
               <p className="muted">{r.verification.reason}</p>
             )}
-            <details>
-              <summary>Submission revision history</summary>
+            <EvidenceSection title="submission revision history">
               {[...r.submissions].reverse().map((s) => (
                 <div className="history-entry" key={s.id}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer">
@@ -419,7 +410,7 @@ export function DiscoveryMission({
                   <small>{fmt(s.at, c.timeZone)}</small>
                 </div>
               ))}
-            </details>
+            </EvidenceSection>
           </>
         )}
       </Panel>
@@ -432,7 +423,7 @@ export function DiscoveryMission({
   );
 }
 function LevelOneJourneyGate({ children, record, ...props }) {
-  return record.levelOne?.claimCheckRequired ? (
+  return record.levelOne ? (
     <LevelOneJourney record={record} {...props}>
       {children}
     </LevelOneJourney>
@@ -905,8 +896,7 @@ function DayOneReview({ person, record: r, data, act }) {
         . SOD: {fmt(r.sod?.at, r.config.timeZone)}. EOD:{" "}
         {fmt(r.eod?.at, r.config.timeZone)}.
       </p>
-      <details>
-        <summary>SOD, EOD and workplace evidence</summary>
+      <EvidenceSection title="SOD, EOD and workplace evidence">
         <p>{r.sod?.text || "No SOD"}</p>
         <p>{r.eod?.text || "No EOD"}</p>
         {r.responses.map((x, i) => (
@@ -914,7 +904,7 @@ function DayOneReview({ person, record: r, data, act }) {
             {x.text} · {fmt(x.at, r.config.timeZone)}
           </p>
         ))}
-      </details>
+      </EvidenceSection>
       <Form
         key={`markers-${r.version}`}
         fields={[
@@ -959,10 +949,9 @@ function DayOneReview({ person, record: r, data, act }) {
         <>
           {r.verification?.status === "VERIFIED" && (
             <>
-              <details>
-                <summary>External-AI marking instructions</summary>
+              <EvidenceSection title="external-AI marking instructions">
                 <p>{r.config.markingInstructions}</p>
-              </details>
+              </EvidenceSection>
               <Form
                 key={`assessment-${r.version}`}
                 fields={[
@@ -1009,8 +998,7 @@ function DayOneReview({ person, record: r, data, act }) {
           )}
         </>
       )}
-      <details>
-        <summary>Submission revisions and reward audit</summary>
+      <EvidenceSection title="submission revisions and reward audit">
         {r.submissions.map((s) => (
           <div className="history-entry" key={s.id}>
             <a href={s.url} target="_blank" rel="noopener noreferrer">
@@ -1032,7 +1020,7 @@ function DayOneReview({ person, record: r, data, act }) {
             </b>
           </div>
         ))}
-      </details>
+      </EvidenceSection>
     </Panel>
   );
 }
@@ -1065,19 +1053,18 @@ function DayOneDecisionAudit({ d }) {
     return () => { disposed = true; clearTimeout(deadline); controller.abort(); };
   }, [open, retry, d.cohortId]);
   return <Panel title="Day 1 decision audit" kicker="ORIGINAL EVENTS / OLD & NEW VALUES / ACTOR & REASON">
-    <details onToggle={event => setOpen(event.currentTarget.open)}>
-      <summary>View full decision audit</summary>
+    <section>
+      <button type="button" className="btn" aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? "Hide" : "View"} full decision audit</button>
       {open && <>
         {error ? <p role="alert">{error} <button onClick={() => setRetry(value => value + 1)}>Retry</button></p> : events === null ? <p role="status">Loading decision audit…</p> : <>
           {!events.length && <p className="muted">No decisions recorded yet.</p>}
-          {events.slice(0, 40).map(e => <details key={e._id}>
-            <summary>{e.kind} · {d.roster.find(p => p._id === e.userId)?.name || "Cohort"} · {fmt(e.createdAt, d.config.timeZone)}</summary>
+          {events.slice(0, 40).map(e => <EvidenceSection key={e._id} title={`${e.kind} · ${d.roster.find(p => p._id === e.userId)?.name || "Cohort"} · ${fmt(e.createdAt, d.config.timeZone)}`}>
             <p className="muted">Actor {e.actorId} · Event {e._id}</p>
             <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", maxHeight: 280, overflow: "auto" }}>{JSON.stringify(e.details, null, 2)}</pre>
-          </details>)}
+          </EvidenceSection>)}
         </>}
       </>}
-    </details>
+    </section>
   </Panel>;
 }
 export function DayOneCohort({ data, act, now }) {
@@ -1116,8 +1103,8 @@ export function DayOneCohort({ data, act, now }) {
       action={<Badge>{d.roster.length} GAMERS</Badge>}
     >
       <LevelOneControls data={data} act={act} />
-      <details>
-        <summary>Open Day 1 submissions, markers and reviews</summary>
+      <section aria-label="Day 1 submissions, markers and reviews">
+        <h3>Day 1 submissions, markers and reviews</h3>
         <div className="filter-row">
           <label>
             <Search size={14} /> Gamer name
@@ -1306,7 +1293,7 @@ export function DayOneCohort({ data, act, now }) {
           </>
         )}
         <DayOneDecisionAudit d={d} />
-      </details>
+      </section>
     </Panel>
   );
 }

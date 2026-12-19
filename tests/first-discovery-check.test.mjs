@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {claimCheckAnswers,completedClaimCheck,claimCheckIssues,claimFindingWords} from "../lib/first-discovery-check.js";
 import {scoreLevelOne} from "../lib/level-one-rules.js";
+import {projectRecord} from "../lib/day-one-rules.js";
 import {conversation} from "./level-one-rules.test.mjs";
 import {build} from "esbuild";
 import {createRequire} from "node:module";
@@ -40,23 +41,35 @@ test("claim-check submission validates first, uses the acknowledged draft versio
   await assert.rejects(submitClaimCheck({...args,act:async()=>{throw failure;}}),e=>e===failure);
   assert.deepEqual(answers,check,"submission failure never clears the editor's answers");
 });
-test("new Level 1 needs both concepts, binds the check to the research revision and preserves old results",()=>{
+test("Level 1 completes from research alone even when an older record required a claim check",()=>{
   const data={levelOne:{claimCheckRequired:true},config:{genres:[{id:"g",question:"Investigate research about Automobiles and show sources and reasoning."}]},genreId:"g",acknowledgedAt:"2026-11-02T03:30:00Z",startedAt:"2026-11-02T03:30:00Z",deadline:"2026-11-02T05:00:00Z"};
   const submission={id:"research-1",transcript:conversation(),at:"2026-11-02T03:40:00Z"};
-  const first=scoreLevelOne(data,submission);assert.equal(first.completed,false);assert.equal(first.stars,0);assert.equal(first.checks.readable,true);assert.equal(first.checks.claimCheck,false);
+  const first=scoreLevelOne(data,submission);assert.equal(first.completed,true);assert.equal(first.stars,3);assert.equal(first.checks.readable,true);assert.equal(first.claimCheckRequired,false);
   data.claimCheck={...check,researchRevisionId:submission.id,at:"2026-11-02T03:50:00Z"};
   assert.equal(scoreLevelOne(data,submission).stars,3);
   assert.equal(completedClaimCheck(data,{...submission,id:"changed-chat"}),false);
-  data.claimCheck.at="2026-11-02T05:01:00Z";assert.equal(scoreLevelOne(data,submission).stars,2);
+  data.claimCheck.at="2026-11-02T05:01:00Z";assert.equal(scoreLevelOne(data,submission).stars,3,"a historical claim-check timestamp cannot make on-time research late");
   assert.equal(scoreLevelOne({...data,levelOne:{}},submission).stars,3,"legacy completion is not gated retrospectively");
 });
-test("the first-level hub exposes two concepts with a locked second mission, and saved checks restore their verdict",async()=>{
+test("existing profiles hide the retired gate without rewriting stored evidence, rewards or completed results",()=>{
+  const record={_id:"saved",userId:"p",data:{config:{genres:[]},submissions:[{id:"old-chat",url:"https://example.invalid/saved"}],ledger:[],claimCheck:{claim:"Historical evidence"},levelOne:{claimCheckRequired:true,attempt:1,history:[],awards:[],creditedTrophies:25,creditedXp:125,automatic:{completed:false,checks:{checkpoints:true,readable:true,related:true,claimCheck:false},reason:"Complete Mission 2"}}}};
+  const before=structuredClone(record);
+  const current=projectRecord(record,"GAMER");
+  assert.equal(current.levelOne.claimCheckRequired,false);
+  assert.equal(current.levelOne.result.status,"REVIEW_REQUIRED");
+  assert.doesNotMatch(current.levelOne.result.reason,/Complete Mission 2/);
+  assert.equal(current.levelOne.creditedTrophies,25);
+  assert.deepEqual(record,before);
+  record.data.levelOne.automatic={completed:true,stars:3,reason:"Previously earned result",elapsedSeconds:120};
+  assert.deepEqual(projectRecord(record,"GAMER").levelOne.result,record.data.levelOne.automatic);
+});
+test("the current first-level hub shows one research mission while historical claim evidence remains readable",async()=>{
   const bundle=await build({entryPoints:["components/LevelOneJourney.js"],bundle:true,packages:"external",platform:"node",format:"cjs",write:false,alias:{"@":resolve(".")},loader:{".js":"jsx"},jsx:"automatic"});
   const m={exports:{}};new Function("require","module","exports",bundle.outputFiles[0].text)(createRequire(import.meta.url),m,m.exports);
   const record={_id:"first",userId:"p",submissions:[],levelOne:{claimCheckRequired:true,automatic:null,result:null},deadline:"2026-11-02T05:00:00Z"};
   const render=(C,p)=>renderToStaticMarkup(React.createElement(C,p));
   const hub=render(m.exports.default,{record,children:()=>React.createElement("p",null,"research"),now:new Date("2026-11-02T04:00Z"),open:true});
-  assert.match(hub,/MISSION 01 \/ EXPLORE/);assert.match(hub,/MISSION 02 \/ VERIFY/);assert.match(hub,/Complete Mission 1 first/);assert.match(hub,/disabled/);
+  assert.match(hub,/DISCOVERY RESEARCH/);assert.match(hub,/single-mission/);assert.doesNotMatch(hub,/MISSION 02|Check before you trust|Complete Mission 1 first|Two short missions/);
   record.levelOne.automatic={checks:{checkpoints:true,readable:true,related:true}};record.submissions=[{id:"r",url:"https://chatgpt.com/share/research"}];record.claimCheckDraft={answers:check,revision:3,researchRevisionId:"r"};
   record.researchAssignment={question:{prompt:"How should a college portal protect private student records?"}};
   const form=render(m.exports.ClaimCheck,{record,now:new Date("2026-11-02T04:00Z"),open:true});

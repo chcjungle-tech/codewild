@@ -17,7 +17,7 @@ async function runFiles(files) {
     }
     const env = { ...process.env };
     delete env.NODE_TEST_CONTEXT;
-    const child = spawn(process.execPath, ['--test', 'test/learning.test.js'], { cwd: directory, env, windowsHide: true });
+    const child = spawn(process.execPath, ['--test', '--test-reporter=tap', 'test/learning.test.js'], { cwd: directory, env, windowsHide: true });
     let output = '';
     child.stdout.on('data', chunk => output += chunk);
     child.stderr.on('data', chunk => output += chunk);

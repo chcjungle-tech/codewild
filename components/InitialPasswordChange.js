@@ -31,8 +31,10 @@ export default function InitialPasswordChange({ college, user, onSignOut }) {
           window.location.assign(currentCollegePortalHref(`/${prefix(result.user.role)}/dashboard`));
         } catch (failure) { setError(failure.message); pending.current = false; setBusy(false); }
       }}>
-        <div className="vow-login-field"><label htmlFor="permanent-password">New password</label><input id="permanent-password" name="newPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={256} /></div>
-        <div className="vow-login-field"><label htmlFor="permanent-password-confirm">Confirm password</label><input id="permanent-password-confirm" name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={256} /></div>
+        {/* Autofill tools can inject attributes before hydration. Tolerate that
+            only on these inputs; keep the form's other hydration checks. */}
+        <div className="vow-login-field"><label htmlFor="permanent-password">New password</label><input id="permanent-password" name="newPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={256} suppressHydrationWarning /></div>
+        <div className="vow-login-field"><label htmlFor="permanent-password-confirm">Confirm password</label><input id="permanent-password-confirm" name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={256} suppressHydrationWarning /></div>
         {error && <p className="vow-login-error" role="alert"><AlertTriangle size={17} />{error}</p>}
         <button className="vow-login-submit" disabled={busy || !ready}>{busy ? "Saving…" : "Confirm password"}<ArrowRight size={20} /></button>
       </form>

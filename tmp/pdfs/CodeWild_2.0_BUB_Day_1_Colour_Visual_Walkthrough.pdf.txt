@@ -1,0 +1,834 @@
+PAGE 1
+CODE
+WILD
+ 2.0
+PHASE 1  /  LEVEL 1  /  BUB  /  DAY 1
+Day 1 — Enter CodeWild
+ Login, first orientation and the Gamer Code
+FUNCTIONAL WALKTHROUGH  |  POSTER 01 / 08
+MINUTES 000–030   •   30-MIN WINDOW
+00–30
+30–60
+60–90
+90–120
+120–150
+150–180
+180–210
+210–240
+1
+Account ready
+2
+Signed in
+3
+My Day
+4
+Handbook open
+TIME / STEP
+GAMER
+SYSTEM / APPLICATION
+MISSION COMMANDER
+CENTRE COMMAND
+PRE
+Before minute 0
+College sends login details and
+timetable. No coding pre-test or
+college capability rating is required.
+Prepare named users, scoped roles,
+groups and 240-minute calendar.
+Publish only approved Day 1 content.
+Check room, devices, internet,
+projected screen and common AI
+access for 25 Gamers.
+Create cohort; approve content, rules,
+roster and release. Check AI evidence
+capture end to end.
+000-005
+Login + check-in
+Open CodeWild, sign in, check in
+and see my assigned group. If access
+fails, tell the MC.
+Authenticate; open My Day. Timestamp
+attendance once; reject duplicate
+reward events. Keep future days locked.
+Help with access only; check
+attendance grid and report missing
+accounts.
+Resolve identity, permissions and
+group errors. No shared accounts.
+005-020
+Welcome +
+ navigate
+Learn what CodeWild is, how
+careers differ and why intelligence
+alone is not enough. Find
+Announcements, Missions and
+Handbook.
+Show Day 1 activities; initial energy 5,
+trophies/seeds 0 before awards, group
+Question Credits 500. Private marks
+stay hidden.
+Introduce AI resilience, career
+awareness and rules navigation. No
+prompting lesson or scored-answer
+coaching yet.
+Monitor release and support
+escalations. Do not expose private
+baseline rubric.
+020-030
+Read handbook
+Open permanent Gamer Code and
+BUB chapter. Read SOD, EOD,
+Question Quest and professional
+expectations. Ask if unclear.
+Show current handbook version. Keep
+the required acknowledgement
+available; preserve status on refresh.
+Emphasise responsibility to read and
+follow rules. Explain navigation, not
+ways to maximise marks.
+Publish only approved version; keep
+later chapters locked. Handle version
+exceptions.
+EVIDENCE & REWARDS
+Clock-in +1 trophy if on time. Week 1 energy stays at 5.
+Rule-reading starts after orientation; never penalise a learner for
+an unreleased rule.
+WALKTHROUGH CHECK
+Can a fresh Gamer log in, see only their cohort, find the
+handbook and return after refresh? Can MC see 25 scoped
+users?
+OPEN / PRE-LAUNCH
+Confirm college-proposed groups as temporary groups; validate
+account/model parity and evidence export. Final 2.0 handbook, genre
+bank and offline prompt must be approved.
+Baseline: FR-002/004, GR-001/003/006/034/093; 2.0 mobile and induction decisions.
+DAY 1 • SOURCE REVIEW NOTES RETAINED
+
+PAGE 2
+CODE
+WILD
+ 2.0
+PHASE 1  /  LEVEL 1  /  BUB  /  DAY 1
+Day 1 — Accept the first mission
+ The critical handoff at minute 36: SOD to genre selection to AI
+FUNCTIONAL WALKTHROUGH  |  POSTER 02 / 08
+MINUTES 030–060   •   30-MIN WINDOW
+00–30
+30–60
+60–90
+90–120
+120–150
+150–180
+180–210
+210–240
+1
+Handbook acknowledged
+2
+SOD acknowledged
+3
+Genre locked
+4
+Research running
+TIME / STEP
+GAMER
+SYSTEM / APPLICATION
+MISSION COMMANDER
+CENTRE COMMAND
+030-035
+Finish Gamer
+ Code
+Finish reading; choose Yes, I understand
+for this version. Raise a rule query if
+needed.
+Save acknowledgement, version and
+timestamp. Return to My Day; show
+mission status, not the research question.
+Clarify rules; note access or
+understanding issues.
+Verify approved version; resolve
+exceptions, not routine clicks.
+035-037
+Find SOD (min
+ 36)
+Open Meeting Announcements, read
+today’s SOD and tap Acknowledge.
+Return to My Missions.
+MC release creates visible SOD. Save
+receipt once; show accepted status. If
+unreleased, show Waiting; no false penalty.
+Release SOD after induction; see who
+acknowledged. No direct SOD reminder
+by default.
+Check release/configuration issues. No
+pre-induction deductions.
+037-043
+Pick / change
+ genre
+Open AI Discovery. Claim a free genre
+(e.g. Travel, Food, Gaming). Keep it or
+request my one permitted change.
+First claim wins within group. On a
+confirmed switch, return old genre to pool;
+others may change once. Never displace a
+held genre.
+Monitor choices and simultaneous
+claims; help navigate, never suggest a
+research approach.
+Resolve conflicts; retain wider
+unclaimed-catalogue fallback when all five
+are held.
+043-045
+Check AI +
+ accept
+Acknowledge the mission. Open fresh,
+unpersonalised ChatGPT on my
+individual account; no earlier thread or
+preloaded prompt.
+Proposed: lock genre, randomly assign one
+of its 3 scenarios, then reveal prompt and
+start individual 90-min clock on Start.
+Check common ChatGPT model/access,
+fresh chat and personalisation off. Give
+only neutral task/submission
+instructions.
+Verify equitable access. Handle delays or
+model/access mismatch; preserve actual
+start.
+045-060
+Begin discovery
+See assigned question and timer. Work
+independently in ChatGPT; choose my
+own questions and research route.
+Pin question version and start/deadline.
+Return to same attempt if refreshed; do not
+reset timer.
+Monitor status and provide technical
+access help only.
+Monitor access exceptions, privacy and
+clock integrity.
+EVIDENCE & REWARDS
+SOD +4 if completed before discovery; mission
+acknowledgement +5 in 30 min (clean window for 2.0). Keep
+separate events. No 1-hour SOD window.
+WALKTHROUGH CHECK
+At minute 36: SOD released → read → acknowledge → receipt
+→ return to My Missions → available genre. Test two Gamers
+claiming the same genre.
+OPEN / BLOCKING RULES
+Approve pre-start genre-change cutoff, atomic switch/fallback, missed
+SOD handling and late-start/extension policy. Legacy +2 at 30–60 min
+not carried forward; verify final reward config.
+Baseline: GR-003/006/093, UT-W1-MO-03. Genre change and common ChatGPT decisions: current 2.0 discussion.
+DAY 1 • SOURCE REVIEW NOTES RETAINED
+
+PAGE 3
+CODE
+WILD
+ 2.0
+PHASE 1  /  LEVEL 1  /  BUB  /  DAY 1
+Day 1 — Independent AI discovery
+ Protect the baseline: let the Gamer determine how to investigate
+FUNCTIONAL WALKTHROUGH  |  POSTER 03 / 08
+MINUTES 060–090   •   30-MIN WINDOW
+00–30
+30–60
+60–90
+90–120
+120–150
+150–180
+180–210
+210–240
+1
+Scenario pinned
+2
+External AI open
+3
+Attempt active
+4
+Progress retained
+TIME / STEP
+GAMER
+SYSTEM / APPLICATION
+MISSION COMMANDER
+CENTRE COMMAND
+060-070
+Explore freely
+Read my assigned scenario and use
+ChatGPT in the same fresh
+conversation. I decide what to ask; I
+can ask multiple follow-up questions.
+Show assigned scenario, evidence
+requirements and countdown. No
+in-game AI coaching, answer key or
+integrated AI marking.
+Observe participation and access; do
+not supply better prompts, clues or
+answers.
+Check permissions and any escalated
+AI access problems.
+070-080
+Continue at my
+ pace
+Return to CodeWild if needed to
+reread my task. My chat and
+decisions remain mine.
+Preserve attempt ID, original question
+version, start/deadline and saved game
+state. No automatic new scenario on
+reload.
+Monitor active/not-started status.
+Clarify only logistics, not how to
+solve the problem.
+Record approved exceptions; no
+undocumented timer restart or
+changed challenge.
+080-090
+Manage my time
+I see the remaining time and
+continue researching or prepare my
+findings as I choose. I may ask for
+technical help if I get stuck accessing
+AI.
+Use server-governed elapsed time. At
+minute 90, normal attempt has 45
+minutes remaining. Keep research
+evidence private.
+Distinguish technical assistance from
+substantive coaching; log the
+assistance actually given.
+Review atypical conditions; decide
+whether evidence remains comparable.
+EXAMPLE SCENARIO | TRAVEL
+Waterfall Weekend — Solo traveller from Madurai, Friday to Sunday, budget ₹1,000. Compare three waterfalls; plan transport, food and accommodation; recommend one and revise if unaffordable. Reconstructed from the 12 Nov bank, for
+walkthrough only.
+EVIDENCE & REWARDS
+Baseline /34 remains separate from weekly marks. No live
+correctness reward or public ranking. Technical assistance is
+recorded, not treated as low capability.
+WALKTHROUGH CHECK
+At 60 min: 75 min remaining. At 90 min: 45 remaining (normal
+45-min start). Refresh/re-login must preserve the same scenario
+and actual deadline.
+OPEN / EXCEPTIONS
+AI usage limits, internet outage, device loss and late entry: MC logs, CC
+authorises treatment. No automatic extension or invented zero. Define
+approved fallback before pilot.
+Baseline: FR-004/039/042, GR-002/093; timer and evidence tests UT-W1-MO-03/04.
+DAY 1 • SOURCE REVIEW NOTES RETAINED
+
+PAGE 4
+CODE
+WILD
+ 2.0
+PHASE 1  /  LEVEL 1  /  BUB  /  DAY 1
+Day 1 — Prepare the discovery evidence
+ Continue the same investigation; preserve the complete evidence trail
+FUNCTIONAL WALKTHROUGH  |  POSTER 04 / 08
+MINUTES 090–120   •   30-MIN WINDOW
+00–30
+30–60
+60–90
+90–120
+120–150
+150–180
+180–210
+210–240
+1
+Research running
+2
+Findings prepared
+3
+Evidence preview
+4
+Ready to submit
+TIME / STEP
+GAMER
+SYSTEM / APPLICATION
+MISSION COMMANDER
+CENTRE COMMAND
+090-100
+ Keep
+researching
+Continue using the assigned
+scenario and the same AI
+conversation. I choose how to spend
+my remaining time.
+Display timer and current assignment.
+Permit normal navigation and return to
+the same attempt. No forced new task.
+Monitor progress indicators only; no
+instruction on reasoning methods
+before the baseline ends.
+Handle genuine escalations; keep
+original scenario and clock intact
+unless authorised exception.
+100-110
+Prepare my
+ findings
+Prepare my own explanation of what
+I found, in the required submission
+format. I can work at my own pace.
+Show evidence requirements: full
+external AI thread and individual
+findings. If draft saving is enabled, retain
+it without awarding submission credit.
+Answer neutral questions about
+where and how to submit. Do not
+tell Gamers what a high-scoring
+answer looks like.
+Ensure evidence handling respects
+privacy and approved access rules.
+110-120
+Check evidence
+ access
+Use the approved method to obtain
+my full conversation link. Review
+what the link contains; do not
+include personal/private data.
+Continue if more research is needed.
+Accept the approved link format and
+retain original evidence revisions. A URL
+alone is not verified. No auto-grading or
+reading external chats.
+Help with link mechanics, not
+research. Log a technical issue if the
+link is unavailable.
+Verify the chosen ChatGPT
+configuration supports full thread
+review; approve any alternate
+evidence route.
+EVIDENCE CHAIN | KEEP THE ORIGINAL
+Gamer ID → genre + question version → actual start/deadline → AI thread → individual explanation → AI suggestion → independent human rating → approved private baseline. Preserve versions; never overwrite original evidence.
+EVIDENCE & REWARDS
+At minute 120, normal attempt has 15 minutes left. No reward
+for merely opening or pasting a link. Timely evidence reward
+requires later verification.
+WALKTHROUGH CHECK
+Submit or save draft (if supported), navigate away, return, and
+confirm timer/assignment intact. Invalid URL should be
+actionable, not silently accepted as verified.
+OPEN / EVIDENCE CONTRACT
+Confirm exact explanation field/format, draft persistence, accessible
+full-thread sharing with unpersonalised ChatGPT and approved
+transcript alternative. Define correction and late-submission rules.
+Baseline: D1 functional specification, GR-002/003/096, UT-W1-MO-04; OpenAI Help Center: Temporary chat / shared links.
+DAY 1 • SOURCE REVIEW NOTES RETAINED
+
+PAGE 5
+CODE
+WILD
+ 2.0
+PHASE 1  /  LEVEL 1  /  BUB  /  DAY 1
+Day 1 — Submit, recharge, enter the forest
+ Close the independent baseline before instructional learning begins
+FUNCTIONAL WALKTHROUGH  |  POSTER 05 / 08
+MINUTES 120–150   •   30-MIN WINDOW
+00–30
+30–60
+60–90
+90–120
+120–150
+150–180
+180–210
+210–240
+1
+Final 15 minutes
+2
+Submitted / pending
+3
+Break
+4
+Core fruits open
+TIME / STEP
+GAMER
+SYSTEM / APPLICATION
+MISSION COMMANDER
+CENTRE COMMAND
+120-130
+Final research
+ time
+Complete the research and
+explanation independently; check
+the conversation evidence.
+Countdown continues. Retain the same
+question and original deadline; no timer
+reset on reload.
+Monitor submissions and technical
+issues; no content coaching.
+Track exceptions and authorised
+adjustments.
+130-135
+ Submit
+discovery
+Enter the full AI conversation link
+and my explanation, then select
+Submit. See a receipt or a clear
+correction message.
+Validate inputs; timestamp and store the
+submitted evidence. Mark Submitted /
+Assessment pending; link access still
+needs human verification.
+See submitted/missing/link issue in
+the grid. Record legitimate problems
+and escalate.
+Verify link and evidence,
+asynchronously if needed; approve
+exceptions. No Day 1 pass/fail.
+135-145
+Break / recharge
+Take a 10-minute break. I am not
+required to complete another task in
+this window.
+Close normal research window at
+individual deadline. Keep
+submitted/incomplete/late state and
+history; no automatic zero.
+Protect the break; prepare the forest
+activity, handle urgent exceptions
+only.
+Verify exceptions separately; baseline
+marking need not block the class.
+145-150
+Enter forest
+Open Knowledge Forest when
+released. Today’s highlighted core
+fruits are Network and Cache.
+Choose a fruit to explore.
+Show two accessible core learning
+anchors and optional wild fruits. Track
+unique discovery; link any approved
+seed award to event once.
+Release prepared core activity.
+Invite independent inquiry using AI;
+no premature STORY lesson.
+Configure approved fruit content,
+challenge links and reward rules; verify
+no duplicate rewards.
+EVIDENCE & REWARDS
+Verified on-time discovery evidence +6 trophies. Keep the
+baseline pending until approved. Seeds are distinct from
+trophies, credits and marks; Week 1 energy stays 5.
+WALKTHROUGH CHECK
+Submit before 135 → receipt → research closed → break →
+core fruits available at 145. Test inaccessible link, missed
+deadline and duplicate submission.
+OPEN / REWARD RULES
+Approve link correction/late handling; seed amounts and eligibility for
+core/wild fruit discovery and mastery. No automatic energy increase or
+seed-to-mark conversion.
+Baseline: GR-002/003/004/006, UT-W1-MO-04/06; 2.0 Knowledge Forest and four-hour schedule.
+DAY 1 • SOURCE REVIEW NOTES RETAINED
+
+PAGE 6
+CODE
+WILD
+ 2.0
+PHASE 1  /  LEVEL 1  /  BUB  /  DAY 1
+Day 1 — Explore and Connect the Dots
+ From two core fruits to a relationship you can explain
+FUNCTIONAL WALKTHROUGH  |  POSTER 06 / 08
+MINUTES 150–180   •   30-MIN WINDOW
+00–30
+30–60
+60–90
+90–120
+120–150
+150–180
+180–210
+210–240
+1
+Core fruit research
+2
+Individual evidence
+3
+Concept connection
+4
+MC discussion
+TIME / STEP
+GAMER
+SYSTEM / APPLICATION
+MISSION COMMANDER
+CENTRE COMMAND
+150-165
+ Core fruit
+discovery
+Investigate Network and Cache using
+AI: what each does, why it matters
+and what happens when it fails.
+Record a short response for each.
+Retain attributable evidence against
+both concepts and record genuine timely
+completion. Do not infer understanding
+from a fruit click or seed count.
+Facilitate independent research and
+answer genuine doubts. Note help
+given; do not substitute the Gamer’s
+work.
+Approve reference answers and
+comparable core activities; support
+unresolved technical questions.
+165-170
+Connect the
+ Dots
+See the Network + Cache situation.
+Individually explain the relationship
+before the group discussion.
+Use existing activity submission, with
+proposed short individual text/voice
+response. Store original response and
+timestamp; feedback must not overwrite
+it.
+Collect everyone’s response; select
+examples to discuss rather than
+assess 25 oral presentations in 20
+min.
+Approve the evidence/rubric contract
+and accessible response alternatives.
+170-180
+Discuss and
+ refine
+Listen, ask clarifying questions, share
+reasoning and revise my
+understanding. Understand why a
+repeated visit may load faster and
+why stale data can cause problems.
+Keep initial answer distinct from any
+supported revision. Record relevant
+clarification evidence and approved
+feedback.
+Connect concepts through familiar
+examples, correct misconceptions
+and invite varied viewpoints.
+Resolve escalated questions; ensure no
+unapproved scoring formula is used.
+EXAMPLE | NETWORK + CACHE
+Network transfers resources between client and server. Cache reuses previously stored resources, which may reduce repeated network requests and latency. Stale cached data may show old content; clearing it can require a fresh download.
+SCORING OPPORTUNITIES
+Cognition: accuracy of concept explanations and relationship.
+Communication: clarity and genuine clarification. Consistency: timely
+genuine completion. Optional wild fruit work never reduces core marks.
+WALKTHROUGH CHECK
+Can every Gamer submit evidence without speaking publicly?
+Can MC see individual responses, distinguish original from
+revised, and record support?
+OPEN / EVIDENCE & SEEDS
+Individual response format, scoring allocation, review workload and
+exact seed rewards not frozen. Wild Fruit challenge timing/retry design
+remains open; no new automatic grader.
+2.0 constant features: Knowledge Forest, Connect the Dots; BUB-01 scoring and D1-04/05 open.
+DAY 1 • SOURCE REVIEW NOTES RETAINED
+
+PAGE 7
+CODE
+WILD
+ 2.0
+PHASE 1  /  LEVEL 1  /  BUB  /  DAY 1
+Day 1 — Question Hour begins
+Finish the concept discussion, watch two examples, then attempt fresh questions
+FUNCTIONAL WALKTHROUGH  |  POSTER 07 / 08
+MINUTES 180–210   •   30-MIN WINDOW
+00–30
+30–60
+60–90
+90–120
+120–150
+150–180
+180–210
+210–240
+1
+Connect complete
+2
+2 worked examples
+3
+Daily Five released
+4
+Individual attempt
+TIME / STEP
+GAMER
+SYSTEM / APPLICATION
+MISSION COMMANDER
+CENTRE COMMAND
+180-185
+ Finish the
+connection
+Complete discussion, review the key
+relationship and submit any
+outstanding required in-class
+response.
+Retain individual evidence and
+completed activity status; keep optional
+exploration available only as configured.
+Close Connect the Dots; resolve the
+main misconception without
+extending the day.
+Review exceptions if needed; confirm
+approved Daily Five is ready.
+185-195
+MC demo 1
+Watch how the MC thinks through
+one non-assessed scenario. Ask
+about the reasoning process.
+Present worked example on MC screen.
+Do not create scored attempt or display
+the independent answer key.
+Model how to interpret a situation
+and distinguish plausible causes.
+Ensure examples and scored questions
+are distinct, with approved content
+versions.
+195-205
+MC demo 2
+Watch a second worked example
+and learn how to apply the thinking
+approach to different situations.
+Show example separately; no score for
+repeating the worked answer.
+Model reasoning and alternatives;
+do not disclose the upcoming five
+answers.
+Keep unreleased questions and answer
+keys restricted.
+205-210
+Start Daily Five
+See five fresh questions on the
+classroom screen and in the game.
+Start answering individually, using AI
+if helpful.
+MC releases one versioned set. Enable
+scored answer entry in the main game
+only. Mobile displays released
+questions, not scored-answer controls.
+Start the planned 15-minute
+attempt; monitor participation
+without guiding answers.
+Check release, keys, versioning and
+any access/time exceptions.
+SCORING OPPORTUNITIES
+Worked examples unscored. Daily Five: correctness → Cognition;
+genuine timely attempt → Consistency; meaningful
+doubt/clarification → Communication evidence when demonstrated.
+WALKTHROUGH CHECK
+At 205 the five questions become visible in game and mobile.
+Unreleased items and answer key stay hidden. At 210 normal
+attempt has 10 minutes remaining.
+OPEN / ASSESSMENT DETAILS
+Approve question-set mix, timer/expiry behaviour, accepted equivalents
+and late handling. Preserve five fresh individual answers; do not reward
+mere clicks or manufacture doubts.
+2.0 Question Hour: 45 min Monday (20 demos + 15 attempt + 10 best question); mobile boundary.
+DAY 1 • SOURCE REVIEW NOTES RETAINED
+
+PAGE 8
+CODE
+WILD
+ 2.0
+PHASE 1  /  LEVEL 1  /  BUB  /  DAY 1
+Day 1 — Complete Day 1 and keep exploring
+ Daily Five, Question Quest, truthful EOD and the optional mobile journey
+FUNCTIONAL WALKTHROUGH  |  POSTER 08 / 08
+MINUTES 210–240   •   30-MIN WINDOW
+00–30
+30–60
+60–90
+90–120
+120–150
+150–180
+180–210
+210–240
+1
+Daily Five submitted
+2
+Best question discussed
+3
+EOD submitted
+4
+Day closed / review pending
+TIME / STEP
+GAMER
+SYSTEM / APPLICATION
+MISSION COMMANDER
+CENTRE COMMAND
+210-220
+Finish Daily Five
+Complete my five answers in the main
+game and submit on time. An incorrect
+but genuine attempt still counts as an
+attempt.
+Retain initial answers, timestamp and item
+version; key objective answers
+provisionally. Flag missing/late evidence
+for review. No scored mobile answer
+submission.
+Monitor submissions and exceptions,
+without revealing answers before the
+attempt ends.
+Approve keys and resolve scoring
+disputes; no fabricated zero for pending
+review.
+220-230
+Question of the
+ Day
+Ask ordinary doubts freely or submit a
+competition question under the rules.
+Hear the best Gamer question and
+discuss it.
+Keep ordinary doubts separate from
+entries. Show selected approved public
+question; other questions/replies are
+private. Maintain group credit ledger.
+Judge eligible entries, select and
+discuss one meaningful question; group
+questions for later follow-up.
+Review credit/dispute exceptions. Ensure
+the approved stake/refund/ranking rule is
+applied.
+230-240
+End of Day
+Find EOD when released. Record what
+I did, understood, found difficult and
+want to improve. Submit before
+leaving.
+Store timestamped truthful reflection;
+capture completion and show receipt. MC
+closes operational day; pending assessment
+remains pending.
+Release EOD, review completion and
+record exceptions; close the day when
+authorised.
+Review outstanding issues. Approve
+next-day release separately; no
+self-unlock or waiting for all marks.
+POST
+Optional mobile
+Revisit released questions, ask doubts,
+read handbook, view live
+standings/Seed Bank, explore fruits
+and attempt available fruit challenges if
+I choose.
+Keep Daily Five read-only on mobile;
+optional fruit challenge answer path only
+once approved. No compulsory work,
+automatic marks or out-of-hours SLA.
+After class: run existing offline AI
+prompt, record suggestions; review
+qualitative evidence and support
+questions during working hours.
+Verify evidence; independently rate 5
+criteria, then approve /34 (50:50
+AI/human). Others Not Assessed.
+Preserve private result and unrevealed
+Champion.
+EVIDENCE & REWARDS
+Timely EOD +4 trophies. Day 1 legacy maximum 20 (+1, +4, +5,
++6, +4). Weekly Communication 35 / Consistency 35 /
+Cognition 30 internal only; baseline separate.
+WALKTHROUGH CHECK
+Test submit → EOD receipt → close with pending baseline →
+mobile questions still visible; other Gamer private marks denied.
+Tuesday unlock only authorised.
+OPEN / SCORING & CLOSURE
+Resolve Question Quest stake/reward conflict (1.0: 30 stake/+50 Good;
+later 50/top-three-refund note), seed rules, activity marks and exact
+closure exceptions. No live debit on unapproved rule.
+Baseline: GR-002/003/004/006/089–093; BUB-01 weighting; D1-05/06/07/08 open.
+DAY 1 • SOURCE REVIEW NOTES RETAINED

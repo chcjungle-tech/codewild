@@ -67,7 +67,7 @@ test("existing and new CCs manage every college with one identity, independent c
   const contexts=await Promise.all([runWithCollege(source,async()=>({actor:(await scope(source.globalCCUser)).user._id,count:await source.models.User.countDocuments({role:"GAMER"})})),runWithCollege(other,async()=>({actor:(await scope(other.globalCCUser)).user._id,count:await other.models.User.countDocuments({role:"GAMER"})}))]);
   assert.equal(contexts[0].count,0);assert.equal(contexts[1].count,1);
   await runWithCollege(other,()=>programAction(other.globalCCUser,"open-first-part",{}));
-  assert.equal((await cb.models.WeekOneProgram.findById("alpha").lean()).data.progressionMode,"COMPLETION");assert.equal(await ca.models.WeekOneProgram.exists({_id:"alpha"}),null,"game controls affect only the selected college");
+  assert.equal((await cb.models.WeekOneProgram.findById("alpha").lean()).data.progressionMode,"SCHEDULED");assert.equal(await ca.models.WeekOneProgram.exists({_id:"alpha"}),null,"game controls affect only the selected college");
   const newCC=await manageAdministrator(cc._id,"create",{name:"New global CC",email:"new@cms.invalid",password:"New-password-123"});
   await changePlatformPassword(newCC.id,"New-password-123","New-permanent-456");
   const fresh=await globalCCWorkspace(newCC.id,a.id,"alpha");assert.equal(fresh.globalCCUser.role,"CENTRE_COMMAND");assert.equal((await platformCollegeDetail(newCC.id,b.id)).people.some(p=>p.id==="player"),true);

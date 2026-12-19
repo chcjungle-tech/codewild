@@ -73,7 +73,9 @@ test("each tab scopes API requests by its current URL even without an entry cook
     return Response.json({ ok: true });
   };
   try {
-    globalThis.window = { location: { pathname: "/c/chc/gamer/ide" } };
+    // A successful logout publishes the existing session-ended event. Model a
+    // browser event target instead of an object with only a location property.
+    globalThis.window = Object.assign(new EventTarget(), { location: { pathname: "/c/chc/gamer/ide" } });
     setActiveCollege("college-chc");
     await collegeFetch("/api/auth/me");
     await collegeFetch("/api/auth/logout", { method: "POST" });

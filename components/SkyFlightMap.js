@@ -140,6 +140,7 @@ export default function SkyFlightMap({ data, act, now = new Date() }) {
       flightController.current.cancel("locked");
   }, [levels]);
   useEffect(() => {
+    if (data.weekOne?.originalLevelOne) return;
     if (!discovery.verified) {
       completionSeen.current = false;
       return;

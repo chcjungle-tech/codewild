@@ -30,6 +30,7 @@ export default function CmsShell({admin, scope, college, screen, view = "college
         {scope?.collegeId && <>
         <div className="pa-sidebar-caption">COLLEGE TOOLS</div><p className="cms-nav-context">{college?.name || "Choose a college to get started"}</p>
         <nav aria-label="College tools">{cmsCollegeNavigation.map(([code,path,label,icon])=>{const Icon=icons[icon] || ShieldCheck,active=screen===path;return collegeReady&&!forced?<Link prefetch={false} key={code} href={globalCCPath(scope.collegeId,scope.cohortId,path)} className={`cms-nav-link ${active?"is-active":""}`} aria-current={active?"page":undefined} onClick={()=>setMobile(false)}><Icon size={17}/><span>{label}</span></Link>:<span key={code} className="cms-nav-link is-disabled" aria-disabled="true"><Icon size={17}/><span>{label}</span></span>;})}</nav>
+        {collegeReady&&!forced&&<Link prefetch={false} className="cms-nav-link" href={`/bub-v2/day1?collegeId=${encodeURIComponent(scope.collegeId)}&cohortId=${encodeURIComponent(scope.cohortId)}`}><BookOpen size={17}/><span>Version 2 · Day 1</span></Link>}
         </>}
       </div>
       <div className="pa-sidebar-foot"><div className="pa-admin-identity"><span className="pa-avatar">{admin.name?.[0]||"C"}</span><div><strong>{admin.name}</strong><small title={admin.email}>CC · {admin.email}</small></div></div><NavLogoutButton busy={signingOut||loggingOut} onClick={logout}/>{logoutError&&<p role="alert">{logoutError}</p>}</div>

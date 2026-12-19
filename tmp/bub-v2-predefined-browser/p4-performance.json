@@ -1,0 +1,22 @@
+{
+  "profile": {
+    "layoutCount": 3,
+    "layoutSeconds": 0.010323,
+    "taskSeconds": 0.093038
+  },
+  "resources": [
+    {
+      "name": "/images/vow-v2/aerial-clouds.webp",
+      "bytes": 0
+    },
+    {
+      "name": "/images/vow-v2/helicopter-right.webp",
+      "bytes": 0
+    },
+    {
+      "name": "/images/vow-v2/mission-ground.webp",
+      "bytes": 0
+    }
+  ],
+  "scope": "Local Chromium flight profile, not a cross-device frame-rate guarantee."
+}

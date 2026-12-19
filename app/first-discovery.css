@@ -61,6 +61,11 @@
   grid-template-columns: 1fr 1fr;
   gap: 28px;
 }
+.discovery-concept-cards.single-mission {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+  margin-inline: auto;
+}
 .discovery-concept-cards > button {
   display: flex;
   flex-direction: column;

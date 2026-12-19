@@ -13,6 +13,10 @@ test("the actual sidebar Field Guide route renders ten current level guides rath
   new Function("require","module","exports",result.outputFiles[0].text)(id=>id==="next/navigation"?{...require(id),useRouter:()=>({push:()=>{throw Error("Opening the guide must not navigate or start a level");}})}:require(id),module,module.exports);
   const user={_id:"player",role:"GAMER",teamId:"team"};
   const data={user,story:{flight:false},teams:[],academyMap:buildAcademyMap(user,null),alumniMap:[{_id:"old-sprint",number:1,sprintId:"old",name:"Old expedition",state:"ACTIVE"}]};
+  // Exercise a learner with saved academy progress as well as an older sprint.
+  // Without that progress the current programme policy correctly selects the
+  // saved sprint, so an unstarted academy preview cannot imply academy access.
+  data.academyMap[0] = { ...data.academyMap[0], state: "ACTIVE" };
   const before=JSON.stringify(data);
   const html=renderToStaticMarkup(React.createElement(module.exports.default,{data}));
   assert.match(html,/Phase 2 field guide/);

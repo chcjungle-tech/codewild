@@ -9,6 +9,7 @@ import { readFile } from "node:fs/promises";
 import { fixtureConfig } from "./day-one-fixture.mjs";
 import { validateSetup, projectRecord } from "../lib/day-one-rules.js";
 import { SCHEDULED_BASELINE_POLICY } from "../lib/day-one-policy.js";
+import { ORIGINAL_LEVEL_ONE_WORKFLOW } from "../lib/original-level-one.js";
 
 async function component(path, name = "default") {
   const bundle = await build({ entryPoints: [path], bundle: true, packages: "external", platform: "node", format: "cjs", write: false,
@@ -27,6 +28,43 @@ test("scheduled setup presents four visible questions and 90 minutes without off
   assert.match(html, /Four configured baseline questions/);
   assert.doesNotMatch(html, /name="selectionMode"|Seven genre cards|<details|<summary/);
   assert.equal((html.match(/name="question:/g) || []).length, 4);
+});
+test("original Level 1 configuration is visible through explicit tabs and never opens a click-to-play game", async () => {
+  const Configuration = await component("components/WeekOneAdmin.js", "Configuration");
+  const html = renderToStaticMarkup(React.createElement(Configuration, { data: {
+    user: { role: "CENTRE_COMMAND" }, weekOne: { progressionMode: "SCHEDULED", originalLevelOne: true },
+    weekOneProgram: { levelOneWorkflow: ORIGINAL_LEVEL_ONE_WORKFLOW, days: [] },
+    dayOne: { draft: fixtureConfig(), setupPolicy: SCHEDULED_BASELINE_POLICY, state: "DRAFT", roster: [] },
+  }, act: async () => true }));
+  assert.match(html, /Programme configuration sections/);
+  assert.match(html, /Level 1 setup/);
+  assert.match(html, /Four configured baseline questions/);
+  assert.doesNotMatch(html, /<details|<summary|Open first-part game/);
+});
+test("original baseline keeps the retry action without coaching for stars or adding a second mission", async () => {
+  const Retry = await component("components/FlightLevelRetry.js");
+  const config = { ...validateSetup(fixtureConfig(), { scheduled: true }), workflowPolicy: ORIGINAL_LEVEL_ONE_WORKFLOW };
+  const html = renderToStaticMarkup(React.createElement(Retry, { data: {
+    user: { _id: "g0", role: "GAMER", energy: 3 },
+    dayOne: { config, state: "OPEN", records: [{ userId: "g0", config, startedAt: config.officialStart,
+      deadline: config.officialStart, submissions: [{ id: "saved" }] }] },
+    weekOneProgram: {},
+  }, day: 1, now: config.officialStart, act: async () => true }));
+  assert.match(html, /Retry Level 1/);
+  assert.match(html, /1 energy/);
+  assert.match(html, /previous submissions and rewards stay saved/);
+  assert.doesNotMatch(html, /beat your best stars|Restart both missions/);
+});
+test("MC can explicitly open original Day 1 from the release controls", async () => {
+  const Release = await component("components/WeekOneRelease.js");
+  const html = renderToStaticMarkup(React.createElement(Release, { data: {
+    user: { role: "MISSION_COMMANDER" },
+    weekOne: { progressionMode: "SCHEDULED", originalLevelOne: true, rulesVersion: 1,
+      days: [{ day: 1, title: "Discover", state: "PREPARED", contentVersion: 1 }] },
+  }, now: fixtureConfig().officialStart, act: async () => true }));
+  assert.match(html, /Open Day 1/);
+  assert.match(html, /research submission does not unlock it/);
+  assert.doesNotMatch(html, /CC controls release/);
 });
 test("new baseline uses neutral task help and a 90-minute timer without flight star coaching", async () => {
   const Discovery = await component("components/DayOneFeatures.js", "DiscoveryMission");

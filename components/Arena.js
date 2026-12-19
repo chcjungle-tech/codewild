@@ -482,6 +482,7 @@ export default function Arena({
       });
       const result = await r.json();
       if (!r.ok) throw new Error(result.error);
+      if(result.redirect){window.location.assign(currentCollegePortalHref(result.redirect));return;}
       enterWorkspace(result.user);
     } catch (e) {
       notify(e.message, "error");
@@ -641,7 +642,7 @@ export default function Arena({
             });
             const result = await response.json();
             if (!response.ok) throw new Error(result.error || "Unable to sign in. Please try again.");
-            if(result.redirect){window.location.assign(result.redirect);return;}
+            if(result.redirect){window.location.assign(currentCollegePortalHref(result.redirect));return;}
             if (tenancy) { window.location.assign(currentCollegePortalHref(`/${prefix(result.user.role)}/dashboard`)); return; }
             enterWorkspace(result.user);
           }}
@@ -748,6 +749,7 @@ export default function Arena({
                 </Link>
               );
             })}
+            <Link href="/bub-v2/day1" className="nav-item" onClick={() => setMobile(false)}><Compass size={18} /><span>Version 2 · Day 1</span><small>V2</small></Link>
             {playerMode && data && !flightMode && <button type="button" className="nav-item" onClick={() => {
               setMobile(false);
               window.dispatchEvent(new Event("vow-monitor-open-crew"));

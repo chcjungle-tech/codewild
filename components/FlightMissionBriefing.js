@@ -16,13 +16,11 @@ import {
 } from "lucide-react";
 import { missionImageFor } from "@/lib/mission-images";
 import { Modal } from "./ui";
-import { firstResearchReady } from "./LevelOneJourney";
 import LevelOneResult from "./LevelOneResult";
 import LevelOneStarGuide from "./LevelOneStarGuide";
 
 // Presentation only: acknowledgement, timer and evidence still use Day 1 actions.
 export default function FlightMissionBriefing({
-  onClaimCheck,
   record: r,
   question: g,
   timer,
@@ -43,13 +41,9 @@ export default function FlightMissionBriefing({
   const verified = r.levelOne
     ? Boolean(r.levelOne.result?.completed)
     : Boolean(submission && r.verification?.status === "VERIFIED");
-  const waitingCheck =
-    r.levelOne?.claimCheckRequired && firstResearchReady(r) && !verified;
   const phase = verified
     ? "verified"
-    : waitingCheck
-      ? "claim-check"
-      : submission
+    : submission
         ? "submitted"
         : r.startedAt
           ? "research"
@@ -59,7 +53,6 @@ export default function FlightMissionBriefing({
   const cover = missionImageFor(r.researchAssignment?.questionId || g.id);
   const title = g.name.split(" · ").at(-1);
   const status = {
-    "claim-check": "Mission 1 secured",
     briefing: "Mission discovered",
     ready: "Ready for launch",
     research: "Investigation underway",
@@ -170,7 +163,7 @@ export default function FlightMissionBriefing({
           )}
         </div>
         <span className="mission-phase-status" role="status">
-          {r.levelOne?.result && !verified && !waitingCheck
+          {r.levelOne?.result && !verified
             ? "Correction needed"
             : status}
         </span>
@@ -205,9 +198,7 @@ export default function FlightMissionBriefing({
           </div>
         )}
         <p className="mission-control-copy">
-          {waitingCheck
-            ? "Mission 1 is saved. Complete the claim check in Mission 2 to finish Level 1."
-            : verified
+          {verified
               ? r.levelOne
                 ? "Your level result is saved. Continue your journey from the flight map."
                 : "Command has verified your evidence. The next level opens when it is released."
@@ -221,17 +212,7 @@ export default function FlightMissionBriefing({
                     ? "Launch when you are ready. The timer keeps running after you leave."
                     : "Read the objective, then accept your mission. Your timer has not started."}
         </p>
-        {waitingCheck && (
-          <button
-            className="flight-mission-action mission-launch-action"
-            data-pip-target="claim-check"
-            onClick={onClaimCheck}
-            disabled={busy}
-          >
-            Play Mission 2 · Check one claim <ArrowRight size={16} />
-          </button>
-        )}
-        {r.levelOne && !waitingCheck && (
+        {r.levelOne && (
           <LevelOneResult level={r.levelOne} compact={verified} />
         )}
         {verified && nextLevel?.available && onContinue && (
@@ -279,7 +260,7 @@ export default function FlightMissionBriefing({
             {!verified && r.verification?.reason && (
               <p>{r.verification.reason}</p>
             )}
-            {!submission.evidence && (
+            {(!submission.evidence || r.levelOne?.result?.status === "REVIEW_REQUIRED") && (
               <button
                 className="mission-log-trigger"
                 data-pip-target="review-link"

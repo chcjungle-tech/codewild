@@ -365,7 +365,7 @@ export default function App() {
       {transactions.length ? transactions.map(t => <div key={t.id}>
         <span>Internal transfer \xB7 Savings</span><b>{money(t.amount)}</b></div>) :
         <p>No transfers yet. Your next move starts above.</p>}</section>
-    <footer>APEX FINANCIAL \xB7 CODEWILD SANDBOX \xB7 NO REAL MONEY</footer>
+    <footer>APEX FINANCIAL \xB7 VOW SANDBOX \xB7 NO REAL MONEY</footer>
   </main>;
 }
 `,

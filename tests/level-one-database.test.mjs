@@ -336,14 +336,18 @@ test(
         { sharedChatReader },
       );
       replay = await read(players[0]);
-      assert.equal((await balance(players[0])).xp,125,"Mission 1 alone cannot improve replay rewards");
-      await dayOneAction(players[0], "claim-check-start", {
+      assert.equal(replay.data.levelOne.claimCheckRequired, false);
+      assert.equal(replay.data.levelOne.automatic.stars, 3);
+      assert.equal((await balance(players[0])).xp, 150,
+        "the current single-research replay earns only the extra 25 XP at submission");
+      const improvedRewardCount = await models.LevelOneReward.countDocuments({ userId: players[0]._id });
+      const improvedAwards = await models.LevelOneReward.find({ userId: players[0]._id, attempt: replay.data.levelOne.attempt }).lean();
+      assert.deepEqual(improvedAwards.map(row => ({ trophies: row.trophies, xp: row.xp })), [{ trophies: 5, xp: 25 }]);
+      await assert.rejects(dayOneAction(players[0], "claim-check-start", {
         ownerId: players[0]._id, researchRevisionId: replay.data.submissions.at(-1).id,
-      }, at(51));
-      await dayOneAction(players[0],"claim-check-submit",{
-        ownerId:players[0]._id,researchRevisionId:replay.data.submissions.at(-1).id,draftVersion:0,
-        answers:{claim:"The AI claims that electric vehicles always cost less to operate.",source:"https://example.org/independent-study",verdict:"UNCERTAIN",finding:"I compared the source with the AI claim and found the costs depend on local electricity prices, driving distance and maintenance. I would check those assumptions before trusting this conclusion."}
-      },at(51));
+      }, at(51)), error => error.status === 409);
+      assert.equal(await models.LevelOneReward.countDocuments({ userId: players[0]._id }), improvedRewardCount,
+        "a retired second mission cannot create another grant");
       assert.equal(
         (await balance(players[0])).xp,
         150,

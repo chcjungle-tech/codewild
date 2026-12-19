@@ -1,0 +1,318 @@
+{
+  "message": "MC: 1440x600 menu has a bounded, usable scroll region",
+  "checks": [
+    {
+      "name": "Global CC retains the existing CMS frame and visible college/cohort controls",
+      "status": "PASS"
+    },
+    {
+      "name": "CC workspace links retain the selected college and cohort",
+      "status": "PASS"
+    },
+    {
+      "name": "V2 summary is compact and uses the prepared run",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 1440x600 menu has a bounded, usable scroll region",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 1440x600 wheel scrolls navigation without moving the page",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 1440x600 keyboard scrolls the focused menu",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 1440x600 final menu item and logout stay reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 menu has a bounded, usable scroll region",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 wheel scrolls navigation without moving the page",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 keyboard scrolls the focused menu",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 touch swipe scrolls navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 final menu item and logout stay reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 menu has a bounded, usable scroll region",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 wheel scrolls navigation without moving the page",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 keyboard scrolls the focused menu",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 touch swipe scrolls navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 final menu item and logout stay reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "CC defaults to a compact overview without mounted editors",
+      "status": "PASS"
+    },
+    {
+      "name": "CC dialog body has safe inner padding",
+      "status": "PASS"
+    },
+    {
+      "name": "CC info opens an accessible dialog",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Escape closes guidance and returns focus",
+      "status": "PASS"
+    },
+    {
+      "name": "CC can type normal text without the value being reset",
+      "status": "PASS"
+    },
+    {
+      "name": "Class date can be edited with the keyboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Class start time can be edited with the keyboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsaved native date/time edits survive refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "Changed date and time persist through the authenticated API",
+      "status": "PASS"
+    },
+    {
+      "name": "Required content is grouped into actionable sections",
+      "status": "PASS"
+    },
+    {
+      "name": "Actionable requirements fit 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Actionable requirements fit 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "Scenario fix closes the dialog and focuses the exact missing prompt",
+      "status": "PASS"
+    },
+    {
+      "name": "Handbook fix opens and focuses the right editor",
+      "status": "PASS"
+    },
+    {
+      "name": "Checklist progress updates before save",
+      "status": "PASS"
+    },
+    {
+      "name": "CC schedule fields keep space from the panel border",
+      "status": "PASS"
+    },
+    {
+      "name": "CC content pane is hidden and inert after navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "CC unsaved content survives section changes",
+      "status": "PASS"
+    },
+    {
+      "name": "CC scope navigation protects unsaved content",
+      "status": "PASS"
+    },
+    {
+      "name": "CC refresh retains unsaved content and selected section",
+      "status": "PASS"
+    },
+    {
+      "name": "CC draft save persists through the backend",
+      "status": "PASS"
+    },
+    {
+      "name": "Automobiles scenario 1 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Automobiles scenario 2 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Automobiles scenario 3 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Nature scenario 1 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Nature scenario 2 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Nature scenario 3 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Economics scenario 1 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Economics scenario 2 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Economics scenario 3 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Space scenario 1 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Space scenario 2 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Space scenario 3 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Worked example 1 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Worked example 2 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 1 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 2 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 3 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 4 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 5 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC can toggle an initially clean checkbox with the keyboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Criterion 1 label accepts real typing",
+      "status": "PASS"
+    },
+    {
+      "name": "Criterion 1 maximum accepts real typing",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 1440px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 1440px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 1024px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 1024px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC modal buttons keep a safe edge inset on mobile",
+      "status": "PASS"
+    },
+    {
+      "name": "CC guidance fits a narrow viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "CC cohort switch stays on V2 with the new cohort and no previous learner content",
+      "status": "PASS"
+    },
+    {
+      "name": "CC college switch stays on V2 and does not retain another college's session",
+      "status": "PASS"
+    },
+    {
+      "name": "Global CC layout fits 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "Global CC layout fits 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Global CC layout fits 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC mobile navigation keeps the same college-scoped workspace links",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

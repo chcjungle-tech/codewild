@@ -42,7 +42,9 @@ test("each Level 2–5 game guide publishes its actual star requirements and rew
       `${75 * day} XP`,
       `${125 * day} XP`,
       `${150 * day} XP`,
-      "saved timers",
+      "shared level deadline",
+      "original saved deadlines",
+      "Opening the second mission does not restart the timer",
       "Factual accuracy",
     ]) {
       if (phrase === "Factual accuracy") assert.match(html, /factual accuracy/);

@@ -1,0 +1,29 @@
+[
+  {
+    "width": 1440,
+    "background": "rgb(48, 41, 27)",
+    "text": "rgb(255, 227, 163)",
+    "button": "rgb(255, 227, 163)",
+    "textContrast": 11.495690612185944,
+    "buttonContrast": 11.495690612185944,
+    "fits": true
+  },
+  {
+    "width": 390,
+    "background": "rgb(48, 41, 27)",
+    "text": "rgb(255, 227, 163)",
+    "button": "rgb(255, 227, 163)",
+    "textContrast": 11.495690612185944,
+    "buttonContrast": 11.495690612185944,
+    "fits": true
+  },
+  {
+    "width": 320,
+    "background": "rgb(48, 41, 27)",
+    "text": "rgb(255, 227, 163)",
+    "button": "rgb(255, 227, 163)",
+    "textContrast": 11.495690612185944,
+    "buttonContrast": 11.495690612185944,
+    "fits": true
+  }
+]

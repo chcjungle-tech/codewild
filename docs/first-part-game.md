@@ -1,4 +1,10 @@
-# Open the first-part game
+# First-part entry and saved flight programmes
+
+New Level 1 runs use [the original Phase 1 baseline workflow](original-level-one-workflow.md): CC selects **Set up original Level 1**, reviews four genre questions and the schedule, prepares Day 1 and publishes Game Rules. MC or CC explicitly opens Day 1. Learners complete one 90-minute research activity; CC verifies the link and privately records the 50/50 external-AI/human baseline. The user-requested retry flow remains available with confirmation, a 1-energy cost, archived evidence and a fresh 90-minute timer from Begin. Staff closes Day 1 and explicitly releases prepared Day 2; marking may remain pending.
+
+The following describes the historical completion-based flight route. Existing learner work retains that policy. The original workflow can be selected only for an unstarted cohort; no records are migrated or reset.
+
+## Historical completion-based flight launch
 
 Centre Command selects **Open first-part game** from the dashboard, Game Configuration or Command Centre for the current cohort. Add at least one active player first. The action requires `game:write` access.
 

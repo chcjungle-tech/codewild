@@ -1,0 +1,74 @@
+{
+  "message": "The simulated lost receipt did not reach the form.",
+  "checks": [
+    "Workspace uses VOW branding and the existing expedition theme",
+    "CC sees five named groups for 25 learners",
+    "CC preparation saves and opens the actual saved account view",
+    "UI preparation created exactly 25 energy and five credit accounts",
+    "One UI save created one prepared run",
+    "No dropdowns or disclosure controls",
+    "CC desktop has no horizontal overflow",
+    "CC authored and approved twelve scenarios through the actual editor",
+    "CC content editor fits a 768px tablet",
+    "MC sees five assigned groups without CC preparation controls",
+    "MC never receives scenario prompts",
+    "MC previews approved SOD before releasing it",
+    "MC opens the approved day through its scheduled control",
+    "MC support note persists without checking in the learner",
+    "Player sees own energy and only one group",
+    "Player shows five energy and 500 group credits",
+    "Player mobile has no horizontal overflow",
+    "Player never receives scenario prompts",
+    "Player does not receive staff support notes or unreleased SOD",
+    "Player can read the approved BUB chapter on mobile",
+    "SOD has an honest waiting state before MC release",
+    "Support resolution is audited without altering learner receipts",
+    "Player check-in and both acknowledgements persist in the V2 database",
+    "SOD release creates one immutable release event",
+    "Phase 2 mobile controls do not overflow",
+    "320px layout has no horizontal overflow",
+    "Reload retains the database accounts without opening credits twice",
+    "Reload preserves check-in and acknowledgement receipts without duplicates",
+    "Opened discovery source cannot be changed in the UI",
+    "Opened content is read-only in the actual CC screen",
+    "Opening displays the approved revision instead of an unsaved local draft",
+    "CC configures and approves a separate Forest content pack through the UI",
+    "MC discussion release waits for every original in its group",
+    "Network discovery and its saved draft survive a real reload",
+    "Unreleased connection and discussion remain absent from Player API data",
+    "Supported revision appends while preserving the original text and evidence ID",
+    "Repeated optional exploration is one visit with no seed payout",
+    "Player feedback and both original/revised responses persist separately",
+    "Phase 4 response forms fit 390px",
+    "Phase 4 response forms fit 320px",
+    "CC sees the released pack frozen in the UI",
+    "Phase 4 leaves V2 energy and group credits unchanged",
+    "Closing and reopening help retains its unsent question without spending credits",
+    "Credit guidance opens inside the help dialog",
+    "Free ordinary help saves without a credit debit",
+    "Competition submit requires explicit shared-account stake confirmation"
+  ],
+  "pages": [
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nEXPEDITION COUNCIL\nDashboard\nCC02\nManage college\nCM\nExpedition setup\nCC01\nExpedition code\nCC03\nJungle events\nCC04\nExpedition records\nCC05\nProject reviews\nCC06\nPlayer monitor\nCC07\nTeam messages\nCC08\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nLeena\nCentre Command\nLog out\nDay 1\nLeena\nCentre Command\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nForest pack approved for MC release.\n\nCURRENT SESSION\nVOW Day 1\n\n18 Dec, 05:31 – 18 Dec, 09:31\n\nOpen\nChange session\nSession and balance rules\nOverview\nContent\nGroups\nReviews\nRewards\nDay 1 basics\nForest\nDaily Five\nKnowledge Forest\nCC activity content\nForest content guidance\nNetwork prompt\nCache prompt\nConnection prompt\nDiscussion guide\nExploration cards\nNetwork research prompt\n\nSaved pack 1 · Frozen after release\n\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nGUIDE’S LOOKOUT\nDashboard\nMC01\nManage players\nCM\nTrail objectives\nMC02\nRescue camp\nMC03\nHonour nominations\nMC04\nProject reviews\nMC05\nPlayer monitor\nMC06\nTeam messages\nMC07\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nMaya\nMission Commander\nLog out\nBefore You Board\nDay 1\nMaya\nMission Commander\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nQuestion Quest released.\n\nCURRENT SESSION\nVOW Day 1\n\n18 Dec, 05:31 – 18 Dec, 09:31\n\nOpen\nChange session\nSession and balance rules\nToday\nLearners\nReleases\nQuestions\nClose day\nGroup in view\nGroup 1\nGroup 2\nGroup 3\nGroup 4\nGroup 5\nQuestion Quest and ordinary help\nVOW 2.0 · group credits\nQuestion Quest and credit rules\nGroup 1\n\n470 available credits\n\nCompetition released 18 Dec, 09:22\n\nAssigned-group questions\nCompetition · Gamer 01\n\nA consented Good question about an unresolved network mechanism.\n\n18 Dec, 09:22 · PENDING\nReply to Gamer 01 competition question\nJudge Gamer 01 Good\nJudge Gamer 01 non-Good\nFree help · Gamer 01\n\nPRIVATE FREE HELP: please clarify this technical issue.\n\n18 Dec, 09:22 · PENDING\nReply to Gamer 01 help question\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to activity\nVOW\nVOYAGE OF WILDERNESS\nGA\nGamer 01\nPlayer\nVOW · Version 2 classroom rehearsal\nVOW Day 1\n\nQuestion saved. Only confirmed competition entries spend credits.\n\nYOUR EXPEDITION\nWeek 1 / Day 1\nYour energy\n5 / 5\nYour group credits\n470\n0:00\nDaily Five\nDAY 01 · DISCOVER & CONNECT\nYour flight path\nShow flight map\n08 · Forest\nCurrent stop\nSaved milestone\nAll checkpoints\nCHECKPOINT 08 / 11\nSaved\nKnowledge Forest\n\nFollow the trail. Investigate independently, save your own explanations, then discuss and refine.\n\n01\nNetwork\n02\nCache\n03\nConnect the Dots\n04\nDiscussion\n05\nExploration\nFOREST RESEARCH\nNetwork\n\nPRIVATE FOREST NETWORK: independently explain how a network connects devices, using your own example and an uncertainty.\n\nOriginal Network response\n\nMy independent original Network explanation before discussion.\n\nSubmitted 18 Dec, 09:22\nSupported Network revision\n\nMy supported Network revision after discussion; the original stays saved.\n\nSaved separately 18 Dec, 09:22\nStaff feedback\n\nFactual staff feedback linked to the supported evidence, separate from the original.\n\n18 Dec, 09:22\nYour supported revision\n\nDraft version 3 · This revision will not replace your original.\n\nSave Network draft\nSubmit Network revision\n\nUnsaved work · save before leaving this page\n\nContinue your journey\nHelp & Question Quest\nForest · your saved journey\nMeet your group\nHelp & Question Quest\nOrdinary help\nFree · no energy or credits\nCompetition\n30-credit stake · Good +50\n\nGroup 1 · 470 available group credits\n\nCredit rules\nOnly a successful competition submission spends 30 credits. Good earns a separate +50; non-Good receives no refund or award. Correction debt blocks spending until repaid. Ordinary help stays free, including after class; staff reply during working hours.\nQuestion Quest and ordinary help\nVOW 2.0 · group credits\nFree ordinary help\nCompetition · 30 credits\nYour question\nI approve the 30-credit debit from my shared group account.\nMC may select this question for our group's public discussion.\nSubmit competition question · 30 credits\nYour private questions and replies\nCompetition\n\nA consented Good question about an unresolved network mechanism.\n\n18 Dec, 09:22 · PENDING\nFree help\n\nPRIVATE FREE HELP: please clarify this technical issue.\n\n18 Dec, 09:22 · PENDING",
+        "alerts": []
+      }
+    }
+  ]
+}

@@ -3,8 +3,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { RotateCw, Smartphone } from "lucide-react";
 import { requestLandscapeMode } from "@/lib/landscape-mode.js";
+import { isBubV2PortraitPage } from "@/lib/bub-v2-ui.js";
 export default function OrientationFrame({ children }) {
   const path = usePathname() || "";
+  const portraitAllowed = isBubV2PortraitPage(path);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const mounted = useRef(true);
@@ -13,8 +15,8 @@ export default function OrientationFrame({ children }) {
     const dialog = landscapeDialog.current;
     const portrait = window.matchMedia("(orientation: portrait) and (max-width: 767px), (orientation: portrait) and (max-width: 1024px) and (any-pointer: coarse)");
     const sync = () => {
-      if (portrait.matches && !dialog.open) dialog.showModal();
-      else if (!portrait.matches && dialog.open) dialog.close();
+      if (!portraitAllowed && portrait.matches && !dialog.open) dialog.showModal();
+      else if ((portraitAllowed || !portrait.matches) && dialog.open) dialog.close();
     };
     sync();
     portrait.addEventListener("change", sync);
@@ -24,15 +26,16 @@ export default function OrientationFrame({ children }) {
       window.removeEventListener("resize", sync);
       if (dialog.open) dialog.close();
     };
-  }, []);
+  }, [portraitAllowed]);
   useEffect(() => {
     mounted.current = true;
+    if (portraitAllowed) return () => { mounted.current = false; };
     const mobile = window.matchMedia("(any-pointer: coarse)").matches && Math.min(window.screen.width, window.screen.height) <= 1024;
     if (mobile) requestLandscapeMode({ orientation: window.screen.orientation }).then(result => {
       if (mounted.current && result === "unsupported") setStatus("Your browser cannot turn the screen automatically. Rotate your device sideways to continue.");
     });
     return () => { mounted.current = false; };
-  }, []);
+  }, [portraitAllowed]);
   const enterLandscape = async () => {
     if (busy) return;
     setBusy(true);
@@ -44,7 +47,7 @@ export default function OrientationFrame({ children }) {
   };
   return (
     <div
-      className={`orientation-frame landscape-enforced ${/\/question-quest\/?$/.test(path) ? "focused-quest-view" : ""}`}
+      className={`orientation-frame ${portraitAllowed ? "bub-v2-portrait" : "landscape-enforced"} ${/\/question-quest\/?$/.test(path) ? "focused-quest-view" : ""}`}
     >
       <dialog ref={landscapeDialog} className="landscape-required" aria-labelledby="landscape-title" onCancel={event => event.preventDefault()}>
         <div className="landscape-prompt">

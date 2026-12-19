@@ -1,0 +1,2786 @@
+[
+  {
+    "Path": "app/[workspace]/[screen]/page.js",
+    "Hash": "74C5132BF4F176D0BF1B6E326A6866D5D84A3745FDB336FE6156C0D0B2B1C589"
+  },
+  {
+    "Path": "app/[workspace]/layout.js",
+    "Hash": "6BC679CA4C64B3D161431B3FF80E961D37441EA411FC3F3ACA4B554ED4BCDEC8"
+  },
+  {
+    "Path": "app/academy-companion.css",
+    "Hash": "DB12C5E6B3627DF894E67933F0454D774AAADD182FF7C40E3022C331CD83A0F6"
+  },
+  {
+    "Path": "app/academy-level-review.css",
+    "Hash": "FD9633CF33152672851D7928AEB5C4AE6676B73BB2C203B160D721A1DA701C87"
+  },
+  {
+    "Path": "app/academy-retry.css",
+    "Hash": "5B4441180989408AF2699F0AF7074F002C02E956B5915BA3A2C10D986612F701"
+  },
+  {
+    "Path": "app/academy.css",
+    "Hash": "F1268629D8FC9767C185AE7573CC92ED4E019F3E48DCF0A301BB63F40E25A78E"
+  },
+  {
+    "Path": "app/alumni-map.css",
+    "Hash": "41D299B55A39EBC712764D29E3F3F308C6E330B61A4A5CE53AA3056DD57BAADE"
+  },
+  {
+    "Path": "app/api/[...path]/route.js",
+    "Hash": "6C589A9E5660E09AEC828FC967F2A51C25DAAB0621FE41819D6E7321A19BCC5B"
+  },
+  {
+    "Path": "app/api/academy/route.js",
+    "Hash": "0A4F8D1AA5862F8B7919DAA8642D1C3B591B0212CE3CE45D03244FDDC8B66C89"
+  },
+  {
+    "Path": "app/api/college-management/[...path]/route.js",
+    "Hash": "70CC5401099A5532BA2DCD475A60D58E6F5507BB4D71FE2CB00D04A935A018CC"
+  },
+  {
+    "Path": "app/api/github/callback/route.js",
+    "Hash": "E6A28B5BCF6D7085C195A7B701D53CE15F2EC9616BD3FEFAA6B80AAD406D3B16"
+  },
+  {
+    "Path": "app/api/github/route.js",
+    "Hash": "FB0689C4AD5A2B211B23AB2D944185328D2E3C17A0B4C4DF5DC5B28202EE0184"
+  },
+  {
+    "Path": "app/api/group-discussion/route.js",
+    "Hash": "B7414B5DC43707D85A4AFF9679D51CC89479CDB6828FE7A5E1AF1856A25DEF38"
+  },
+  {
+    "Path": "app/api/health/route.js",
+    "Hash": "83F2AFED5360697F51E824F053C4CEC1DD54B69BE7FBA1474116B1528B508D4A"
+  },
+  {
+    "Path": "app/api/messages/route.js",
+    "Hash": "C2A2AACF61D1ED904828F5F2626CCC0CFA9EB2949CD5F63187A41BA8610C327D"
+  },
+  {
+    "Path": "app/api/pilot/cron/route.js",
+    "Hash": "48114E1D659147A9BA89329C91439B1E5E660C4BBE433A302D59450D9F9147EF"
+  },
+  {
+    "Path": "app/api/pilot/files/[id]/route.js",
+    "Hash": "77AFDE9A87673990AC9379D2112599799DC79B9AF49DED8F842FA00C715A2B88"
+  },
+  {
+    "Path": "app/api/pilot/marks/route.js",
+    "Hash": "5A49DAD9276A63404A9A5EE355EDF0D74658C62601DB753C680A2C07DC852B67"
+  },
+  {
+    "Path": "app/api/pilot/route.js",
+    "Hash": "866DA28D8B7DDD65764DD675B259C62029BB15482215C209C87D34234230E1D3"
+  },
+  {
+    "Path": "app/api/pilot/source/route.js",
+    "Hash": "A2B8948868A695456119BA8C35701681BAEBDAB1763AB30260902D051369F927"
+  },
+  {
+    "Path": "app/api/pilot/storage/route.js",
+    "Hash": "C7821FFCA5F7A7D0D7F351A1D1C081502890D6D0CF7C43862496590D9E4CBC1B"
+  },
+  {
+    "Path": "app/api/platform/[...path]/route.js",
+    "Hash": "274C4866B7DD1CB9CCAF70BD7F521A15AAE6234E8235C168937E5FC5A040FA61"
+  },
+  {
+    "Path": "app/api/player-monitor/maintenance/route.js",
+    "Hash": "717A517E4D114DA828320BFF59643CF3CC481D9ADC9C52220AC158D5C72F0BAD"
+  },
+  {
+    "Path": "app/api/player-monitor/route.js",
+    "Hash": "ABE2C54FE6D7EDF9A650A31CCE0B43A934D2B92F8F394E51CCA12A968525CCF8"
+  },
+  {
+    "Path": "app/api/player-monitor/webhook/route.js",
+    "Hash": "DC0850BCB33AE325946E066F9170B04C8E204F1739831128994358FDEA7C1C17"
+  },
+  {
+    "Path": "app/api/question-quest/route.js",
+    "Hash": "0D0887FF2E3F2633017C472EFD16DD10924A649C828F0B5EEEDCAD69224CAB0E"
+  },
+  {
+    "Path": "app/api/recovery/[action]/route.js",
+    "Hash": "8E6BD57CF277AE3FD2BC6B4ECD5EA14106DBEE77043F7FFECE5078939A3661AA"
+  },
+  {
+    "Path": "app/api/staff-help/route.js",
+    "Hash": "DC7EF20314C9F98B02E813F1649F5B02F5A5073CEA8CD51867A318B003CC5AEC"
+  },
+  {
+    "Path": "app/api/team-lab/local/route.js",
+    "Hash": "057B879A6591CB9A7998FDE6904E0942E66769580299A641F64BAD462B1E4636"
+  },
+  {
+    "Path": "app/api/team-lab/route.js",
+    "Hash": "09FA5CC3A7DF6E3388F60E15B1D15E68F29BE8E933A795DCC906EB43E58748DE"
+  },
+  {
+    "Path": "app/attendance-register.css",
+    "Hash": "D241B149647B4C6E3C1A9DB9AF5C8203183ED1AF3936CB28EB41FEB67F8E0B70"
+  },
+  {
+    "Path": "app/attendance.css",
+    "Hash": "62FC22209D43EE21E2DFFF49B3199CAFB04343C88A7B317E3560ADBCAE82D6C3"
+  },
+  {
+    "Path": "app/avatar-dressing-room.css",
+    "Hash": "D1112A96D0EB5DA0665DED34ED5AADE7241576BEDF46F6C05621FB5176F1558F"
+  },
+  {
+    "Path": "app/avatar-sticker-studio.css",
+    "Hash": "E17B6E54DA06A394A9986A6466FB576A753958271DB7D38D7A32F3B83D5373E4"
+  },
+  {
+    "Path": "app/avatar-studio.css",
+    "Hash": "1FF525F4FC5B0696F61AE9FBFFF38EF2E28285645EA4E2C25058D0995F1DFAFA"
+  },
+  {
+    "Path": "app/blended-header.css",
+    "Hash": "0535ACB0C7E8C5EF1EC10D06253154B5C8F15414A14BC6F16594BEF34E319F4E"
+  },
+  {
+    "Path": "app/build-hand-in.css",
+    "Hash": "64D19A51E72D72235478ED0D8E34BF9349CE76DC77D16626F7A5B250BB57E152"
+  },
+  {
+    "Path": "app/camp-residents.css",
+    "Hash": "D920EDC317B9732343B2EE9B787DB70BCF58AD340183EBE35F3B199B02F0B1E7"
+  },
+  {
+    "Path": "app/campfire.css",
+    "Hash": "46FE9C892FC8BA26A521CBDFB5472DE2E3DA88996FE04ACCBE91A3922E282665"
+  },
+  {
+    "Path": "app/cc-dashboard.css",
+    "Hash": "8AA23C65B366DC20F5515B8CE7BB842B5B354B3D5BBD80196BA5C97119A82765"
+  },
+  {
+    "Path": "app/characters.css",
+    "Hash": "415A1B37C8FB89E97E1B1F0D333EE3E6F816A4F40D9C8613BB334D46E9E86D16"
+  },
+  {
+    "Path": "app/code-field-errors.css",
+    "Hash": "4B277D5C29BAF956C500E922657447EE9C5A4EA95192320B558D80A1F324A96E"
+  },
+  {
+    "Path": "app/code-lab-theme.css",
+    "Hash": "DEB5940F002CFEB8357C2DF38DD92EA2669B6A53530B2021BB08958AA51929FE"
+  },
+  {
+    "Path": "app/code-studio/page.js",
+    "Hash": "836B6A90EC8F3C4B2F20B3ADAECC33051DC5A83E484E3B83F7F282C134CEF88D"
+  },
+  {
+    "Path": "app/cohort-calendar.css",
+    "Hash": "E5BBB1780FAFE09CF337F83080F1EE887DAAC138289D2A980BB24CEE528784BE"
+  },
+  {
+    "Path": "app/cohort-management.css",
+    "Hash": "D072A43E9B87E4C1EA9725B2D9711B5FD4591E4470D6735F23453D5DD5A30687"
+  },
+  {
+    "Path": "app/cohort-release.css",
+    "Hash": "D1588982B33D184E166F3C930036019833AD9EA7F5E9F4E270B09F71507DEB7A"
+  },
+  {
+    "Path": "app/college-lifecycle.css",
+    "Hash": "7FB35B8BFDE53618C8F6FBE78ECE9658AC53CF444AB44CFD2DE1AFE6B0149614"
+  },
+  {
+    "Path": "app/college-management.css",
+    "Hash": "8D9CB533A76F5FA9EF0F67810C8BE79427084A39E62891E00C66B41267C7E9A8"
+  },
+  {
+    "Path": "app/college-portal.css",
+    "Hash": "525E3587F91F15F63F3F3FBC08F66BA426820DB79C5D62EACF2AF485B01C0EAE"
+  },
+  {
+    "Path": "app/college/page.js",
+    "Hash": "741B73DCA73077214F1D795F1A0AFFDEFF9BA3C662E8EAFB7CB6F04FBFA49DF1"
+  },
+  {
+    "Path": "app/day-one-setup.css",
+    "Hash": "15F03BE1C8B217E3931FE05002477BE1C219E7139ECC20CDE98827638EA3EC69"
+  },
+  {
+    "Path": "app/discussion/dashboard/page.js",
+    "Hash": "F75D40417B10B9ABA3B7743740BA21187F523BB2CE94BDE43C18323A7CBF349C"
+  },
+  {
+    "Path": "app/error.js",
+    "Hash": "E7B81468FC58C2D0CC59614EC405E1915DD149810CD5C26AC197390F201203A9"
+  },
+  {
+    "Path": "app/expedition-login.css",
+    "Hash": "BE1E771DF150CA614F4F20A4A24769F98DACC0027B6E146828E97E62167E016F"
+  },
+  {
+    "Path": "app/expedition-pages.css",
+    "Hash": "5C68CC9E767BB5909C80A9943EEF0EB58FDE5D5AFCA5B0E05CBF48A58F558CE5"
+  },
+  {
+    "Path": "app/expedition-setup.css",
+    "Hash": "6A8D94AABEF03F3C367FF6BE6B6EAA74889B00E74F3E7957052A4DF5328AB80A"
+  },
+  {
+    "Path": "app/expedition-theme.css",
+    "Hash": "3F9803568CA1A433497D2EE8C2B5BBAD3F80E56CC13764C40047C915B445B895"
+  },
+  {
+    "Path": "app/experience-celebration.css",
+    "Hash": "86037CFF4B1F50C35840E3949A0B896A3CC9FB8DCFFE3F2B9C851E0FAB9B06D5"
+  },
+  {
+    "Path": "app/final-flight-ui.css",
+    "Hash": "E8D29F7F97ED98B59711A374470BBD98188DC6E1191E881FA191C2281AD06B8C"
+  },
+  {
+    "Path": "app/first-discovery.css",
+    "Hash": "C56B3F032A85D9B415FA33C6C903480FF7EEFCC73966EFE4580AA29B9AF33ECE"
+  },
+  {
+    "Path": "app/flight-briefing.css",
+    "Hash": "C7BE1080D5E384C374283D012A6B93C58A3124CCFE92F9EC46F2DB8C79E98C2B"
+  },
+  {
+    "Path": "app/flight-experience.css",
+    "Hash": "EF16D3D0BA0DED07416B2EF29A5AE1DFDEEF459BAAAFF2D0C5D4B65295079D7A"
+  },
+  {
+    "Path": "app/flight-finale.css",
+    "Hash": "6355B13A67A1A23297C02D6F3DE1641C29E1B5AF8849A1DC9D2FDE1CEB468789"
+  },
+  {
+    "Path": "app/flight-mission.css",
+    "Hash": "C6E21281F126E965D0ADF864780FF5432EA763675C272B6D66F88C85E47D10FE"
+  },
+  {
+    "Path": "app/flight.css",
+    "Hash": "0EF1EDE48BA7C69D09F56C2360F2D01131ED3F7495A914365E2C9849BCE2344E"
+  },
+  {
+    "Path": "app/forms.css",
+    "Hash": "A71C66FB73B001387689977DEF891241C274EDA137FC470C12D93C275AE00C85"
+  },
+  {
+    "Path": "app/foundation-console.css",
+    "Hash": "55698DC40DE1D34892F180C77840382766B08146C4DD604C8150A383A907C2EA"
+  },
+  {
+    "Path": "app/foundation-conversation.css",
+    "Hash": "A354B38DA71B9538CE5AB1CBBC3E5404A233E8F27ECAEB2396C84E29BDC3661E"
+  },
+  {
+    "Path": "app/foundation-missions.css",
+    "Hash": "53762BD4824C80EBDCB7E6578F3E1CF90CEF12DC1A256810B8EE7F478207033E"
+  },
+  {
+    "Path": "app/game-forms.css",
+    "Hash": "ED564305C550D6973122660F4262B13F912F9D41BF3469E3855EBB44434BD632"
+  },
+  {
+    "Path": "app/game-loading.css",
+    "Hash": "272301D712939A68945F6D879C326BF0458E929EAA81A83B0351404DCA355B19"
+  },
+  {
+    "Path": "app/game-map.css",
+    "Hash": "1A741594B05AB6FBEEC12269EF443D313F273FC27B3107486404BEF894C3AE60"
+  },
+  {
+    "Path": "app/game-stations.css",
+    "Hash": "42EB1AC116B728842DFD9B0371F762C901531927E1D9AA9EEC49F1EFB7BC4348"
+  },
+  {
+    "Path": "app/global-cc.css",
+    "Hash": "9F36C242405DD75AE3291E93F0FEA15622A2DD0A6FC504852999EE4EBA350AB1"
+  },
+  {
+    "Path": "app/globals.css",
+    "Hash": "D2BCCF214EB0AC138434E7F1EC138A4B9870D66A1EF836A529FCC025A8241C67"
+  },
+  {
+    "Path": "app/investigation-deck.css",
+    "Hash": "DEE529829D78D808C9CAE1DBC7EDDB49459677888FEFA299C6EB63C4DEBAF6EF"
+  },
+  {
+    "Path": "app/jungle.css",
+    "Hash": "078F9C51EB87BAF6053783B9533BE2A4D7F56F45C35D8CBC3361C185B05D6BEC"
+  },
+  {
+    "Path": "app/lab-workspace.css",
+    "Hash": "A7657ED045F9F515608A3BF268AFDDDF09B75082AEFF80C66AB5A31D45BAC911"
+  },
+  {
+    "Path": "app/layout.js",
+    "Hash": "2A9E6C2A05376DAA4FB6402F990E25D65BEDF9446E08274319617DB3AB3C148F"
+  },
+  {
+    "Path": "app/league-medals.css",
+    "Hash": "35A7D556C0A8F0092C5184DC4A7718ED2CE675A349D503138DAFD10D8D04F3C3"
+  },
+  {
+    "Path": "app/level-briefing.css",
+    "Hash": "19DF170BD8743F2841BC471ADE0B61BA82A8E4B9650838B8CED322E46B3C6BED"
+  },
+  {
+    "Path": "app/level-emblems.css",
+    "Hash": "BC771E781FD99703D153A009943351D130EF87878DA01B2BD4E60E73C239370D"
+  },
+  {
+    "Path": "app/level-one-results.css",
+    "Hash": "0CC5990BE7852FE3688D89469E241D011D4D3EA1037657C5744F178670559110"
+  },
+  {
+    "Path": "app/level-three-missions.css",
+    "Hash": "28C5D228955975366418D90A584F9A20C174F9808D061367294EE516851B23CF"
+  },
+  {
+    "Path": "app/level-two-comics.css",
+    "Hash": "19793D94D457F0DCE79C6170E24827B12D6935AEC43634A20BEBAB0FAF43D481"
+  },
+  {
+    "Path": "app/level-two-missions.css",
+    "Hash": "E21B579583EDA040827802347826A696741D2D2D86FBC21204AAC0B38285C266"
+  },
+  {
+    "Path": "app/level-two-story-board.css",
+    "Hash": "946D1DEFAA266B80F836A972EE8DC7232C6A08559A3F4A53243B24CA713E0652"
+  },
+  {
+    "Path": "app/loading.js",
+    "Hash": "1236FE4266865F316600C247B0D15FAAAED8DDC691695EEFCEF7FA77B87AD386"
+  },
+  {
+    "Path": "app/manifest.js",
+    "Hash": "DCABD308D1A99D9D77178FBBCCAD748F55DB856A42442EC87E454C0E9525C9BB"
+  },
+  {
+    "Path": "app/map-navigation.css",
+    "Hash": "3F81792B484CC1F85072632E49A2C60F55C6C5CF1FC4EBB45E4331D2E9B2BB90"
+  },
+  {
+    "Path": "app/mission-adventure.css",
+    "Hash": "C0AC782BA7D2CC9AB81BAC5EA88EAA506C3B99AB945037A566B817E859656460"
+  },
+  {
+    "Path": "app/mission-comms.css",
+    "Hash": "C1266FE02CF61D0B0E305C9D455BF97D76B88D5D74440EC9BD2F3EDD3EC257F1"
+  },
+  {
+    "Path": "app/mission-map.css",
+    "Hash": "C7FC29876F4DE25CC565F9B628D946693462877C7B3D2DE27FB737737731B5DE"
+  },
+  {
+    "Path": "app/mobile-orientation.css",
+    "Hash": "4E0A76778CB289BC0B8FC9BD5A9D46ECA7CE8CB72356C021E81A325674240385"
+  },
+  {
+    "Path": "app/navigation-account.css",
+    "Hash": "47FBAC70AE044F4342629C3732F6FEC24C6F132853107686C5A84B24B2876DAE"
+  },
+  {
+    "Path": "app/not-found.js",
+    "Hash": "7BCA922C4101C0E05DC8D15616D6E773AECF3F5A4468F6B9972098F6FC41AB3D"
+  },
+  {
+    "Path": "app/notifications.css",
+    "Hash": "3B068AF906EDDEB7CB24D56D216035C4A4A916FE7ECCF3713FD7BF07F2154E5F"
+  },
+  {
+    "Path": "app/objectives.css",
+    "Hash": "3B5BDD8DD5E0E342DDEEE085C7A9101D0B1A40B99A443E875C95716C34628E4D"
+  },
+  {
+    "Path": "app/page.js",
+    "Hash": "76D4BD9A80AAB396835491AA35744DA5165F19E8F14D7D1C2270B7B8CA754FE5"
+  },
+  {
+    "Path": "app/pilot.css",
+    "Hash": "94FC01B53DAF2AB9399B4AE8EC31784FD4181E4B711EAFD9B2C43990760F76CF"
+  },
+  {
+    "Path": "app/pip.css",
+    "Hash": "F6D0D30540DFD2FC1233D732F03632BCABF70E3A8FD021C0D7D944EF0AFFE149"
+  },
+  {
+    "Path": "app/platform/college-create.css",
+    "Hash": "81C8E08237D4250D08642799BD7B9D5D14723249AF64381D31C897F6E1B17E28"
+  },
+  {
+    "Path": "app/platform/colleges/[collegeId]/edit/page.js",
+    "Hash": "008F2FB0C83F11FAE2FAADB05646BA16BD8D5BBDD913751368DF6F107833F569"
+  },
+  {
+    "Path": "app/platform/colleges/[collegeId]/workspace/[cohortId]/[screen]/page.js",
+    "Hash": "1E6F5DB5C343E9454C8FD37BB585A28070647181A537047D6492BCAD2302CF69"
+  },
+  {
+    "Path": "app/platform/colleges/[collegeId]/workspace/[cohortId]/layout.js",
+    "Hash": "7960A47C164EE3D4D0DAF54256D19FA80FCEACEDA0FBF037CC04ECA9D6B79307"
+  },
+  {
+    "Path": "app/platform/colleges/new/page.js",
+    "Hash": "23F9EAC5391136E38C0EEE8375C7F6FC3FF2DC8657F908FF6EC4B85BEEE01BC3"
+  },
+  {
+    "Path": "app/platform/error.js",
+    "Hash": "A0C81C6E6BED9D0A4DF8384ED09092FC3F517350CE173E0A6EE73E598752422E"
+  },
+  {
+    "Path": "app/platform/page.js",
+    "Hash": "AAB5FAAF886B803FD24BD0744099255B4B56BADBD5E2C1EC2BB41DA7675227A0"
+  },
+  {
+    "Path": "app/platform/platform.css",
+    "Hash": "BB069C9B7193E7F2E402F3876AD47803043679738004A3B866FFBBB17ECD7D57"
+  },
+  {
+    "Path": "app/player-level-progression.css",
+    "Hash": "B3DD445EF9DCDBCC18A8291198AA96A653DD0D4DECD06CF5A5040F12E9CE1606"
+  },
+  {
+    "Path": "app/player-levels.css",
+    "Hash": "9F463C353DA11F5B9B261496430611BC9C612B65E393CF4665A7D7582E5CCC67"
+  },
+  {
+    "Path": "app/player-monitor.css",
+    "Hash": "B2EF6C00326B55F5CC3EBA4F4FE8E080D2CD5EFB8E8E1CC8AB952DE4A5D46FCA"
+  },
+  {
+    "Path": "app/player-password-reset.css",
+    "Hash": "3C2C0008DCFFF8131FBEAE3D39CF8E4C4CE3199EDC4EF832BC7A1EBC047B4DFC"
+  },
+  {
+    "Path": "app/player-profile.css",
+    "Hash": "8EB39065FED4BB7410F7FDB1621EB61CF5AE38B59823C81990F0D4FE1D69700F"
+  },
+  {
+    "Path": "app/player-responsive.css",
+    "Hash": "6A062216EEE1141288D0C68173B19B9446BDA82C96E2579C7ED9E0D253F9B1E1"
+  },
+  {
+    "Path": "app/projects.css",
+    "Hash": "718948A44AFA3376B7484465BD3C7D5F24D84015C2AFE405C866486C149F8BD9"
+  },
+  {
+    "Path": "app/question-quest-mobile.css",
+    "Hash": "E30230D885CE9E51377AA21FFAA72BA35B2E53714CF1229C4F00429E85A1F2B5"
+  },
+  {
+    "Path": "app/recover/page.js",
+    "Hash": "AC2C8196EC604CA4D7736C170818F976D903C3E50F62140E34A5E13BCA948F16"
+  },
+  {
+    "Path": "app/research-choice.css",
+    "Hash": "089C1110C37C0E898F008BB41D27C4A9B161F22662FF85B76096499D5A262D01"
+  },
+  {
+    "Path": "app/reward-transitions.css",
+    "Hash": "35FE501B8233B9F628C196C903F260B85FE6F5F803171FBE54F1997E7AF506FD"
+  },
+  {
+    "Path": "app/signal-lab.css",
+    "Hash": "BECCED187B78B8AE8BF36C888A15CDB66FDB3210E7DE7C7CA74F7C6EDA7C6053"
+  },
+  {
+    "Path": "app/simple-level-three.css",
+    "Hash": "20BE01DBE707E934C53F024AE630DCB50BA8697BF544D0AFD36B7C703708C8E4"
+  },
+  {
+    "Path": "app/sky-journey.css",
+    "Hash": "741B9E2C03CB45D9C6442EE8F1F061CA8AC2F60AF79359988E74E5E646CE6D36"
+  },
+  {
+    "Path": "app/staff-help.css",
+    "Hash": "124AEACB99C0BB736969015D3B80628F084A5D37515350F3F5260CA29E7D879F"
+  },
+  {
+    "Path": "app/star-guide.css",
+    "Hash": "066F5A374D447504FAE73B88E8AC6E2971ED6314B9A5A170EBCA9014FF9B9B86"
+  },
+  {
+    "Path": "app/support-console.css",
+    "Hash": "97BA3BC420267407D7C445587FA6F0B22FEE4DCD2BC3AADC6F6CCB2F47510875"
+  },
+  {
+    "Path": "app/team-lab.css",
+    "Hash": "731A7D9F3E0B245ED12DDD7FAE92458FA63D3B93404B0E0C88B89BC11A3D3DE9"
+  },
+  {
+    "Path": "app/team-messages.css",
+    "Hash": "D0CFF96FFF4E20FD958751A8B4E2A2FA986070744A73AEF6B26239A044D7A60B"
+  },
+  {
+    "Path": "app/team-repository.css",
+    "Hash": "78F00727E779017E57302BDAA4D2A9DF1B6CDD3BF0649F5917626545F2573CAF"
+  },
+  {
+    "Path": "app/trail-objectives.css",
+    "Hash": "500B0728EED8649C518DFE866CE2FB99874C1272279C9989F86CA5F47BF421F3"
+  },
+  {
+    "Path": "app/typography.css",
+    "Hash": "141BCC170F601A9C356D999D4E584116C8B8C1516BE7EAFAF254EACE2FAE143B"
+  },
+  {
+    "Path": "app/vow-brand.css",
+    "Hash": "181B83F3F2AA5115690EBCA38ADD7468B376A0B6345C6E96DFD125F214AE9F18"
+  },
+  {
+    "Path": "app/week-one-stars.css",
+    "Hash": "48A76C8E9AB0954A101E57892C87B1D416ECCFAB5DA5B30E61AE3E547F56E5BD"
+  },
+  {
+    "Path": "app/work-history.css",
+    "Hash": "26CC8A00755457CC41CEB75C51E83BE1CDA486AD2EA2C03E143595179B9B9DE7"
+  },
+  {
+    "Path": "app/workflow.css",
+    "Hash": "5F2C0A98763B9A2402EF156BCB50CF35AE26179917DD865CDFFF7E6920812C15"
+  },
+  {
+    "Path": "components/AcademyAvatarDialogue.js",
+    "Hash": "1C1A7B2C5688E56901D579BA665E430F6770EB895B89D65A33D2554A95348BDE"
+  },
+  {
+    "Path": "components/AcademyCompletionCelebration.js",
+    "Hash": "46F949EA3B9679D9B3DF29AB89FEE09FF6BAFB7D25983EC7780FBF4ABA688BBB"
+  },
+  {
+    "Path": "components/AcademyInputSignals.js",
+    "Hash": "6B2A7B13012CB4F68C2AC15FD25D7FAED53AB62ECB1E63F6F472CE82274E903A"
+  },
+  {
+    "Path": "components/AcademyLevelMission.js",
+    "Hash": "BB8A7C0EC64C28D514F7849EE763F71DF59E8B443C630FE7DC40827D4BACEFBB"
+  },
+  {
+    "Path": "components/AcademyLevelReviewPanel.js",
+    "Hash": "5BEB093EAEC4D37655F4082131047914F516E0C2FB72D3BD5256EA7EF4B6DECD"
+  },
+  {
+    "Path": "components/AcademyMilestoneCompanion.js",
+    "Hash": "2978A27AE5790AC36C877B1D3A8E22F2B2D831CFFC0BE2E2114A8DF4E0F8C77D"
+  },
+  {
+    "Path": "components/AcademyObjectivesHub.js",
+    "Hash": "9E251ADEDB47003C5187947F693D291B00538C127ECBFEE215E42FBEE0DAB309"
+  },
+  {
+    "Path": "components/AcademyProjectStudio.js",
+    "Hash": "4E434EFA7016B6C0C387035C15E7BEDF68BCCA715333E89ED41341CDAF76A59E"
+  },
+  {
+    "Path": "components/AcademyRetryCompanion.js",
+    "Hash": "8CC4AC02493FE1D1D2B0086AC7570DE88DEB300A5EFA1D34A4310574857A04D5"
+  },
+  {
+    "Path": "components/AcademyRewardPanel.js",
+    "Hash": "9623838D5834024587F372BC96C47C1A761409466A59A5816EA5FAFC8B0DDB24"
+  },
+  {
+    "Path": "components/AcademyRewardReveal.js",
+    "Hash": "61DBFF6717FE20E5398A45F6B46D8E9470FCFB8B0E3ACE26D4B499B3F73135A4"
+  },
+  {
+    "Path": "components/AcademyStars.js",
+    "Hash": "E8CB612E926A337874B25E7113DF55618E33A248121A0A1A7DB04E77CC296FCD"
+  },
+  {
+    "Path": "components/AcademyTeamResults.js",
+    "Hash": "E90A04ED0F35D2CE7BC2830130CFF6BAD4ECD8929DD8B9B9257CFFD7DB00C8D7"
+  },
+  {
+    "Path": "components/AlumniLevelBriefing.js",
+    "Hash": "A0017EAB28C2F3636B5158322B4E2110D77EB4318F2B2BF90FA8812E098F50ED"
+  },
+  {
+    "Path": "components/AlumniSprintHistory.js",
+    "Hash": "D3A0872A36784C6D3DA0BBD5A0D8ABCC61754BAEA647902806E1680CAF384155"
+  },
+  {
+    "Path": "components/Arena.js",
+    "Hash": "C2CD6D8EDAFC7C3DD0D0F9C487CF4443E193F7657056377A32E8EBC936AAA413"
+  },
+  {
+    "Path": "components/AttendancePrompt.js",
+    "Hash": "5A5EB2F1B2D44A04EF2B97515F795C5995612692CCEB22FD3DC77C54B34C6109"
+  },
+  {
+    "Path": "components/AttendanceRegister.js",
+    "Hash": "25EB36ECD56CF015C1D8DFA0EEB5482CB3607BB19A26A2C5F3958C2C64FC4F10"
+  },
+  {
+    "Path": "components/AttendanceSetupPanel.js",
+    "Hash": "2A9E4A15DA059CFED5A7FF6204DFB9386D0D603A8F602AC8152299AB5E828DF7"
+  },
+  {
+    "Path": "components/AttendanceShiftEditor.js",
+    "Hash": "5D070823F18CC38EA76D492EE360CD72BCAEAFE5C1214B0D8891BCE8A861185C"
+  },
+  {
+    "Path": "components/AvatarModel.js",
+    "Hash": "630DC3360C1AA2BE97A04481AD1DE1FA675299BF79ECDAFD6DB4392BA704F0B8"
+  },
+  {
+    "Path": "components/AvatarPortrait.js",
+    "Hash": "11D8E7D95835994253F6BD6C1E6AE68F047CE6743C922B6A9F4E56C7EE032D2D"
+  },
+  {
+    "Path": "components/AvatarReaction.js",
+    "Hash": "5812661D62003F1C80E5671D3BEE32E89D2006E8CEA02B264A5505D97E0838F5"
+  },
+  {
+    "Path": "components/AvatarStudio.js",
+    "Hash": "FDF10D8530E9D6B04041D35CD45EADA4AC2FBC460BEAFE1608761DD47B322716"
+  },
+  {
+    "Path": "components/BuildHandInQuest.js",
+    "Hash": "375EF898D6E5DAE6CDA3E7C39D25E737A2CE5CF2ED034B36CFA85A028C1B1914"
+  },
+  {
+    "Path": "components/CampResidents.js",
+    "Hash": "ACF6D81D31EB7CA7564C9097CD8A33685298EBE4E931856398B81C9A5AF74A13"
+  },
+  {
+    "Path": "components/CampfireScene.js",
+    "Hash": "564AB763CF1BF6D99F9EDA98ACBB7AE242DAFBBE574AE0DC9BB62A730837BAD5"
+  },
+  {
+    "Path": "components/Challenges.js",
+    "Hash": "EFC602FE4B9BDF2F815D8FFCFC85163A80A4B4D92955557F3A8AA16BF4C1F2BB"
+  },
+  {
+    "Path": "components/CharacterAbility.js",
+    "Hash": "828608EC83BBC2BF575E69BE6BC0A9194F0DFFCED80B30377DF4D71ED7F9139B"
+  },
+  {
+    "Path": "components/CharacterPicker.js",
+    "Hash": "D574CFE759BA78CCF673794F5BAB57A139303948B651B74F7AC3C59AF6D518F9"
+  },
+  {
+    "Path": "components/CmsCollegeWorkspace.js",
+    "Hash": "B03B1BB7C637927785F07B777DDECC939F7E7764BBFC466FB8AA08624A342589"
+  },
+  {
+    "Path": "components/CmsShell.js",
+    "Hash": "21CF711C21478B1FC6C9B4C89997B8F81F9A5E8D6FE0F215601CC8266F79BDFB"
+  },
+  {
+    "Path": "components/CodeFieldErrors.js",
+    "Hash": "F831B76930E654F456E7C38F9332EC47B62DED5C1360796C41E62D347ED6543B"
+  },
+  {
+    "Path": "components/CodeLab.js",
+    "Hash": "9A691CA8C26FA3952BB225914EABFA9EB32545AF87ADD922D109DE9BCB8F552B"
+  },
+  {
+    "Path": "components/CohortCalendar.js",
+    "Hash": "796FD4F0E3EA352731B176989B73706804AD300665D99B06D82C7CAB191E5D67"
+  },
+  {
+    "Path": "components/CohortFlightRelease.js",
+    "Hash": "F281115504186CAABE2819F144A205300E1109A12B53C9F0FA7A8F343BC082F3"
+  },
+  {
+    "Path": "components/CollegeCreatePage.js",
+    "Hash": "802AFFE36F2515F379471F145127C4D244197C7A1B0E3CD4DA7BE7241FA029D9"
+  },
+  {
+    "Path": "components/CollegeLifecycleActions.js",
+    "Hash": "AB4D6B8C65A2814527C60B88043419E564EFB1B6787B1801D8B2438F82AEDBC8"
+  },
+  {
+    "Path": "components/CollegeLoginUrl.js",
+    "Hash": "FC4682F67D3D45EF05B22613349A63D85343B8CE6A42A21D702D97E5F03615FC"
+  },
+  {
+    "Path": "components/CollegeManagement.js",
+    "Hash": "5EA5F764B77C008E307E5E6FC18536C756773C9F89032559A3ECCFE5E590D507"
+  },
+  {
+    "Path": "components/CollegeManagementPage.js",
+    "Hash": "9C84B3051849F5B3BDE0E5DA8142BB13EE1E03A23CBB69DD547ED62F8639C615"
+  },
+  {
+    "Path": "components/CollegeProfile.js",
+    "Hash": "C9E1C183109122A82F3D0AEF3EF014524F880E6B9A7917A9D90158A5D3B9EE5D"
+  },
+  {
+    "Path": "components/CommandMissionBoard.js",
+    "Hash": "D68225A9800F39FA625E873B31C353D5B5A458700A7FF260964A34D0A0B9EC80"
+  },
+  {
+    "Path": "components/ComponentSequenceBoard.js",
+    "Hash": "39628E9377C0470DB5B67D7CBDDCC7E17E23C8DA515E726D55872510DB36ACE3"
+  },
+  {
+    "Path": "components/CrashArrival.js",
+    "Hash": "4ED9E51681B2E033D11F9DB703D4C3FABA2C858C0708BD0E598CA716E04B1381"
+  },
+  {
+    "Path": "components/CrewStatus.js",
+    "Hash": "C593D1643374B707CBC1E8950988EB29EBC5C5AC92BA808BBE0D263E81A504E6"
+  },
+  {
+    "Path": "components/CrewTeamBuild.js",
+    "Hash": "ADA861D98747C26D385153F39F984B59FBD85ED56AEEC184B7F8A4D5CCDD6D4B"
+  },
+  {
+    "Path": "components/DashboardSectionNav.js",
+    "Hash": "81A06DB223FA980D4C8A85AAF6BE7DDCE712AA47CEC64E402F67E024AFF79576"
+  },
+  {
+    "Path": "components/DayOneFeatures.js",
+    "Hash": "C81D7CF5777AB90A13BCAB46728432BF18C51863D056903683A08E2F914E7818"
+  },
+  {
+    "Path": "components/DayOneReviewEvidence.js",
+    "Hash": "132F59ED1472EAFB5CDEE1457143153FDCA52921B4F7B3AB5A4793EB148F1D3D"
+  },
+  {
+    "Path": "components/DayOneSetup.js",
+    "Hash": "0614E9E288FD1E5CD0BA63135C09526B24A8F5B112B5090D322655144530958E"
+  },
+  {
+    "Path": "components/DiscussionGuestWorkspace.js",
+    "Hash": "57D02082887C8F7AFFE30956F68389C5AC4378EC898B362E821CB5E3241C6F8D"
+  },
+  {
+    "Path": "components/DraftConflictDialog.js",
+    "Hash": "03F74F9BA8C9A5C65DED868A4C5C9381FAD7CC335E011424E5D3B28BC617D963"
+  },
+  {
+    "Path": "components/EffortWorkspace.js",
+    "Hash": "4E2D6F3D0898FFAF485477149745BCDF7D028F50BF17943AE31D92723FDC70B0"
+  },
+  {
+    "Path": "components/Expedition.js",
+    "Hash": "F5F5E38B75BC4E6CFC990A1B37DB58E665895D7DF816E626E03DEC7EB9E21395"
+  },
+  {
+    "Path": "components/ExpeditionHeading.js",
+    "Hash": "F515E3D1DEAF3C41D3A38775E43EC8618F0783D9D00D841910265CEC39E788F1"
+  },
+  {
+    "Path": "components/ExpeditionLogin.js",
+    "Hash": "886A52A213AFBE695C82FE2710200573B3E685426AF8D81056AD4D60DBA53D1A"
+  },
+  {
+    "Path": "components/ExpeditionMapStop.js",
+    "Hash": "FD0076C8EBF3098E0429DE3EFF361E60A95E1DEFD3439531E37A773E1F87169C"
+  },
+  {
+    "Path": "components/ExpeditionTrail.js",
+    "Hash": "A83F859332CE84B0C096F1F77AB9D74F5FF8D762BC206D14245AE14F45081DBF"
+  },
+  {
+    "Path": "components/ExperienceCelebration.js",
+    "Hash": "568F473F030700F801D62BAECB31A77C630650E8B87037A0AA749A20E334E837"
+  },
+  {
+    "Path": "components/FinalFlightTrial.js",
+    "Hash": "40953876F8E6C3465AF91A52491CD97AC72BF8EA043D35C5A1A2A44EF24B48D1"
+  },
+  {
+    "Path": "components/FirstPartLaunch.js",
+    "Hash": "40957CCE4BD5B853F1881219867FF0768C22AB7BC1DDA104304536CE1C8A6D13"
+  },
+  {
+    "Path": "components/FlightAudioControl.js",
+    "Hash": "954D0DD0E45785ECBD9D1D0C33F2BBCFEB7EF465428C6DF42F900AA54150BD28"
+  },
+  {
+    "Path": "components/FlightEvidenceConsole.js",
+    "Hash": "0757AC4EC52AAC9A724EA221C63CD9C16BC73F0C4FFFCCEDC8F7EB8B1D8E0CF8"
+  },
+  {
+    "Path": "components/FlightExperience.js",
+    "Hash": "26ED381DAFF802FB9B6AD44052A1A8068B141A27F7DECC0C251890BF225D4229"
+  },
+  {
+    "Path": "components/FlightFinale.js",
+    "Hash": "B0EE0CE3777EB347EED6092EE86DC61FEF8E292F9C6332F3052DCA66C5F40C9C"
+  },
+  {
+    "Path": "components/FlightJourneyStatus.js",
+    "Hash": "C8E9D432BC236DDB436026A5E409C20725FDD7C8961DF961D7F7F87A75D1D3C8"
+  },
+  {
+    "Path": "components/FlightLevelRetry.js",
+    "Hash": "3BC2AB2758D8D6F128E320374FBB6F7E78FCCC2F836853E00B2BE2D77769304D"
+  },
+  {
+    "Path": "components/FlightLockedPage.js",
+    "Hash": "9D3135F8D9F593F6EC57BF2E3A28BFD49407E8939A00409AEDA11C4415F2FBD0"
+  },
+  {
+    "Path": "components/FlightMissionBriefing.js",
+    "Hash": "15FDF61F3FE57ED740FB2F1F25E6A33E1CC4D74DD4C32BE9A8A07639B4F641E7"
+  },
+  {
+    "Path": "components/FlightMissionTask.js",
+    "Hash": "043424E27D7FA39741692E2F5118201036D8AA321FC74AA9D501A611D8DF0BA0"
+  },
+  {
+    "Path": "components/FlightOpening.js",
+    "Hash": "C1FBFC807B9B37E0D688A8C0FA65A5C75347EDF46781E3BAD9B7A0FFE25C3938"
+  },
+  {
+    "Path": "components/FlightResearchScene.js",
+    "Hash": "2BF50173DC3CD7D43DB3D9C2D6E96D8652D81E75BB9EFA1EDEA1815EB1C7916D"
+  },
+  {
+    "Path": "components/FoundationBrief.js",
+    "Hash": "9ECEB8CEC0DE599F7C09FCB9BB89DB83897D700E3A8E3052D1177F1433F74EB3"
+  },
+  {
+    "Path": "components/FoundationCoach.js",
+    "Hash": "3F7C89EA4D5B26DF4A97BA572EAA0CE2AB89CF2F03BBC2EB500B3E81DF5EA9F4"
+  },
+  {
+    "Path": "components/FoundationConversation.js",
+    "Hash": "CF9911CEE4A5C206B39371B61C78FF30E4DBF8E0660924A9FCC5574B6B62F9C5"
+  },
+  {
+    "Path": "components/FoundationMission.js",
+    "Hash": "49E6383FE0370A0016104EF7F8E986858A6BA0FEA9777B447B33D13D4D7EE173"
+  },
+  {
+    "Path": "components/FoundationOutput.js",
+    "Hash": "EC0A96157ADCCA81CBE3CE76DADEF61D2997C02D156793A7D1AD6A41437D6E8B"
+  },
+  {
+    "Path": "components/FoundationPanel.js",
+    "Hash": "D5F88458D406E489DD49E05720D66FE757E3034573BB2B01AFCAB4DEA805CE08"
+  },
+  {
+    "Path": "components/FoundationRuntime.js",
+    "Hash": "9119AE83A5A3FBA86877123B57EEFD21FDD73553868AD6C872EE3F5CC9DEC21A"
+  },
+  {
+    "Path": "components/FullStackTasks.js",
+    "Hash": "F4E805C4B3075D3108D6F29437E0530A98E8E1946ED03429B172AE9A68735819"
+  },
+  {
+    "Path": "components/GameChoices.js",
+    "Hash": "C985650DB47C081CCE7109A90FAC8CA2BA351DAE1E47F09880AE29C49C621923"
+  },
+  {
+    "Path": "components/GameLoadingScreen.js",
+    "Hash": "CFFC602B4AEC5A386DD5352FE5E786840520921BDA721C94132F5A84BE8164EB"
+  },
+  {
+    "Path": "components/GitContributionGuide.js",
+    "Hash": "2342043B07FD39381E4F6D4E698C378D60FCFD5B96AF391CB0A0450536549A84"
+  },
+  {
+    "Path": "components/GitHubConnect.js",
+    "Hash": "5DF3FF6F35F6C77DDBF27A06C5B3F4039BCEF47D297D5A4A530B9B89B8C943FC"
+  },
+  {
+    "Path": "components/GlobalCCScopeBar.js",
+    "Hash": "AD31097277CA1E09521F1C7ADC58A25EE5D30DA65A4216F6B26F098E8F603578"
+  },
+  {
+    "Path": "components/GroupDiscussion.js",
+    "Hash": "E442308FA7BBE991A55F4524C80F874B49B41DB8D166F59FB64BE27E20ADB665"
+  },
+  {
+    "Path": "components/HelicopterRepairBay.js",
+    "Hash": "47AF7A734ED2B834DA0EC3A2B7C08401BFAD5B37D4189EE83C6F2618A3699234"
+  },
+  {
+    "Path": "components/InitialPasswordChange.js",
+    "Hash": "45BE0D0B5F4E6F78A7614D18E514256267262AC88C1AB03A9CC12168DC58B7B4"
+  },
+  {
+    "Path": "components/InvestigationDeck.js",
+    "Hash": "46B53C667FBD79CCDE6EA3702BD603AE2920256A8792258879E447204FCA1CE4"
+  },
+  {
+    "Path": "components/InvestigationRepairMission.js",
+    "Hash": "CE6D6DF3AEE354A3D6E1032B766592F05277374575AFF29B571249BF2082F4D4"
+  },
+  {
+    "Path": "components/JungleGame.js",
+    "Hash": "47D7F26898A690290C0F6A0E5612C5A70CF899FE992766A599778E62CF24C3C2"
+  },
+  {
+    "Path": "components/LabBrowser.js",
+    "Hash": "E6ACBD523FB39D783A279FEFEC8B607F0F6B5C045A93B47DEAF3667B0B466145"
+  },
+  {
+    "Path": "components/LabFullscreenButton.js",
+    "Hash": "F3AC0F10ABCEBA23FE0AE8F43C0A7458D90BA91D413CB53F9A79E96ABDDF4DCD"
+  },
+  {
+    "Path": "components/LabTerminalOutput.js",
+    "Hash": "8541A46F26BF11921FCBCFF6D33FB3BC70BB7714F34FBB01FEC43D28DAD61B33"
+  },
+  {
+    "Path": "components/LabWorkspace.js",
+    "Hash": "472BE56447B5FB0DDC2E6E8CF0C836B22FFBD5C890A56A5A397182D23673D44D"
+  },
+  {
+    "Path": "components/LegacyResearchGenrePicker.js",
+    "Hash": "F5192AC82BA075575C54C4211C785FC3B7C27752A34AC22DBFC235C8FF085985"
+  },
+  {
+    "Path": "components/LevelBriefing.js",
+    "Hash": "5607422C181400CECF4A02E6FE2DBC97C3E55A49477E93E3FF1BF4047FD0319C"
+  },
+  {
+    "Path": "components/LevelCompletion.js",
+    "Hash": "5796953A9F90FC3F129FE9ABC054EA7D21EE01730F6983B252C6A37AB21E93A5"
+  },
+  {
+    "Path": "components/LevelEmblem.js",
+    "Hash": "004917FBE3731333614787628AAC76E70C500145449423DEF5F630FBABBE87C4"
+  },
+  {
+    "Path": "components/LevelManager.js",
+    "Hash": "3C41197C92184FD1C766AF73F7F8DEB7A0FDBB9480AEA12143E5889E91F914EC"
+  },
+  {
+    "Path": "components/LevelOneControls.js",
+    "Hash": "4751363046A1A86936E2BE5FBA8266C0415C4BB62CDA660389A55F06C58B2179"
+  },
+  {
+    "Path": "components/LevelOneJourney.js",
+    "Hash": "F35C63AB3B5D7C266EB8643C5077204C540B124D9BB605D4D9365335C34A687E"
+  },
+  {
+    "Path": "components/LevelOneResult.js",
+    "Hash": "C82C7CEEE851FE909B90B7932BC3C8F4F9C404527B70FA6E1969E3DA063C0AB3"
+  },
+  {
+    "Path": "components/LevelOneReview.js",
+    "Hash": "F0D0E89420D745AC405F952148207FCB9500F61C8F5773E4CB63E177BFE55F7A"
+  },
+  {
+    "Path": "components/LevelOneStarGuide.js",
+    "Hash": "60E6FF1A9FC4E206C39D3F18D95EB8A5562502136A5BF81A1EADA3C8357C130A"
+  },
+  {
+    "Path": "components/LevelStars.js",
+    "Hash": "D4FA2C36A8A651B0F1D2BA9C187617EC677EFEC96188AF24FC8C452FF5804D0F"
+  },
+  {
+    "Path": "components/LevelThreeChallenge.js",
+    "Hash": "0C25E0685ED9915151B414D3D84D3FF6CCC506F73BE29586AAD8F650D916D6C7"
+  },
+  {
+    "Path": "components/LevelThreeObjective.js",
+    "Hash": "C6A40FDA1AD5F9D063C6EF8C508239369CBB7067FBBF458F0164E826182537AD"
+  },
+  {
+    "Path": "components/LevelTwoMissionArt.js",
+    "Hash": "674F0EB3223A29181F042160E51D3711B1ADA48EEA7ED9F174581DBBEA95B49D"
+  },
+  {
+    "Path": "components/LevelTwoMissionScene.js",
+    "Hash": "3DE6D40EA43A1E03C537FDC97D261C50258A033F1B82A8113051C4CCBBC65D0F"
+  },
+  {
+    "Path": "components/LiveUpdateStatus.js",
+    "Hash": "C2EC090C227B17B20157A5E1A94217095B803EC81700B8EC5A23ECFAA5976EBB"
+  },
+  {
+    "Path": "components/LocalLabRunner.js",
+    "Hash": "1974C40235A773355698B4EB9457A95674B14D67FAC4A3E4194F4E8076329E5C"
+  },
+  {
+    "Path": "components/LocalLabSync.js",
+    "Hash": "CFB3535C9BDFBF6AE7418C6D150A51E7194F87508E9147D2B9D54EA1C22F892C"
+  },
+  {
+    "Path": "components/MapDesigner.js",
+    "Hash": "C631A60C83B4CC7443D3D915D6E38E9EA25FA06EEE77A6AFD38C1E05F76DDA9D"
+  },
+  {
+    "Path": "components/MissionAdventure.js",
+    "Hash": "C584C0D09B1C4E4395DDDEB627A971A61D02DDA855B2A668AC619B6BAC6290C7"
+  },
+  {
+    "Path": "components/MissionBriefForm.js",
+    "Hash": "AB3BED5599DD8C32C998694F18097C4FCAF1432E873689B4B1210DB3218D8028"
+  },
+  {
+    "Path": "components/MissionDialogue.js",
+    "Hash": "4E11AC70D95755BA46AB49FB0BFB75B6EB96C7C84DEBF431DC63A5C358860744"
+  },
+  {
+    "Path": "components/MissionRecovery.js",
+    "Hash": "7D34511FCBA6B21A31C1886787B004C3A95F7ADD3C790F27FDEFDA308D4E7B24"
+  },
+  {
+    "Path": "components/MissionStars.js",
+    "Hash": "433DF4FDFF7FE2E66D6B22060645F0C732CF5CCC7C997054171EC74625F062F4"
+  },
+  {
+    "Path": "components/NavLogoutButton.js",
+    "Hash": "C69C0544801713FCA02BF1AB517338977A27EE0E627438FCF0A0F60D49C88E8C"
+  },
+  {
+    "Path": "components/NotificationInbox.js",
+    "Hash": "7A94C1B670A43500250D5609EE7840001B4640AEDCE87767C621D1F175B5DEBD"
+  },
+  {
+    "Path": "components/OrientationFrame.js",
+    "Hash": "A288A2D05E6121BB0ACDCC26DA7E01BEFD1FDD2D419DFD70AB2DBD85123B814D"
+  },
+  {
+    "Path": "components/PaginatedList.js",
+    "Hash": "CBAC32954F05F79F153F13B20A9755B8475967AEF9CC213A6454EC17461D48CB"
+  },
+  {
+    "Path": "components/PasswordRecovery.js",
+    "Hash": "C0F13583767CEE5938D1E5330BD8541801AA809CF124DDD038A73E1C31B45883"
+  },
+  {
+    "Path": "components/PhaseTwoAcademy.js",
+    "Hash": "BD452EAC71507A5589151B7BF2CC8E077D31782656FF20D13B302F1F3EFD494D"
+  },
+  {
+    "Path": "components/PhaseTwoFieldGuide.js",
+    "Hash": "A2B332BC97E1AB3F912F71AFDD1C0FA5BB7C0AC40E5A132C6B72A46F129037A9"
+  },
+  {
+    "Path": "components/PhaseTwoFieldGuidePage.js",
+    "Hash": "807F3F06DB7D95E382488342BF04C6A7376B899406A7A42FEAEE60545C64E80B"
+  },
+  {
+    "Path": "components/PhaseTwoLevelCatalogue.js",
+    "Hash": "EA8B145738535BAD2F307A175F581DFFE9CFD4F735CFBE787BF8CDED0A5EE459"
+  },
+  {
+    "Path": "components/PhaseTwoObjectives.js",
+    "Hash": "D8FE5CDA71E071B17663F084DE26798154A90C0156DFFFBCB58E5FE92299BAA1"
+  },
+  {
+    "Path": "components/PilotBoardSlot.js",
+    "Hash": "4AE9158EA6A366D84F28D172E915FE064010A1E5F1F9F748F782B74D9EAEEF97"
+  },
+  {
+    "Path": "components/PilotWorkspace.js",
+    "Hash": "334E153DD66B4BE3C91FBFA74FA71BD83411B524137C6B1DBB58E3F100F02CB5"
+  },
+  {
+    "Path": "components/PipGuide.js",
+    "Hash": "8A132F112D4D31199661ABD81DB2362FBF20FD3DB6845866373129779996F7BE"
+  },
+  {
+    "Path": "components/PipPointer.js",
+    "Hash": "5AEF87A8C36388C6CBC191BD1FB9B3A7E6E3728D93E9F17978E03119C4759FD4"
+  },
+  {
+    "Path": "components/PipSignalLab.js",
+    "Hash": "1899EE267BCA5060794415FE2838BBE9A5F93C13E116AF8A3B751AB529C2964F"
+  },
+  {
+    "Path": "components/PipSpeech.js",
+    "Hash": "89DE6926F24461F34C37593A985B697D9B7F0127E330ED7463B6706A96AF0BD1"
+  },
+  {
+    "Path": "components/PipStage.js",
+    "Hash": "51D8F73EABE81986876BF1F787E73C6BF2F86C2B3E2943B8647C9461D9D6AD72"
+  },
+  {
+    "Path": "components/PlatformAccounts.js",
+    "Hash": "2E547D99FAE0BC635D866C70A10AF0F1A7EFC3BD223A63971AEA43ADC70B7709"
+  },
+  {
+    "Path": "components/PlatformDashboard.js",
+    "Hash": "4829F3557D6053C50A6B258035BA478433D6BC9C856BD89253082DFCE62803F8"
+  },
+  {
+    "Path": "components/PlatformFields.js",
+    "Hash": "6933192E63EE7C73C854F9350313EFB2195505ABCC10AAB274301525D64FAE4D"
+  },
+  {
+    "Path": "components/PlayerHeader.js",
+    "Hash": "AF8279322EAF7889447B4C6F2A79B83859ED63446BBB80D904B398B9BC038712"
+  },
+  {
+    "Path": "components/PlayerMonitor.js",
+    "Hash": "780EFB891E58E8689D2995FF87146EB603FA7929638760B6EF928F2452FDACC0"
+  },
+  {
+    "Path": "components/PlayerMonitorAgent.js",
+    "Hash": "761D73BD5C8698872A9DA7F4EA02DE732A409917DE2F98DE136578554C5E89B9"
+  },
+  {
+    "Path": "components/PlayerObjectives.js",
+    "Hash": "41CFB12DA7DF7F774A752D73A3DCDBFC9B5CE0CB61DAFC14C2BEF36AA724A4D3"
+  },
+  {
+    "Path": "components/PlayerPasswordResetDialog.js",
+    "Hash": "957703F6912512E12A0145D5D9B88CC073416D6BB1D1713DD52EB0FC84DE6FD9"
+  },
+  {
+    "Path": "components/PlayerProfile.js",
+    "Hash": "2705FA9EE9FE1E0B6A86650927EEFF2D7FF7DD42F896847ABE6BD61221473299"
+  },
+  {
+    "Path": "components/PlayerResultReview.js",
+    "Hash": "DCFC71A41AA84554C2FAE7B982D6376FAA336D8C00217F8BA3F3841D56FACE9B"
+  },
+  {
+    "Path": "components/PlayerStatus.js",
+    "Hash": "DFDB9B73CD852543AF1A5720671372AEDABB8DB36888AF515547A33647CE370D"
+  },
+  {
+    "Path": "components/PlayerVitals.js",
+    "Hash": "0AA1EBF4D72E39A5B6A396504FF017AAE9EA3E1930451173903173498AC51957"
+  },
+  {
+    "Path": "components/PlayerWorkHistory.js",
+    "Hash": "9790556FDE9C92F9A6566028CB9BB8181309B22739BDCF9210077AEE26CCB471"
+  },
+  {
+    "Path": "components/PrivateLiveRegion.js",
+    "Hash": "1C04B2F24DD979534E307BD63D4F93F8230E092CC5867CC61C7BFF59D8E021EF"
+  },
+  {
+    "Path": "components/ProgrammeObjectives.js",
+    "Hash": "680C219A74B5C02C988C040978F84BD84B36830CAA90A925D62105C89C9455C4"
+  },
+  {
+    "Path": "components/ProgrammePanel.js",
+    "Hash": "81F6A3314E32CEA050951C8A29AA6AD3FD1A0E78CA31AA34B152FECC8D475BEC"
+  },
+  {
+    "Path": "components/ProgrammeProgressionHolds.js",
+    "Hash": "736D7BAEA907E698C9D971C6E5D37DDBED6C8CEF6453D87E37A35C5D4B2B3DAC"
+  },
+  {
+    "Path": "components/ProgrammeRewardsGuide.js",
+    "Hash": "C74660E98A4FA7D5A7F2190E0E33FC5A522A77C6CEC4620C86FF3CC89950A9CF"
+  },
+  {
+    "Path": "components/ProgrammeSetupForm.js",
+    "Hash": "F98F1F693D04ACA5142878A4A509E785C9DB873BCC374D8405DEFCAAD7CBD436"
+  },
+  {
+    "Path": "components/ProjectPreview.js",
+    "Hash": "9AF9B59194169B1738D9BD76116FAB53F6E8A3E24E79FA08E15A475C6CF6B2BA"
+  },
+  {
+    "Path": "components/Projects.js",
+    "Hash": "80F2C2A344AC695D5B72A046ED33A3AABA732725BC474860529C29ECAE609FDF"
+  },
+  {
+    "Path": "components/QuestionQuest.js",
+    "Hash": "E190BD05B36D344F5D32A45F0F3F197376A98F66D9EEA48C6E7E1A222F8742B9"
+  },
+  {
+    "Path": "components/QuestionQuestResults.js",
+    "Hash": "26D73E60DCC98A77688B06630EE03018EA5D428F92383A49DDBDBE84DBCEDFBD"
+  },
+  {
+    "Path": "components/Recovery.js",
+    "Hash": "1B79A897AA9A74FA7F7D381DAF2DFE8E1A7ED4F8E9E4048454DCCBFF09B1A44F"
+  },
+  {
+    "Path": "components/RequiredResult.js",
+    "Hash": "75D37AACBC341B1AA3D97140BA725A2ECBBF7A967DC5734383D4BAA2C93C957C"
+  },
+  {
+    "Path": "components/ResearchGenrePicker.js",
+    "Hash": "53D02C025437C1B707F0177539DF0BA5C51A0B7D964D126A754BAE877AD41063"
+  },
+  {
+    "Path": "components/ResearchWorkbench.js",
+    "Hash": "08E0F4F2DF642DCE2ED37871ECF4FAEF6A453DEF915483F8F6DCA82CD688546E"
+  },
+  {
+    "Path": "components/ResultReviewEvidence.js",
+    "Hash": "5FD3B8CA3ED3D76024B0ABF4ED68B65B6F8D71C93C7FAEC2172759CB365884BB"
+  },
+  {
+    "Path": "components/RewardOverlay.js",
+    "Hash": "31DA62F1645862841B6C1C6B554147EEE3D74FCC07FC7F579068330FE18846B6"
+  },
+  {
+    "Path": "components/SavedReflectionForm.js",
+    "Hash": "E8C1D1FCA5253BD68728D9F1DBAC6C532162673A2B5544380AC2DBB6E7D65119"
+  },
+  {
+    "Path": "components/ScenarioComic.js",
+    "Hash": "82FF13ACAA326055722D8C2A67661773516FBAFE49B4AD67EB0FD5AB4C71D4C6"
+  },
+  {
+    "Path": "components/ScheduledDailyWork.js",
+    "Hash": "3CC3F3095C3CEA2EAE6D4489566A7BC8E89A7DB8D0ABD7495E53556C5FD4AC9B"
+  },
+  {
+    "Path": "components/ScheduledDeliveryPanel.js",
+    "Hash": "B63822FF24B21ADF3CB084FF5ED760323B91C8AE622D7B41ED3060226CABDDEC"
+  },
+  {
+    "Path": "components/ScheduledExecutionStatus.js",
+    "Hash": "B7863AE8986B0EE81DEEE4B778F6292F5FDF51C437123EC46D50822DB05A2814"
+  },
+  {
+    "Path": "components/ScheduledTeamControls.js",
+    "Hash": "CF29556E963D159798F5F8B8FADFB39BE42368EA4565220E249D73C5287E85AE"
+  },
+  {
+    "Path": "components/SharedTaskWork.js",
+    "Hash": "6B8B1B689EDFE5305FF10B79FAA2B644059AC8C90D5FA6C0825896551367772D"
+  },
+  {
+    "Path": "components/SignalLabAttempt.js",
+    "Hash": "61E9DF110548A5502F8184E48413E041916EB5324A8507EEEB92CA5B2911A813"
+  },
+  {
+    "Path": "components/SignalLabBoard.js",
+    "Hash": "4197AD975FDC8E53E51E57329BDF090E7B39A721C5C6E0563C14B3DDDBF14F36"
+  },
+  {
+    "Path": "components/SimpleLevelThreeEntry.js",
+    "Hash": "99985D8E4431ED876C6B76CDD7F2432EF7F11E3F56D41407BD5EA37F644F3F02"
+  },
+  {
+    "Path": "components/SimpleSignalChallenge.js",
+    "Hash": "70F24AE6B4AA980509E259B1DE1532D81385D081494ED3C7707E210AE5576D25"
+  },
+  {
+    "Path": "components/SkyFlightMap.js",
+    "Hash": "2ADD4279B2911F66372B4B16765EE250D2589D57E4AB611861522E531BF449FE"
+  },
+  {
+    "Path": "components/SkyMapPanels.js",
+    "Hash": "4D0A2DFFA8003BF4FA80537F5AD6C3AE748B3DBB59AA4E8A1B5D46011220BA4B"
+  },
+  {
+    "Path": "components/StaffCodeWorkspace.js",
+    "Hash": "79B06EABE4A28DAF7D25B4919FCFEF9DA853F4D32FE73C1C04FCD1735B0CFCA1"
+  },
+  {
+    "Path": "components/StaffHelpInbox.js",
+    "Hash": "2947B8FF158C0F0C4175555CAD12938D368971E0EFB8CB98293BB4E69D4866F0"
+  },
+  {
+    "Path": "components/StaffTeamLab.js",
+    "Hash": "D23840AAFBBA5440F5CA03A4206C4C14471CAB49B1F92A3972BB7DCF0360D3AA"
+  },
+  {
+    "Path": "components/SubmissionHistory.js",
+    "Hash": "58ABFFB37B4F7EDBBBA84909505B9A0C31A11DA4D171323EF5B0F9608A24CB11"
+  },
+  {
+    "Path": "components/SupportConsole.js",
+    "Hash": "DF140E0E72D248C6C781D515D87626967A5F73193E8D8C470D29F088F2A043E3"
+  },
+  {
+    "Path": "components/TeamCodeEditor.js",
+    "Hash": "6D3B1590F562DE5192955145B4703D1C5493A86C67DD489FA48B6800DC591DAF"
+  },
+  {
+    "Path": "components/TeamCodeLab.js",
+    "Hash": "BE90849EF6452C24E292F5AFB25C50842A4C88F9A8D470D3355828BE1987ECC0"
+  },
+  {
+    "Path": "components/TeamCodeStudio.js",
+    "Hash": "89BF389AA9E89E755291432BAA8409766BCF14DBF7136A777F340BC2C1B4E675"
+  },
+  {
+    "Path": "components/TeamHandoffNotice.js",
+    "Hash": "694F73A67AAB18C582F1AA08E1E68BD61529476F385D571B426FEC4426D754E2"
+  },
+  {
+    "Path": "components/TeamLabReviewFeed.js",
+    "Hash": "8CC7A8DAB9AE9412DA05A383C695BD05D0DCB4ED12AB80D4E37D0C9EE8E878B5"
+  },
+  {
+    "Path": "components/TeamManager.js",
+    "Hash": "CF54212E865D6B0B913FE3834553E8D1DDBD94994053F76FDA861DE390E03C38"
+  },
+  {
+    "Path": "components/TeamMembershipDialog.js",
+    "Hash": "F8CF483D6DDF459BD40F07F517B787D5EC7A5D4236D884FFA7F18AED99C83D44"
+  },
+  {
+    "Path": "components/TeamMessages.js",
+    "Hash": "782DA755B7D4D7D5429224F2C4ECF83EF3206AEE02CCF96EA2A62BDC8150E8DE"
+  },
+  {
+    "Path": "components/TeamNodeRuntime.js",
+    "Hash": "EB97E69A059D2014E5FF74FB7C2212F5659B14616606478F420834CEA141C2BE"
+  },
+  {
+    "Path": "components/TeamProjectPreview.js",
+    "Hash": "AFA2EB91A4E9CE8A9B41CE598F67E8282B1B646190C4862158987FC90BCD4F5E"
+  },
+  {
+    "Path": "components/TeamRepositoryPanel.js",
+    "Hash": "2E4F4B56F6E2094520EB1B42D2D1D9B0766200A1419D1FD3D68EF1AFC33BE71C"
+  },
+  {
+    "Path": "components/TrophyConduct.js",
+    "Hash": "F8F935CB1DB024E9962760041AC7A627C5E5064270705322DA1A2EAED5D80D5C"
+  },
+  {
+    "Path": "components/TrophyConductRules.js",
+    "Hash": "956FF2AFE8D5BB99FE3382E0CA1C2FDD08E698A1EE1C2E36B42C77FA716A08E9"
+  },
+  {
+    "Path": "components/TrophyLeague.js",
+    "Hash": "00D969C11FD9E1D0848AEA76126DF1012F9308406FBA99724263734961FEC886"
+  },
+  {
+    "Path": "components/ViewObjectivesLink.js",
+    "Hash": "431E277F1D4EB50AC5BA54DF1477AEEDB824ED6D1E51CE4664C2268D0E2A8533"
+  },
+  {
+    "Path": "components/Views.js",
+    "Hash": "AC708BC8B7B8F9C86BBD541B367960939E4BE558E67E1B0799B43B8944421148"
+  },
+  {
+    "Path": "components/VowBrand.js",
+    "Hash": "F6CA8AF2F02F67A77C7579234F4B683C88436D876E92B61D6FFCC2E8F2CDB951"
+  },
+  {
+    "Path": "components/WeekOneAdmin.js",
+    "Hash": "C1D470609B8020BC83AC0BA43BDFEA2DE578C70D79F3736F293DBFF3978F7395"
+  },
+  {
+    "Path": "components/WeekOneAudit.js",
+    "Hash": "A40B605F9BFDC4443DC818F5EBD1B4635D82D95D0290D33B84A3F7DD8E01D558"
+  },
+  {
+    "Path": "components/WeekOneLearner.js",
+    "Hash": "63CF46F44B02668FE52D91BC7C0CA0ECCFD3B65D2BBE7696E140FEE09105EEA1"
+  },
+  {
+    "Path": "components/WeekOneLevelControls.js",
+    "Hash": "E2AFEDA7B28AFCBED9F8F54C56D0CFF653FD3D33C6A7A9A2819C78B114285606"
+  },
+  {
+    "Path": "components/WeekOneRelease.js",
+    "Hash": "55E408BD4D31EB13AE6C14B7EF5E61F0AB3AB319BD546D22EC848521EBF0F25D"
+  },
+  {
+    "Path": "components/WeekOneShared.js",
+    "Hash": "B7CE42E3E02E106738BDD4120FE503D8D9CA5F1033BC0AF6EE8D3FFB07A1C4C9"
+  },
+  {
+    "Path": "components/WeekOneShowcase.js",
+    "Hash": "9B01F354A31C556C05D24D5AE624525E4F76BA4A8E4595C3D4C99CB640B1C630"
+  },
+  {
+    "Path": "components/WeekOneStarGuide.js",
+    "Hash": "53FA8982096FD100F5E295F9F04FF706677CB1C8EDB8426FD73EDC40DF88CEA1"
+  },
+  {
+    "Path": "components/WeekOneViews.js",
+    "Hash": "E13DDF63547BDD7B0C726E196ED164FEE49B567FA0DE6285E1CBAD23208510C2"
+  },
+  {
+    "Path": "components/WorkflowOverview.js",
+    "Hash": "7F6FD7DF960CA4FB9BCBB205DC3B3209D7AEFA6CDD1768FFF941073F1B955099"
+  },
+  {
+    "Path": "components/WorkspaceContext.js",
+    "Hash": "8BCAB18BBFD80FBD1A2D221E7E06B109A03C1FB782C9D6C45C01F2CDF8061BA5"
+  },
+  {
+    "Path": "components/WorkspaceLink.js",
+    "Hash": "2785AEF0BB269EDD911C68F273B3ACEC51285FE0563BDF51159AE982561F0D67"
+  },
+  {
+    "Path": "components/WorkspaceScreen.js",
+    "Hash": "AA8F449D0FC89F22841703A63F4925F78DAB65CF0381528B3414FD9AA8BD528B"
+  },
+  {
+    "Path": "components/WorkspaceSelect.js",
+    "Hash": "DC077A96730BEC9238BD31A68FD3EDBC679B124ECF2A1E2254E594B007D152E5"
+  },
+  {
+    "Path": "components/WorkspaceShell.js",
+    "Hash": "7BBD82A2A6DC879226A8484CDBC0F9E98933BB0D2961D9004A8851577D34C736"
+  },
+  {
+    "Path": "components/XpIcon.js",
+    "Hash": "A9C1ACF472F1B79BC925B1DD6585499A094765D1C874ECAD1658E8971DDD5226"
+  },
+  {
+    "Path": "components/monitor-api.js",
+    "Hash": "626CFB5498CC0521652CAAE4D98D3DF89D136CDDD3CA080A5A1F5A65BF8AB379"
+  },
+  {
+    "Path": "components/ui.js",
+    "Hash": "43B49E81E37CDD0B979A21B4572BAEEFD1DA091EB801D732747B017C00F6EFD7"
+  },
+  {
+    "Path": "components/useAcademyInputSignals.js",
+    "Hash": "CDED62B2F73B2D18227391048F1489BE4C1F6645D75393F1A95E6A1147FC6A6A"
+  },
+  {
+    "Path": "components/useFlightAttempt.js",
+    "Hash": "D77EFC9F2FCC82210DE649A64CAEC0F82AEE915207A6CFB6C20C0773399A36F0"
+  },
+  {
+    "Path": "components/useFlightMapNavigation.js",
+    "Hash": "79E178B0660CF86D6D71B0384B04FECD1F86E5C685189E96B355F456F5E29C39"
+  },
+  {
+    "Path": "components/usePipProgress.js",
+    "Hash": "8FE591135097B01C1505A6ADD9F8966B543C788DA0782298B7DC0F6A69926D7C"
+  },
+  {
+    "Path": "components/useRetryDiscard.js",
+    "Hash": "F7080A7E858025EAB308BC14F11139CBC71348A12F8B32709C4135346430BF9A"
+  },
+  {
+    "Path": "components/useSavedWork.js",
+    "Hash": "B95243DB0C3143B6328F5212BEFE78B5C8212C811C9A31056A4F0C086EAE6ADE"
+  },
+  {
+    "Path": "components/useTeamLab.js",
+    "Hash": "9516CEEC0BCEE6B19B69AAE61B38104B7180811185D85026877FBE33E851BD3E"
+  },
+  {
+    "Path": "lib/academy-assignment-summary.js",
+    "Hash": "C3A99300E6959D66AF2EECF942F1032EE81F2A050CE1186D432B262DCBF60F3F"
+  },
+  {
+    "Path": "lib/academy-certificate-pdf.js",
+    "Hash": "C7AA245E55B7EF76381E8536CA563E83C2C98ABDD4A4509D102FAFAC942B98D1"
+  },
+  {
+    "Path": "lib/academy-client.js",
+    "Hash": "EFD0AE8C2C7D390D0DA507449FEC3EC5B5D9FAE1E3A5EDF5FD145B87A79067E3"
+  },
+  {
+    "Path": "lib/academy-contributors.js",
+    "Hash": "B519374895FA8111A41C2DCC8789D5E3A4DEEE295CE48532B415C515CBEC3C81"
+  },
+  {
+    "Path": "lib/academy-curriculum.js",
+    "Hash": "73B10A938E6618EA99E851368C600845FA14840E622619CE4E5B6370FBF2C2AF"
+  },
+  {
+    "Path": "lib/academy-foundation-project.js",
+    "Hash": "944E16A966700463D6319D5EE01A98AA169DC5D266E3801540400E76C26C3D8A"
+  },
+  {
+    "Path": "lib/academy-foundation.js",
+    "Hash": "305FBE2D82824F04C31E163B6271AEEC93E28EB36DFD81FC47EC80FEBB49A868"
+  },
+  {
+    "Path": "lib/academy-handoff.js",
+    "Hash": "C0C15469FA93917EDE13D9DF3670B87F243E714E9A04832625A916893DD4D675"
+  },
+  {
+    "Path": "lib/academy-html.js",
+    "Hash": "6F1BC57F38F5AADE2D93617B9BBB90553493ABBB5E8EEA80C70EB7C476853BD9"
+  },
+  {
+    "Path": "lib/academy-individual-catalog.js",
+    "Hash": "88F8878B2C04ADA52FB721BE3B9FC64C149EFACA38EF4B2FB542823B9756D00B"
+  },
+  {
+    "Path": "lib/academy-individual-project.js",
+    "Hash": "528ECD2CD45D79F9B5298326917FC34CDC6758E43C09C93AEBAE3406526D08C2"
+  },
+  {
+    "Path": "lib/academy-individual-upgrade.js",
+    "Hash": "644081B6D66759FF06DCB0FDB2994E17092F93DD1C8E79DAA638C8FDFE4EE478"
+  },
+  {
+    "Path": "lib/academy-learning-catalog.js",
+    "Hash": "283D907F7FC40E3545EC0A6C426AE283604589901BB6BED9A9FA98306ACC8E71"
+  },
+  {
+    "Path": "lib/academy-learning-note.js",
+    "Hash": "C90DF9109ECE7C7AF62BD0F72DFA645F3D3F05B60247E010FFD5B15639FA97B2"
+  },
+  {
+    "Path": "lib/academy-learning-project.js",
+    "Hash": "43AA71873EACFD7743AA883E6CB597765335D22A2661BA9A0B6B8D4280CE014C"
+  },
+  {
+    "Path": "lib/academy-level-review.js",
+    "Hash": "AA019420BC4378253D29665A41A104D8CC41D1B5BECCBD61661E4EC38D321593"
+  },
+  {
+    "Path": "lib/academy-map-store.js",
+    "Hash": "F44263429DD2E68CD6F59A6F40ECD352810FA91127D1B2381ACE10BEEB11301A"
+  },
+  {
+    "Path": "lib/academy-map.js",
+    "Hash": "ED48B738EE049E3CDACE8A64DE2661DFFBFC2EB7082D2C68F4A58F04863432C8"
+  },
+  {
+    "Path": "lib/academy-milestones.js",
+    "Hash": "F6CE024258255FE9336F097382DBEDF39AFA7FA3E130D2210DE78D6FD324B27C"
+  },
+  {
+    "Path": "lib/academy-navigation.js",
+    "Hash": "98655E33075840E8494955C84B0FFC1D2A6BDCB4CE3414A9DD6B1162EF0FE4C3"
+  },
+  {
+    "Path": "lib/academy-player-guide.js",
+    "Hash": "520315DFBE56456363F2136C3CD70466B50D2561EC0932F45F3BAF1F2B5B78B0"
+  },
+  {
+    "Path": "lib/academy-puzzles.js",
+    "Hash": "7BF006A108150B8177A4B16396F59E73EF68F67D29233DD1293A377F8C233C34"
+  },
+  {
+    "Path": "lib/academy-request-error.js",
+    "Hash": "BBBEFE7BB6D187E1136436979715ED1B59878572DEDC2F0B2848AE516B5E252B"
+  },
+  {
+    "Path": "lib/academy-results.js",
+    "Hash": "24ECC23C836DDF2BCAD5F1909E7FACFA22FB64F87085522357977A376609EF18"
+  },
+  {
+    "Path": "lib/academy-retry-cancellation.js",
+    "Hash": "267A262F52DAF8FB5B4CDA4AA483B157E92E231E9CFE6C2F548D52FFCF6C12DE"
+  },
+  {
+    "Path": "lib/academy-retry-client.js",
+    "Hash": "7F850D64E12061696EF922E51D6F8DA8C39A40A415FEEFACA0256062C38065FB"
+  },
+  {
+    "Path": "lib/academy-review-feedback.js",
+    "Hash": "F91002A740C83BF77BE1A89A5CB6451E93AD1E67B8F585D16B33B1393E009976"
+  },
+  {
+    "Path": "lib/academy-reward-receipts.js",
+    "Hash": "DE42DF5FFECFD856DDD282439362F4FA397FE5D9A9B68788E0CFBBD0B20C20EA"
+  },
+  {
+    "Path": "lib/academy-rewards-store.js",
+    "Hash": "1E67E57953190DC2E8EB0ABFDF7C1900DBCFBB14A24B02AF12E43123E505BC86"
+  },
+  {
+    "Path": "lib/academy-rewards.js",
+    "Hash": "32FEFFECE1AA6AF4AE3F043EC25F8480BDAAB176A7B51E4AE1551EB99A3C7966"
+  },
+  {
+    "Path": "lib/academy-starter.js",
+    "Hash": "2121B44CAE7C1DB18E6F6F1E352D80B775A0D8A9D788090D735B203D035D7B65"
+  },
+  {
+    "Path": "lib/academy-submit-status.js",
+    "Hash": "F062D1F6947A45AB380707D3320FD555A9B606832383618BA44D61D030CD7F13"
+  },
+  {
+    "Path": "lib/academy-task-guidance.js",
+    "Hash": "A021C591E92CC13BD4E0DEC2E6BCC0820968F3FB7EB2F95690C3549AADEC0FFF"
+  },
+  {
+    "Path": "lib/academy-task-requirements.js",
+    "Hash": "0F41ADA330526B73B477F5D0CF3B421341448634E13F560CECDF2F441C04A478"
+  },
+  {
+    "Path": "lib/academy-task-status.js",
+    "Hash": "BF7645A305EA136A0371A5109BDF164BC44E986472C8D92A8794FD45CBCD1EAD"
+  },
+  {
+    "Path": "lib/academy-team-foundation.js",
+    "Hash": "F1402F5C3525785F1D46737FF242567FA88C942DDC8F0D84625EC352C4A970ED"
+  },
+  {
+    "Path": "lib/academy-upgrade.js",
+    "Hash": "A2B4F52A7F985C2E4D1B0FD70CF4C76D6AA163244346D231855EDF3BBF7AD5D5"
+  },
+  {
+    "Path": "lib/academy-workload.js",
+    "Hash": "C31ADF8122A1DB129DFA40AE3A6C6B89AD946B1B72279FEA184448CFCB724B2C"
+  },
+  {
+    "Path": "lib/academy-workspace.js",
+    "Hash": "CE6FD378F3449CD2FA4AA05629AC0403768B9C3913D3D86F8D594A6BEBCA25BE"
+  },
+  {
+    "Path": "lib/academy.js",
+    "Hash": "B83DB009F0406FEEEF62135587C7AC7518EED8F8E177CF2BB9429BAB793C8337"
+  },
+  {
+    "Path": "lib/access-scope.js",
+    "Hash": "BCCF38DACEDF3B4BA0D688E3017512325584EA0427F1591EF9BA2CA33BE1EF94"
+  },
+  {
+    "Path": "lib/account-email.js",
+    "Hash": "1F08E1D5B8A8ABF912C58CFAE8D285F15CB3A809CA62020A1AB25172C4EFF911"
+  },
+  {
+    "Path": "lib/account-username.js",
+    "Hash": "B8FD099AAB178FBFFD4DF6C874DC4024D94346EC2AF41D63BE45960E3BED1A92"
+  },
+  {
+    "Path": "lib/alumni-curriculum.js",
+    "Hash": "F3F2AD109CE2ACA7AB7AF01A9B9A1A820C76B63D903318FCDEE7D5C3971394B5"
+  },
+  {
+    "Path": "lib/alumni-file-access.js",
+    "Hash": "1C5DE97533AEB8C060EFDC602D6C06974EC4B8475E1D7FAC25E3480BC84D415B"
+  },
+  {
+    "Path": "lib/alumni-file-rules.js",
+    "Hash": "5DDB7E2C156C0F0D74D034171E12E4A0F6A3A08DF78C6740DB1BD00C742EAC47"
+  },
+  {
+    "Path": "lib/alumni-map-store.js",
+    "Hash": "9EF2A028F3817476C691DF0BC55A0577B2AF51DF816CD886BFB7BD37EF920230"
+  },
+  {
+    "Path": "lib/alumni-map.js",
+    "Hash": "382644661638DA77D8878057D02CF6A970441B71F72FB9BD62B9019419E78FD3"
+  },
+  {
+    "Path": "lib/alumni-module-scenarios.js",
+    "Hash": "46B6C25ECC29E485D9B5096223E955E27FD97BAE65354C9A8E5CAADD0D95CF68"
+  },
+  {
+    "Path": "lib/alumni-module-starter.js",
+    "Hash": "72EB025DBB8533E8B9E5EEDD8E370F818496B4213427585D2E45AE7D1506CE1D"
+  },
+  {
+    "Path": "lib/alumni-modules.js",
+    "Hash": "40C6288E3D6C4AFFE747E5FF168FF0AD4739FE3E730A58B4259B92F20FFC0207"
+  },
+  {
+    "Path": "lib/alumni-starter.js",
+    "Hash": "BE45BE9DA17DD481BA3A5D6E78BA053BD96907E2BF4D517516CF3AA2D7039E86"
+  },
+  {
+    "Path": "lib/assessed-editor.js",
+    "Hash": "CD0D9B009145DFCA8FE4361AEA0E295159006C1E598B6CFB156A1A032C1BF050"
+  },
+  {
+    "Path": "lib/assessed-input-policy.js",
+    "Hash": "A59B90681894A23299004951B76AB8FA68938AD0A35151A2632EF1B9C1C56269"
+  },
+  {
+    "Path": "lib/attendance-arrival.js",
+    "Hash": "A6FA469B15C9FF5254157273265D443F2E9369ACF6D5D4056A85B7C72A7E1BFF"
+  },
+  {
+    "Path": "lib/attendance-duration.js",
+    "Hash": "D258FA1969AB8E1B9BA10D82878AFD85CB87A09B383896FBB0BFA741ADEA19AE"
+  },
+  {
+    "Path": "lib/attendance-energy.js",
+    "Hash": "AE4116E8B3D867F3889401945861F7EC4767D1E8FCAF7878D306A5171305F404"
+  },
+  {
+    "Path": "lib/attendance-hours.js",
+    "Hash": "BD3336A09A066CE6EC1FDC899057646B84BAB922D6C6B66BB1FBE8E728456C7A"
+  },
+  {
+    "Path": "lib/attendance-policy.js",
+    "Hash": "BC539C0ADDFB51F2965B9974FD8F8D0BFCCAA7911F3BECC84714B453C50FA3CA"
+  },
+  {
+    "Path": "lib/attendance-register.js",
+    "Hash": "ADEB8FD1918FB9F5E6DAD9077BD3B108BA093D3F598684F7F4888A66466C6C66"
+  },
+  {
+    "Path": "lib/attendance-session.js",
+    "Hash": "2A8A67C0E4848DD22776D67B9D4214C666067854921952D5E40AAB642AE15089"
+  },
+  {
+    "Path": "lib/attendance-setup.js",
+    "Hash": "26D449B085126F49F801252E6A6A6F252509A39E2AE62B948426AA7E150A197A"
+  },
+  {
+    "Path": "lib/attendance-shift-rules.js",
+    "Hash": "ECDC47DC73D1E40E00DC9BBBEA9435EFCD299DB21515A6B212508A0442AE03E0"
+  },
+  {
+    "Path": "lib/attendance.js",
+    "Hash": "6C92938F49C207A6D4E4A6244F972F2A631F78A8433135A0FEA46CF4D9C4BEC0"
+  },
+  {
+    "Path": "lib/auth.js",
+    "Hash": "1DF24E70F1E2C0D3F1A95762FDBB2EEC5169867D0847DE383396014FC85ADBFF"
+  },
+  {
+    "Path": "lib/avatar-expansion.js",
+    "Hash": "A8F64393859039189873DFB492A79EC0FF3A1B03833A7A35DF96DED277B7639B"
+  },
+  {
+    "Path": "lib/avatar-facial-hair.js",
+    "Hash": "A78868CB67FB00BC544A21F9680CA2E1CE843B759BE23573BA402E6F33F857D6"
+  },
+  {
+    "Path": "lib/avatar-hair-refinements.js",
+    "Hash": "D93FFFEAEDFE29F94B72DE875445E79F339187F7D7901A50E8F0B9CB64F1586C"
+  },
+  {
+    "Path": "lib/avatar-history.js",
+    "Hash": "E0C0E022E47EBCBF2E6B556B57E3057B469AA4A6A5E0167EBCC2D6ABA9EEA2B5"
+  },
+  {
+    "Path": "lib/avatar-photo-analysis.js",
+    "Hash": "A820AC1C4E6A3356CE1EB23245652B7AB35E30C48E8162B6E0E0F781A6E20F24"
+  },
+  {
+    "Path": "lib/avatar-profile-backgrounds.js",
+    "Hash": "ABED9606BC6C44F36EA4AE9A506BE62BAD94645F8537D1E7C5569AE70CBCD137"
+  },
+  {
+    "Path": "lib/avatar-profile-gestures.js",
+    "Hash": "EC47347D93E0D01567739C2F9E971EB027D3CB3B3F7C5498CD8E7706A1D7A9F4"
+  },
+  {
+    "Path": "lib/avatar-profile-poses.js",
+    "Hash": "84FEB5F630C37777C34ED76CCAD256D4DB67E43882640A3644D88502F7C38488"
+  },
+  {
+    "Path": "lib/avatar-profile-renderer.js",
+    "Hash": "42CDFC52555E687825261510FD4934F165583A808AED9B79DC0DAFBAC91D0DFD"
+  },
+  {
+    "Path": "lib/avatar-scan.js",
+    "Hash": "99DA91C6EACF4171FF150154FA9ABF5F0A5CF0DE7A24DC2CD10E48AE095AAA12"
+  },
+  {
+    "Path": "lib/avatar-sculpt.js",
+    "Hash": "954543BF2D228FC514C6E6D9E8136433B80D018090560B7ADBAA4FCBAC19A4ED"
+  },
+  {
+    "Path": "lib/avatar-stage.js",
+    "Hash": "551F9FF0108B0D899BB255CA2E554B2972D84CA29376213044DAC31CFDB0C7F5"
+  },
+  {
+    "Path": "lib/avatar-stickers.js",
+    "Hash": "268D47FCDFE783545C3FB2BAFFE40D319896A91C5F7B212182426250F4536684"
+  },
+  {
+    "Path": "lib/avatar.js",
+    "Hash": "67846B22B5F24256E2E07385B8ED5F7DA65DD646F6BE34F77D29D420BA58867D"
+  },
+  {
+    "Path": "lib/brand.js",
+    "Hash": "E014BB7C8D4CC68863B2890366BD94C29AF35EDB2115587F126EDFE1912999B9"
+  },
+  {
+    "Path": "lib/build-hand-in.js",
+    "Hash": "192A289B39495817F5B71FAC5C1337A8956622FCE32B948B613625BB94201F4F"
+  },
+  {
+    "Path": "lib/camp-explorer-3d.js",
+    "Hash": "3C17E593764EC7AC8E6F953FC2768A96D423CF5D4F039D292EC42185F8EBD762"
+  },
+  {
+    "Path": "lib/camp-stage-3d.js",
+    "Hash": "34AF73F64AF381D104A48B8665798F86CD833CD55264B5003187304DEEB33E8D"
+  },
+  {
+    "Path": "lib/camp-team.js",
+    "Hash": "DACEFD360C6EDCBB1E3D7426756B8E2F74A9268316A69A2410EB8D9382571C80"
+  },
+  {
+    "Path": "lib/catalog.js",
+    "Hash": "65B161A56AD8EAAD1FC81665366CCDDDC9D262BE078BB46EACDAB8A71288A992"
+  },
+  {
+    "Path": "lib/challenges.js",
+    "Hash": "1FA13DF9C0B4DF3ED624C49858AFAB02CA068FC38E409EF93F20F0021B7255CC"
+  },
+  {
+    "Path": "lib/character-actions.js",
+    "Hash": "CAEC2A757C9B56F37116F1284E213BE658FC898AF3E390052B01F42669494244"
+  },
+  {
+    "Path": "lib/characters.js",
+    "Hash": "6DF9E5E7804114F531326FD3B9EA2BA54C29167A5C14D0109E5C3035FCF317DF"
+  },
+  {
+    "Path": "lib/claim-check-client.js",
+    "Hash": "81137C1A23B762EAC815815E2D318B1CBC5C0DFFBADC1DDD682A799DD0D7C110"
+  },
+  {
+    "Path": "lib/cms-navigation.js",
+    "Hash": "C610CE8237D0A00EEFFCD7D0A261466D9D32431D9457C75F6BC4E13FCAE77830"
+  },
+  {
+    "Path": "lib/cms-state-loader.js",
+    "Hash": "DF076884E8962D11A99C2C1729308C6675F84AF3CAAA1D7B322636B9BFA06411"
+  },
+  {
+    "Path": "lib/code-format.js",
+    "Hash": "0D1B5B66E9ACCE9F2CCA304BF46DCC2875D371CE307124A6A5D389D426E89FE2"
+  },
+  {
+    "Path": "lib/cohort-calendar.js",
+    "Hash": "55F953E8803A09B4B243F544E2B8E983FC753D9BC37732EE674AB49C8CE22A41"
+  },
+  {
+    "Path": "lib/college-admin.js",
+    "Hash": "1E30EDBE30D9BA449898341D38F8074E09742E5F4D6585FC2815E8D15D673410"
+  },
+  {
+    "Path": "lib/college-contact-identity.js",
+    "Hash": "2F738EF855970B53A63032D4B45E8391C0DDC6EFCE5C0A927C86E369FF89669F"
+  },
+  {
+    "Path": "lib/college-context.js",
+    "Hash": "B1BC730FC0CE7FC48E2D642689C182B098CC07E4064294420DABA25B82ECAB0D"
+  },
+  {
+    "Path": "lib/college-fetch.js",
+    "Hash": "68E77EE91A039F211335AB466EA51CEC75A6D9CBB465E935A3897BEECE3146D8"
+  },
+  {
+    "Path": "lib/college-jobs.js",
+    "Hash": "43A243594F9C2D5A5613731AB2BB21BDA05F2E01CC0959A972CFA7FA0E189E62"
+  },
+  {
+    "Path": "lib/college-lifecycle.js",
+    "Hash": "34BB86D61C673952E830E77BFC2048D2EAFFEBCBD3F5F9AABF8E2BD2C64E300B"
+  },
+  {
+    "Path": "lib/college-options.js",
+    "Hash": "70E937360815952536C0EBE9CA58953BFF7DB7BAC451B2006CA697683DED0950"
+  },
+  {
+    "Path": "lib/college-password.js",
+    "Hash": "123B7CE1E01CE9267973BDC9E0E52607D35889737B192571AF52BBD1595C1181"
+  },
+  {
+    "Path": "lib/college-portal-path.js",
+    "Hash": "20C4F298EE872627C2D62BE843E07B8C2874D02F42BD00B4D8E0FC48712FFA81"
+  },
+  {
+    "Path": "lib/college-profile.js",
+    "Hash": "926CEABB1BC95E520F2C18D9071F09612BC22A470F0F86FA2882126287B0E569"
+  },
+  {
+    "Path": "lib/college-redirect.js",
+    "Hash": "074E1BEF4AEC9170EA3EEAB38937AC159CAC319D71EA9C186F558F197A014748"
+  },
+  {
+    "Path": "lib/college-registry.js",
+    "Hash": "A556699552C33959C32AF53B2AC941919E62A2B5C8E5F8940AB5744CC1E77056"
+  },
+  {
+    "Path": "lib/college-request.js",
+    "Hash": "A179CAE2E7B758D04BEA1E4F2A7F4FC35C4CCBA057888EE0D739FD038C145122"
+  },
+  {
+    "Path": "lib/college-routing.js",
+    "Hash": "2C125302092DB62964E0628ADD69EE7839E6F374C0B925E9098B8E985ABBD258"
+  },
+  {
+    "Path": "lib/college-urls.js",
+    "Hash": "8E585B2644DE66B5B9E9DB7BCC1AB5CB41947905E6F9E8C1BD059A9682CB1DF4"
+  },
+  {
+    "Path": "lib/companion-name.js",
+    "Hash": "E5275CD575C7AD5B0A8759D4C68CD6838DE6BC0AEBAD2E45CDC7D6AE43DFEBCA"
+  },
+  {
+    "Path": "lib/date-time-format.js",
+    "Hash": "C12EAF714D9D6BF02938FD107BAFA47DDAB4A2D314DAB8745D237EDE1EA6D87E"
+  },
+  {
+    "Path": "lib/day-one-policy.js",
+    "Hash": "3716D9DEAD2032299CE4746C5FF043BDC40867655331CD1259DAE9EA6C46242E"
+  },
+  {
+    "Path": "lib/day-one-rules.js",
+    "Hash": "DE196A13C5B3E043800E5714F44437D83CB26B68BB97346E7F7BEBE067229321"
+  },
+  {
+    "Path": "lib/day-one-setup.js",
+    "Hash": "843D5BC57D2CCBAA69CFA8E5F02627BE5C2DA840D2504A98BDF8EB7366DEF621"
+  },
+  {
+    "Path": "lib/day-one.js",
+    "Hash": "989C3BDDB0AE56E293998BE7CCC60CCAF07B2DC2C10F3A83967AAF0493F877A5"
+  },
+  {
+    "Path": "lib/db.js",
+    "Hash": "7F6562C8BB01EE5B775F33F1747C0B36E648B908D98994A8ED91CF7C6498B0B8"
+  },
+  {
+    "Path": "lib/discussion-identity.js",
+    "Hash": "DFC210C03D507BDD16304281B7678623D85D9CCCA4A8F28048C02FFEA7D9214E"
+  },
+  {
+    "Path": "lib/draft-merge.js",
+    "Hash": "73A3B90AFA73F12C826D057D4699979064E896513521F74EA209215D2ACFD392"
+  },
+  {
+    "Path": "lib/effort-rules.js",
+    "Hash": "42B597645EB5994549C27062E629FCCCAEFC8963A7B0EAC0BB2ED4B3626D245A"
+  },
+  {
+    "Path": "lib/effort.js",
+    "Hash": "B701CA2B6813927828E0B1FFB66F444EFA8AF1A43C06A02846FA3600C57FAFB8"
+  },
+  {
+    "Path": "lib/engine.js",
+    "Hash": "51DF002000C7928FED72C89242A19EB22C6F3B3555506CC82070BE2FA87D0F0B"
+  },
+  {
+    "Path": "lib/expedition.js",
+    "Hash": "35825365C5CF66A3E27D558628C265B83CD67E4D2D5395BDDEF16D2F4D79F745"
+  },
+  {
+    "Path": "lib/experience-celebration.js",
+    "Hash": "A9F253C3F9166A80D766EA52390A13D1653DF230E86605C4D3FCEE74D3CB4089"
+  },
+  {
+    "Path": "lib/final-flight-games.js",
+    "Hash": "22B583DC01DAAC0BD43E41EC4F1E3AAD1CDAE1E3726DE5D2B8DC35C6F0BBFD95"
+  },
+  {
+    "Path": "lib/first-discovery-check.js",
+    "Hash": "897F0751C04C81090D29386203DDDE402041DD1F49AC4D4193232C34792280BA"
+  },
+  {
+    "Path": "lib/first-part-launch.js",
+    "Hash": "B851277C9BB7258EDC7A0D2A5F285628FB1855DC21D01AB2D4478EF79545674E"
+  },
+  {
+    "Path": "lib/flexible-sprint.js",
+    "Hash": "76E9B8BA4BDFE20829F48BF64D4BF1C44B9CCB8FA749E3326B82C94932F6BDD8"
+  },
+  {
+    "Path": "lib/flight-content-upgrade.js",
+    "Hash": "4B62DF30CD3D9BC898DA6917DB69A87A38EAFBBDAB59A11ECEB262A3A2400D4B"
+  },
+  {
+    "Path": "lib/flight-feedback.js",
+    "Hash": "B9490AD7AC54A42E9FD0582A4A3ABCCC9FA3D592D79DE56BAE428C79FACB3345"
+  },
+  {
+    "Path": "lib/flight-graduation.js",
+    "Hash": "5ED654AB846B1ECAEB7373B13C9610F42F24B0A850E3F981550D8F1EF5953966"
+  },
+  {
+    "Path": "lib/flight-mission-tasks.js",
+    "Hash": "386B2DB5DE0BDADC058249E36268683EC6504A4610F61F7FF86F2FFD87AE7763"
+  },
+  {
+    "Path": "lib/flight-progress-store.js",
+    "Hash": "1E797AD84F7E2B99791A1D2D3D0A9E03EABCC9AB9BE0AF162D97F355B7095833"
+  },
+  {
+    "Path": "lib/flight-progression-admin.js",
+    "Hash": "DBA2EC45DACE9E74BE79DFA97741AF977774DB10175C077D3CACFA09744FA675"
+  },
+  {
+    "Path": "lib/flight-progression.js",
+    "Hash": "6312AA3657D5F45E37833F50D29564CD938C870AEC07CF2EA410668F04DE7AD5"
+  },
+  {
+    "Path": "lib/flight-rules.js",
+    "Hash": "AA1A94D3DA4B748F87C2C9B8211945DCEC4315CCE5ED5A7AF37DB89FE68B30C6"
+  },
+  {
+    "Path": "lib/flight-starter-content.js",
+    "Hash": "F1C9870CFFA11486EDB718A243DCBB82B88A4CEDCFF2CE4C8F1FA28F37D8F409"
+  },
+  {
+    "Path": "lib/flight-timing.js",
+    "Hash": "129BDC3378C9D93FDDF827318ADB707C3A014499BD00566EBD5F4250B3EFD5B4"
+  },
+  {
+    "Path": "lib/foreground-updates.js",
+    "Hash": "44DA94B9F859F7949A7A786897EB1D9BB2E1E6D9345A4969C71E480B835B802C"
+  },
+  {
+    "Path": "lib/foundation-behavior-cases.js",
+    "Hash": "C044BE37DDCFB943C0CC48C8422C76F7D56E634F644DF05D4847F1C0F8E28CFD"
+  },
+  {
+    "Path": "lib/foundation-behavior-sandbox.js",
+    "Hash": "2720C48FAFF2666C6EFCA5AC0EA4DC24891E8ADC20990BC43A4043F16EF1FF54"
+  },
+  {
+    "Path": "lib/foundation-behavior.js",
+    "Hash": "CD5A470F19AB71678C9230A98C593FB7F5FAE7C8EB98AC02F6359984D1E6C348"
+  },
+  {
+    "Path": "lib/foundation-conversation.js",
+    "Hash": "F7AE28A27D60B423920A6123B4BD0194FB73D89718B912FA55D9A3921C84A0C9"
+  },
+  {
+    "Path": "lib/foundation-drafts.js",
+    "Hash": "7AD34B07BC9D22DFDCD3F0EA15FF5E6A201DC73050C7E441EAAF6B481FA7BBB5"
+  },
+  {
+    "Path": "lib/foundation-guide.js",
+    "Hash": "85C216554AFA6E90210371D8DB59C93FF8DE75FFD4C01912A4C422D1495EC9AD"
+  },
+  {
+    "Path": "lib/foundation-investigation.js",
+    "Hash": "6910DD116439771D8641C18389E701CF34D991940CF5FE8643A63E6D5E6AB2C1"
+  },
+  {
+    "Path": "lib/foundation-markup-checks.js",
+    "Hash": "25D06240B9ADF103D537D0E8E37A6399AD816CF56CF8C1DB0605E26D0CC2DF59"
+  },
+  {
+    "Path": "lib/foundation-runtime-checker.js",
+    "Hash": "D7031E1D079129A3949ED0D1810ABB28229D336746FE37AA468E9F761AE071E4"
+  },
+  {
+    "Path": "lib/foundation-runtime-contract.js",
+    "Hash": "9FC0D10A15AE71E10D424A4F80C6BFA83435CD68BCF73C0F42846CC0CC5936DC"
+  },
+  {
+    "Path": "lib/foundation-runtime-files.js",
+    "Hash": "8284FEB0021CE3FE8ED06133CD2F4A7C7D22D60B1CF13455A9EF895D5017FB90"
+  },
+  {
+    "Path": "lib/foundation-runtime-preview.js",
+    "Hash": "523BE8902B8BD2A78080F2B8A779EC72064F09C3CCDB743CD32C2E1D57775BAD"
+  },
+  {
+    "Path": "lib/foundation-runtime-status.js",
+    "Hash": "081441165A0E5D4D11742509B789DCC85C1894C93D25E770662468E6BA4F9ADD"
+  },
+  {
+    "Path": "lib/foundation-screen-preview.js",
+    "Hash": "3738426E159DF19EC6C9F1009AEFFA16508096C168329CB51E30B282098FDD95"
+  },
+  {
+    "Path": "lib/foundation-source-contract.js",
+    "Hash": "E6E9C29BD89036853900CDE69AF5E9BEEDDDD0C8117FEFC27318C86DED8F6715"
+  },
+  {
+    "Path": "lib/foundation-starter-format.js",
+    "Hash": "85B5EE807A46F45051DEC0724FD77F24AD7A078E1A924240889AB1FDC651BFFD"
+  },
+  {
+    "Path": "lib/full-stack-levels.js",
+    "Hash": "1BFAEFC5E33599F899B44F9B7BA70AE28AD70335D204C4E81E93D0ECFEF4E6A0"
+  },
+  {
+    "Path": "lib/game-audio.js",
+    "Hash": "E3953D362129BC865A23153CB993E877919475B1C1980B5B488C792E5A6F3390"
+  },
+  {
+    "Path": "lib/github-api.js",
+    "Hash": "4B01F3E158648B2853CDD5B0B6D75F5B0853AF0478699C2F8A06A92040693026"
+  },
+  {
+    "Path": "lib/github-crypto.js",
+    "Hash": "0BACA17126D813613232B7C8338E389D519AEB6F9B757543CB8AF66340C4396C"
+  },
+  {
+    "Path": "lib/github-store.js",
+    "Hash": "3C72ED1EB207B1B53D5043D93178BF7152F3FA1908420772487A66FB06A16E1B"
+  },
+  {
+    "Path": "lib/global-cc-page-context.js",
+    "Hash": "DC8DD1502FEEFAFD841CF898F3AEF9F840A0DBA1C2D1C6D47F253C0F5DB9C115"
+  },
+  {
+    "Path": "lib/global-cc-path.js",
+    "Hash": "445B5ADEBF5CBDA1E394A03B0F268A023EB1BC2B42A5F708A035573A169593A9"
+  },
+  {
+    "Path": "lib/global-cc.js",
+    "Hash": "C1E624A5849C91D8573C89840ADADCD3F7D3981CB02A00C2265082B40B9920CC"
+  },
+  {
+    "Path": "lib/group-discussion.js",
+    "Hash": "015745D0678028AF232544BC4B104B4D297264844388E578071D0B20FA91776D"
+  },
+  {
+    "Path": "lib/helicopter-part-art.js",
+    "Hash": "7ABC0E651084AC69CCDE2956899A106ED06173887823C10B2548F5B9E18A232D"
+  },
+  {
+    "Path": "lib/helicopter-repair.js",
+    "Hash": "3896455A6B489D812138BC249C5E8FE3D37103AC4C145F504ABA604A1A4278F1"
+  },
+  {
+    "Path": "lib/lab-layout.js",
+    "Hash": "20E1C8C388258EEC84D719B18B9469534C4CE1FB6C588F0DEBC19A8C58C01D22"
+  },
+  {
+    "Path": "lib/lab-project.js",
+    "Hash": "E29720E9AFCA2A10AEA766C2EF74E4912C890E4E15845B5C8EDC2A3484302510"
+  },
+  {
+    "Path": "lib/lab-runtime.js",
+    "Hash": "CBB2DF00C162E36D90CB47711C77B6DB0B57AC01E3747FDE9B005A9801C9C73A"
+  },
+  {
+    "Path": "lib/lab-work.js",
+    "Hash": "BCF087512A29E40797512BC6A10851AE698433E88425CB17A4A6CA5A1C9CBD93"
+  },
+  {
+    "Path": "lib/landscape-mode.js",
+    "Hash": "3DF7004292A87F5D0F016F058E30B975999FCA8D54DC198BFE9A54872634915C"
+  },
+  {
+    "Path": "lib/level-authoring.js",
+    "Hash": "997EC32E7D4397C80ED13E883EB3EC9CB8055CF864CAAAF557635993F5597595"
+  },
+  {
+    "Path": "lib/level-celebration.js",
+    "Hash": "BC52AB81528FFA4DCDE56D7E045DD5EAD3BE86075B328D69DD4DA8F6FB72638C"
+  },
+  {
+    "Path": "lib/level-definitions.js",
+    "Hash": "FE16383DCEF677DB42844E791C51B7F93ADB43BC8406FD2E430DCE5BE280DA8A"
+  },
+  {
+    "Path": "lib/level-hazards.js",
+    "Hash": "63D0AE48797599F0E14A9BF562C956E874F6C94E8E3160F57873085F485FA2FA"
+  },
+  {
+    "Path": "lib/level-images.js",
+    "Hash": "16A3C93613C6E227777A1C967E402D148ADA82ECBBE7F9E98A5EB686BCFC7DFD"
+  },
+  {
+    "Path": "lib/level-objectives.js",
+    "Hash": "2A64BACA6A1639F9163486B0B17C8AB61695F2529B5BCB69890837DCC5F18A1C"
+  },
+  {
+    "Path": "lib/level-one-rules.js",
+    "Hash": "F9F59EBF65C4957963735679927A1DB61C6B8F8BAB5860C800B94519A3953C1F"
+  },
+  {
+    "Path": "lib/level-one.js",
+    "Hash": "16193880891CDD0E2B4268EC1B9083D0D7A31F900DA042A0C368273527F62CEA"
+  },
+  {
+    "Path": "lib/level-review-notices.js",
+    "Hash": "110E8E39BE976B701693C78348460D4ABC2DC02C192DB39A1C96BC5E0F30219A"
+  },
+  {
+    "Path": "lib/level-three-comic-sources.js",
+    "Hash": "1A747155C9EC6D74FEF7F66AF8375A59062819E184E6353FA3E7A5014E1823EE"
+  },
+  {
+    "Path": "lib/level-three-comics.js",
+    "Hash": "5A1F0C34D8F7E225466A00A14F9299BAAB519D9E270B1EE3F16DD3607CD62160"
+  },
+  {
+    "Path": "lib/level-three-missions.js",
+    "Hash": "FA8A5742EEB91C1F9A190EE8F80BEE27917817EA82749D82206D053F04557271"
+  },
+  {
+    "Path": "lib/level-two-comic-sources.js",
+    "Hash": "1A4EDEEFED4C2BEBB1AF7D77B27F6B5DA2DCB6B94A37669ECC9E96C88555AA36"
+  },
+  {
+    "Path": "lib/level-two-comics.js",
+    "Hash": "364D9599A63C16C6C06EED3A9A2B9B47DA9A08C8FFBF031803095423A8E614AD"
+  },
+  {
+    "Path": "lib/level-two-missions.js",
+    "Hash": "FDBD72EE84E993902DED7ED524CCE4048F500C08DD0143D8A736EFCAE4FC4BA0"
+  },
+  {
+    "Path": "lib/local-lab-sync.js",
+    "Hash": "836756F330D985896F562A31345426D13F45D772B52118E71A218A73C5CD309E"
+  },
+  {
+    "Path": "lib/mail-address.js",
+    "Hash": "673244F8BAAC5B77DBD6882BE69DFAB6127AD798C99BECD108EB1445128C55CD"
+  },
+  {
+    "Path": "lib/management-actor.js",
+    "Hash": "FE73AD47D9C91CC2688D8766AA283BCB5F81B301D0A5AA49E2216DBE5E18E9D1"
+  },
+  {
+    "Path": "lib/map-terrain.js",
+    "Hash": "7EFC6170281E2CD540DECBDBA22EC14F3A69803DEAFB44828176EC2188129EF5"
+  },
+  {
+    "Path": "lib/mission-dialogue.js",
+    "Hash": "1125252ACED877E946F298F9E47B3AA76C9A5705AD1E604F7D667E3CC88C056A"
+  },
+  {
+    "Path": "lib/mission-energy.js",
+    "Hash": "7E2970C3864D56095C8EF8095574DDC8B809F8312EA3127A60079F70CC1EC59D"
+  },
+  {
+    "Path": "lib/mission-experience.js",
+    "Hash": "486025D7AD020577D72AED32496F2F825F250E82F3413FEF54D5B47C6FBF8F5D"
+  },
+  {
+    "Path": "lib/mission-images.js",
+    "Hash": "0CDA2E2A5017328B9561FF5721178DB9638B1472D454EB53FF45D29E75A7F078"
+  },
+  {
+    "Path": "lib/mission-map-store.js",
+    "Hash": "AD0F4367525EF1549F3C2DC637350F43E6A8A2B39F9E4D366475B107FBDEEC64"
+  },
+  {
+    "Path": "lib/mission-map.js",
+    "Hash": "6355E06F7CC1FDE22D148937E0F850181548DCEE9FCC44971E529E43BC2440B1"
+  },
+  {
+    "Path": "lib/mission-starters.js",
+    "Hash": "32D6A97DC2945B6D66BEA08528B82D8B6AC5145656C74059C480A9B34B5A4DA6"
+  },
+  {
+    "Path": "lib/mission-submission.js",
+    "Hash": "0B923BE659151B0F3E82D2511311254CA882C3A083A7AC44256F5B4EC278C736"
+  },
+  {
+    "Path": "lib/model-registry.js",
+    "Hash": "AA44F6C55BF89E431803345375A01167448E83B16C2EDCAFD70895E146BF48CF"
+  },
+  {
+    "Path": "lib/mongo-network.js",
+    "Hash": "C8CAF9FD74D0409F433C25941EA3153ED1392C78D173D1558EFCD4B057CD87A1"
+  },
+  {
+    "Path": "lib/notification-store.js",
+    "Hash": "10A3BD193230E580631FE7A690276DFB03E55F61BEE9C738F8E8F4406746AC03"
+  },
+  {
+    "Path": "lib/notifications.js",
+    "Hash": "B750C2F97407FDDF534C09F11BE891859AF46D0F3A7555D8E094A2E694AF09FE"
+  },
+  {
+    "Path": "lib/pagination.js",
+    "Hash": "AAE218D35596DD3044CCC46676341C0B3F403DF9A077CFCF868A5ED33B8A3C1F"
+  },
+  {
+    "Path": "lib/part-b-final.js",
+    "Hash": "4BD8A3689E1F88D295248865D6AC6A990BB59D4054A6FD4F9CFFAA80365C161C"
+  },
+  {
+    "Path": "lib/part-b-report-html.js",
+    "Hash": "E97CFAEF7B5154DD79550045DDE7BDDE0F3167DB468291A9A1EE01D1D7D12802"
+  },
+  {
+    "Path": "lib/part-b-report-pdf.js",
+    "Hash": "198AC88154849E546A9A8B793F8B92B146A7EFF29D7D7F2F9F55F69B607FBA0B"
+  },
+  {
+    "Path": "lib/password-recovery.js",
+    "Hash": "86931AE211BD9A1563931DE945EC47CE95C51DD6E9AA40B1A201C436C65C7C58"
+  },
+  {
+    "Path": "lib/password.js",
+    "Hash": "0383FB0CBFD8FFC356B894CC07EEFF10AB722601E9EFEBFCA50271C8CAF32232"
+  },
+  {
+    "Path": "lib/phase-two-attendance.js",
+    "Hash": "E64B54C3A3855CCE3C10C21CE282EBF96BCE1A62108CBFCB4AD5E262D3D0EA47"
+  },
+  {
+    "Path": "lib/phase-two-roster.js",
+    "Hash": "636A5092034C544B3DBFFE4F3551A56FD1F5FFA7E80F69E657FED7F0889262BA"
+  },
+  {
+    "Path": "lib/pilot-assessment.js",
+    "Hash": "D50F4576EB724157035049D509F14A31E7E08513C4AEC2E48AE4089B466BBD18"
+  },
+  {
+    "Path": "lib/pilot-calendar.js",
+    "Hash": "DB3B33B3AA8205D101A518BC03A1574AED25E76EBBB904FD9F90BBEECB00E14D"
+  },
+  {
+    "Path": "lib/pilot-engine.js",
+    "Hash": "9897411DE281C1E955171E60518F8DE5BF9D93A1E4770753224B39EA8BB0600B"
+  },
+  {
+    "Path": "lib/pilot-manifests.json",
+    "Hash": "5F1B4A9799350352A8D5E8D6C37F0BD47C15F1C4E881C0F1E98C277BFCECEDA8"
+  },
+  {
+    "Path": "lib/pilot-part-b.json",
+    "Hash": "B333254195F1972DEDF60B0D20632B2638CB704BB5B6585EEA53F0098961DA29"
+  },
+  {
+    "Path": "lib/pilot-rules.js",
+    "Hash": "BA81C9BAAFD44E51D2796371BFE977EF0E0A0B8DBADB86F65CE8421F2E19151D"
+  },
+  {
+    "Path": "lib/pilot-storage.js",
+    "Hash": "DD6EE290509FF6859B0CE1A1CE2DFBC66C649CA887341C59DB06451B29573A48"
+  },
+  {
+    "Path": "lib/pip-expressions.js",
+    "Hash": "EF650AA37AEDA4104AB8DAD7AE540CD723457D1FA24BEFDF593D65216933AEAD"
+  },
+  {
+    "Path": "lib/pip-pointer.js",
+    "Hash": "B219008E167D5DE355ACB921BDF5F8060E0A51466177A63A422B4ED7C8F5E18A"
+  },
+  {
+    "Path": "lib/pip-progress-client.js",
+    "Hash": "5F6FE2B1533DFBB0688BB938ADA7EB308F5B1E765A3CE87EF8152CB50D8A4514"
+  },
+  {
+    "Path": "lib/pip-progress-rules.js",
+    "Hash": "C947F00E7FAA8A228F472BDF30FC125E42AF914E66D98185487A0AED20964D67"
+  },
+  {
+    "Path": "lib/pip-progress.js",
+    "Hash": "B2E17D21EA7BB7AFEEAB21E7D47331DAC88B351D657EFD11042346AF2907035A"
+  },
+  {
+    "Path": "lib/pip-tutorial.js",
+    "Hash": "E6E4D49D92EF7FA164B5BAA2423D0D9EEF906F1A72E779A95142A27A7C59983C"
+  },
+  {
+    "Path": "lib/platform-administrators.js",
+    "Hash": "6A179E11CD07EF392683C511112DD408C414AD2E01A25297283151CEA15FC7B2"
+  },
+  {
+    "Path": "lib/platform-auth.js",
+    "Hash": "BBC1C48B52D1F64DE63CFBC824867A568BC4F2E7C0FB3D38CD3BF6D0F59D70B0"
+  },
+  {
+    "Path": "lib/platform-client.js",
+    "Hash": "B2BBEC1E28EB5D797857ADF5B6757432E87A1176F0AD0E326DF3B546AC8E51DF"
+  },
+  {
+    "Path": "lib/platform-management.js",
+    "Hash": "6C37622F776F0008C27186B2318015396368F5110EA833709902E8B8F13DF379"
+  },
+  {
+    "Path": "lib/platform-session.js",
+    "Hash": "E0D6EAD05A4E5ABF4E2DB41EDF7DFCDD0A20BDFCBD3E10EBEA8E63E0DA518574"
+  },
+  {
+    "Path": "lib/player-energy.js",
+    "Hash": "F9170C083FB1EA474524AC289CFB681915C74821D32583221DA2FE5C9C03DBDD"
+  },
+  {
+    "Path": "lib/player-level-retry.js",
+    "Hash": "28657F65693152BD5A8BCDEA5CF97D029D6A96210C7400C47C72742C8D14C423"
+  },
+  {
+    "Path": "lib/player-map-levels.js",
+    "Hash": "A5ED4BA03CFC5462DDD6B3D51976F64B64150D6BD0137F122CAC96C7B56AAEA5"
+  },
+  {
+    "Path": "lib/player-monitor-media.js",
+    "Hash": "0332E4859DA97497F37CEBEC161473496BA3E7021FCA74DD8E352912479DC370"
+  },
+  {
+    "Path": "lib/player-monitor-rules.js",
+    "Hash": "5145D4069DF66BE8105B429834FA79008FA357DAF3E96A83C03B155531EFC56E"
+  },
+  {
+    "Path": "lib/player-monitor.js",
+    "Hash": "3C568305977F2C64D919F19BC32E46C44AB11A567DDCABC3AA1307E3BFF5142E"
+  },
+  {
+    "Path": "lib/player-objectives.js",
+    "Hash": "1648569B0018E1C91CF7E1FDF07C3FE3EAE9AF60BAC36596C5B528BE5F394290"
+  },
+  {
+    "Path": "lib/player-password-reset.js",
+    "Hash": "270E724944581F9B56B5C4994E3BEA4E557372E0A55F9F7D175CEC64CD935D9C"
+  },
+  {
+    "Path": "lib/player-stage.js",
+    "Hash": "BF2DED8ADA32222B60BB7F4591032D0E4FCB87E7A5B2D4F67F80321C24FA3C03"
+  },
+  {
+    "Path": "lib/player-ui-session.js",
+    "Hash": "4317C9F6AF67E43B6E975BD2C47611A920BA56486098EE5787B787B97115B959"
+  },
+  {
+    "Path": "lib/programme-authority.js",
+    "Hash": "FDEA2CCE6023106A32114E11ABAC49AB6B3D285111CD5256075BF07D0890B60D"
+  },
+  {
+    "Path": "lib/programme-flow-store.js",
+    "Hash": "C607CA64C32027CBB9475EA3E022E9CA5D05BA14EAA2710C798908E4356B76CC"
+  },
+  {
+    "Path": "lib/programme-flow.js",
+    "Hash": "8E52BD6AC14B606695B070ACA0DA3BA8A3590CA4A59D3AD8F48835612EACA77E"
+  },
+  {
+    "Path": "lib/programme-holds.js",
+    "Hash": "1D58B46C59C05C0781EAD985DA2E08552AEDCBB49EC22C46500F50D9AA33EB03"
+  },
+  {
+    "Path": "lib/programme-setup.js",
+    "Hash": "D16CB24D7F0CB93D8D371B7A029D3B3EB6869C3DB3BA4F6E5B19CFC11A5FF4EF"
+  },
+  {
+    "Path": "lib/project-catalog.js",
+    "Hash": "692203EA9FDB2785C768DACFAA0FDB5861C86E0CA6DADFBBFB50A6A226EE709B"
+  },
+  {
+    "Path": "lib/project-start.js",
+    "Hash": "E9CFDE6F8E04E3DCB91D7800480472917B8E91BBA8883B05CAB3ABA1DC31E2A3"
+  },
+  {
+    "Path": "lib/projects.js",
+    "Hash": "B6ED9B08B33274C8783FDF76FFAAAE9F7C625D03C88F57E1D9FC74D45053D497"
+  },
+  {
+    "Path": "lib/published-levels.js",
+    "Hash": "05C9C2CBB238D0282061466FA3632E2D4333EA29D433F48C9DFEE606FE63F99D"
+  },
+  {
+    "Path": "lib/question-quest-results.js",
+    "Hash": "F945A3BFCE27B7DDB1D46E4826ED45BCDC0B5A32362F8145149915D72AB8C599"
+  },
+  {
+    "Path": "lib/question-quest-rules.js",
+    "Hash": "3105F9476B1EA033B345DB4904A63E33A2D3D3820CC20DBDDB5B3ECFAAB3ADA8"
+  },
+  {
+    "Path": "lib/question-quest-standings.js",
+    "Hash": "5B1A5CE25A078EA316B351DF05A1386C89D1548656FB1CC4C266CF58E8E16418"
+  },
+  {
+    "Path": "lib/question-quest.js",
+    "Hash": "4E1FE78B2D5A6075477D607F559F94D6B3DBE2A890C3F9CFEF06AEFB5C995C6C"
+  },
+  {
+    "Path": "lib/recovery-mail.js",
+    "Hash": "2ABAB7D674233F7E5DF83291D8795DB2B58A5D743D2D55231FE52CBEA0ECEB91"
+  },
+  {
+    "Path": "lib/recovery-rules.js",
+    "Hash": "F6DC2C6BF6E6148D5F7E691578AA37C8E7629635B273B2A78871276E41F9D800"
+  },
+  {
+    "Path": "lib/recovery.js",
+    "Hash": "CCA7932F6ECA1551CF00683D6BF083762DAE5873CC8470B3E43B24556E879276"
+  },
+  {
+    "Path": "lib/request-body.js",
+    "Hash": "669386A00C952FC50F319E5F56521A8BF30A26BF92FF6A5A04E5B08CA3CB2100"
+  },
+  {
+    "Path": "lib/request-origin.js",
+    "Hash": "710E821D3490F9390DBDAEA7193AA4D167552F7F0BA99F44150125F1DB5CD87D"
+  },
+  {
+    "Path": "lib/research-bank.js",
+    "Hash": "6881B9F8D17CDC8D20B89B9BDB672AA86F5C8D82BA355E50864BDA1E0B3B0550"
+  },
+  {
+    "Path": "lib/research-engine.js",
+    "Hash": "86742182B530EC590C02560E9AF2207E639B69C80A7413375BD60E5AA3A57512"
+  },
+  {
+    "Path": "lib/research-investigation.js",
+    "Hash": "437407EBD17C591CAA062A377280FF910EA51B4E237144465363F41BEAB24337"
+  },
+  {
+    "Path": "lib/research-thread.js",
+    "Hash": "91283C07E6FBA2FF5CA04CE90921455BC3DB0B8C76ED4E682EC267FB12781BE5"
+  },
+  {
+    "Path": "lib/research.js",
+    "Hash": "31EFB4AA9DF9EEAB70EC71C4ACCE2B41A4D13C8F5DE63AD1DB73D87EEF5F1DAB"
+  },
+  {
+    "Path": "lib/retry-rewards.js",
+    "Hash": "85F525C1AD7D21262F4C4D51ACF52EE96FE0EED1CB4668F10E59F880D194AF16"
+  },
+  {
+    "Path": "lib/reward-migration.js",
+    "Hash": "8DECB5E82372E02D5A427827883F5495989A985A278132B8E9062005777AFB88"
+  },
+  {
+    "Path": "lib/rewards.js",
+    "Hash": "89E21B2A04DC4627C0BB316CC6C7089238B7742922BBC02C0990B0AB3E603922"
+  },
+  {
+    "Path": "lib/role-rotation.js",
+    "Hash": "0F5472DEFC099478BC89BE4EB99A122E717D33AAC9A947AE185E46829E3DEF70"
+  },
+  {
+    "Path": "lib/rules.js",
+    "Hash": "1A820DF37B682CC66D904C174620F0752FFCF8F96C2C2657AAD7F16812A9CA50"
+  },
+  {
+    "Path": "lib/runtime-navigation.js",
+    "Hash": "DB556E8D594BAEC06AB839F586B80CBD5ED8453201AAF2FEA3F7869FA638B85A"
+  },
+  {
+    "Path": "lib/runtime-startup.js",
+    "Hash": "AF9DFE4091156871FC7FA8F56E8E5A117BECB56760B1D24F873282F370C6722A"
+  },
+  {
+    "Path": "lib/scheduled-daily-flow.js",
+    "Hash": "4D1C9DD3993051DEC15F45025CCBC78D5B36559CD66C11C507B9339820EFC990"
+  },
+  {
+    "Path": "lib/scheduled-delivery-rules.js",
+    "Hash": "B59727FAFFBD2E401A35550394EF7D08E9EF1DC7A78D7B7C2A5F5978F652B6E7"
+  },
+  {
+    "Path": "lib/scheduled-delivery-store.js",
+    "Hash": "09EEC5A5C109EB6C20C412538BC9D104B0CE908FF6DDF9578D119B54E8CC72F5"
+  },
+  {
+    "Path": "lib/scheduled-execution-rules.js",
+    "Hash": "001A9DD9353D07958E8766BF9F6A109D513D9612EC94644ED92D60CDE6728C14"
+  },
+  {
+    "Path": "lib/scheduled-execution-store.js",
+    "Hash": "29761F4B06501B0CBE9CB7511F2E4420E89F97A9E6FA5489C63F8E764A1ED6D6"
+  },
+  {
+    "Path": "lib/scheduled-sprint-authority.js",
+    "Hash": "9678C2D56CC656B2FB3BADCCB8FF1BEFE35C1DBEAFB76C41D60F0ADCE4ABC8A9"
+  },
+  {
+    "Path": "lib/scheduled-team-rules.js",
+    "Hash": "C9DBB77574EDCF570AB83502E4CCD8DC352287989BD69A3025F83FC61F3FE145"
+  },
+  {
+    "Path": "lib/scheduled-team-store.js",
+    "Hash": "006E89B785ABB64A9AD34F1C99E3F17B9DF9C666DF28CA15F47ACDE9509DB851"
+  },
+  {
+    "Path": "lib/seed.js",
+    "Hash": "6A348ABFE070837A4B80B72F21489E5ECE6320092746ED1FAC92122E5764BA16"
+  },
+  {
+    "Path": "lib/session-privacy.js",
+    "Hash": "5AAACE86945F5A9B82ECB2B2F59A3791C7AB12E964601C92E017D69013B9E732"
+  },
+  {
+    "Path": "lib/session-token.js",
+    "Hash": "F1F772D6A508013C431C262DAF6712AE89E638974945B7F1A403BE68C9B1DEAC"
+  },
+  {
+    "Path": "lib/shared-chat-reader.js",
+    "Hash": "B08E44562E01E1EBDA0CC7FAD0D7F765727E8CEA0B1BD23099B36106EB569497"
+  },
+  {
+    "Path": "lib/shared-team-work.js",
+    "Hash": "5D147BD05C5CE30F01CBBAD4B78A773B4C21E8247E454EEE6A8CF66240026864"
+  },
+  {
+    "Path": "lib/signal-lab.js",
+    "Hash": "50033F3283C87D9111339F26FC97753C351FB1EE401362BB14F5890344DB697D"
+  },
+  {
+    "Path": "lib/sky-flight.js",
+    "Hash": "B2730644275AC9B9DEC69FA36626B959DF56C29F90DBF034B9BE678AB4C4C952"
+  },
+  {
+    "Path": "lib/sky-journey.js",
+    "Hash": "82E2E81926EB77D4514C90B723307CB4530BFECB9E3C025A6C6517169F76BF27"
+  },
+  {
+    "Path": "lib/snapshot-reads.js",
+    "Hash": "EF3A7C055176CA392EAEE442ED8FCC9E3FFBCAB5CD3AE1090C94510229FC79BF"
+  },
+  {
+    "Path": "lib/snapshot.js",
+    "Hash": "613B9D013B7088124013FA9860ABC49ADE5B96AE2501ED61B967AE434BD7E9BD"
+  },
+  {
+    "Path": "lib/sprint4-help.js",
+    "Hash": "87A4746BFD756E495053C6DCD752D24C5F33ADB7DB8E562D4E7ADD0E2FE56666"
+  },
+  {
+    "Path": "lib/staff-help.js",
+    "Hash": "EE05C782DE3241ED81808C4FAC8EEFD3F19379FA6690417E68C194E5FD83D510"
+  },
+  {
+    "Path": "lib/state-client-transport.js",
+    "Hash": "1E32B7E469B993DB2F342375E5B62DAD32931E6B8B5F62BB1D5B8C186890F3D0"
+  },
+  {
+    "Path": "lib/state-read-turns.js",
+    "Hash": "D5D484A162DA263A8CD29AD309E5BC9A816BDBE9F41C3EB2B80C95C365B89AF4"
+  },
+  {
+    "Path": "lib/state-response-transport.js",
+    "Hash": "25DDA0FA232D03C64043F93C1BC61BA53AA9A4203BE733C7E236A1FCD9E6BCC5"
+  },
+  {
+    "Path": "lib/submission-history.js",
+    "Hash": "EFD79687E72952FF2E6640EAA52CBAEE7487971F7B5C9BE781A85C9436B27120"
+  },
+  {
+    "Path": "lib/support-queue.js",
+    "Hash": "26E83F178FED725D11EA9E80A7F7086DC9E2DEC457D1FFE7A90D28F2F4FE8167"
+  },
+  {
+    "Path": "lib/support-report-pdf.js",
+    "Hash": "1E17032AD5065545CB78DAC798F7C8C19CEC22E25E7C505BB6BCB10DD35C12FF"
+  },
+  {
+    "Path": "lib/support-rules.js",
+    "Hash": "26DF5F9615AD9C6C765F19561314666A6021E22AA6F7BA2AE0E562B7FBDEDA8D"
+  },
+  {
+    "Path": "lib/support.js",
+    "Hash": "3F34590B5D58A0EB7C1B3708B98F03780E45DE42E3556508D7F22ECEAD53AE18"
+  },
+  {
+    "Path": "lib/team-contributions.js",
+    "Hash": "EF3D5D73C672168E79B52E5F65ED2ED028D249D001B7489A0878DC454CA05D03"
+  },
+  {
+    "Path": "lib/team-handoff-conversation.js",
+    "Hash": "7E67BAA9242110D9B00D171410FC5770351136CD1FB4345D099EF844899C0159"
+  },
+  {
+    "Path": "lib/team-handoff-notices.js",
+    "Hash": "C24A894258039EB126F1A5E6E97870F624810FEF5738D23D631A3AA8156CD282"
+  },
+  {
+    "Path": "lib/team-lab-local-grants.js",
+    "Hash": "570C04197C359CA279F6DCE4D5172E85A4A9C78C91B697CA14497CBE36942F0D"
+  },
+  {
+    "Path": "lib/team-lab-merge.js",
+    "Hash": "6495BA968E215ED1B5CD418D1776458F7D06615F0573B4521ABFEF3031D75584"
+  },
+  {
+    "Path": "lib/team-lab-project.js",
+    "Hash": "668FF58CBE5E8E722C3E7AA96BA293D8E02EF2D9BC8C47A81301CD4C4B49DF6C"
+  },
+  {
+    "Path": "lib/team-lab.js",
+    "Hash": "8265C91C2E5B73D215649F19EC7CEBF353E6E279B25CB0B450656EC0CE6319F5"
+  },
+  {
+    "Path": "lib/team-management.js",
+    "Hash": "DB6B65CC3AA09DD81E92D08AAE870904DE8D2043CF4748C5CB69A20B3D596DFD"
+  },
+  {
+    "Path": "lib/team-membership.js",
+    "Hash": "6192595F0F01C2A4C9A126649D5261E8C5D85660736AEA94E97270FF7B4E26DE"
+  },
+  {
+    "Path": "lib/team-message-display.js",
+    "Hash": "38FB374D1ED9608A67BFAB8473D58BCF0D22C0F4AA72943C0CFC342C066B2D99"
+  },
+  {
+    "Path": "lib/team-messages.js",
+    "Hash": "3E1C24627DCBAD1639B9A88C51C7D080C2BE3FFB2E93D320A67C3266B2651B10"
+  },
+  {
+    "Path": "lib/team-repository.js",
+    "Hash": "767868D9AD33D025411109A4B5F81A81A68F17F5D603A43DE24437DA3CA5FD2F"
+  },
+  {
+    "Path": "lib/team-roles.js",
+    "Hash": "33F3E2D107B37504C8FE41A5376E8CEC3704DE87743C862D33B90158CEE17495"
+  },
+  {
+    "Path": "lib/team-slots.js",
+    "Hash": "82E780F495D11C56039BFC1097CB9A82CB889C71A194256D87DB3BD4F997E755"
+  },
+  {
+    "Path": "lib/tenancy-mode.js",
+    "Hash": "3E671A7C804EBAA145F81F56FC0C399B4A34CE0D1E50D657852667DF4E6F8154"
+  },
+  {
+    "Path": "lib/trophy-conduct-rules.js",
+    "Hash": "2AF7976885A76EFD55EA05FEF6C1152C9C8CBDF58B71A83B84424D52CCE68885"
+  },
+  {
+    "Path": "lib/trophy-conduct.js",
+    "Hash": "8D4037A1A6B046F5A23107DF0184834B2C695C350CF166F04463CC00071E4432"
+  },
+  {
+    "Path": "lib/trophy-leagues.js",
+    "Hash": "669666AA643184612B3C16C1D573BADE58ED9D88F2521810472FBF507B08634E"
+  },
+  {
+    "Path": "lib/week-one-activities.js",
+    "Hash": "A0979F95791D325811BF851A8B4DEC66379EA30D601C425D0FF4BB7EA70221D4"
+  },
+  {
+    "Path": "lib/week-one-assessments.js",
+    "Hash": "A664979E77DF7540779964DB6826A15EDFAF6E748E19E0FF02E063CA3B306410"
+  },
+  {
+    "Path": "lib/week-one-catalog.js",
+    "Hash": "CCC916588DCB2505E9F76CCBEBE7D3ED5B5E2D3AE0321E1117F73D93402AF318"
+  },
+  {
+    "Path": "lib/week-one-community.js",
+    "Hash": "A9E6D88C3F464B8E79EB312A5D2BD23421067707147022D27D6972FBDB83AD1D"
+  },
+  {
+    "Path": "lib/week-one-fractions.js",
+    "Hash": "4815E9EAE58EF2506C5B1985CFE75E2066AABCF8151CF96913F4C53293A5974B"
+  },
+  {
+    "Path": "lib/week-one-ledger.js",
+    "Hash": "8BE4787C8F599EAF771CC037182FB0A7C402DB74964C083F96D857B27A56C69D"
+  },
+  {
+    "Path": "lib/week-one-level-rules.js",
+    "Hash": "ACD94131C76771A19E49C7E699BF7FD5BEB11F0524E45CE670FB8CE8539E63BB"
+  },
+  {
+    "Path": "lib/week-one-levels.js",
+    "Hash": "1AADB880A0AF5E57E556F0E08DA97DCE16EA34FABA2D69926AB77CC5079B3525"
+  },
+  {
+    "Path": "lib/week-one-notifications.js",
+    "Hash": "91397EF080042C5883602D16243622F617C87F5E338B5E6C7EBB862834B93612"
+  },
+  {
+    "Path": "lib/week-one-outcomes.js",
+    "Hash": "0749BE75A181A58AF088C1BA126BA34C5BF7A63B1D50B59D079579030C0E5029"
+  },
+  {
+    "Path": "lib/week-one-program-rules.js",
+    "Hash": "669C03DC5D042E319626969CE0DF4DC2358A807189C663C80EBF8259A3424A69"
+  },
+  {
+    "Path": "lib/week-one-program.js",
+    "Hash": "DF2E0D7B1BE2BF0FEE0A321C94972E70014195331D5F12F19306D8C16D154DCF"
+  },
+  {
+    "Path": "lib/week-one-provision.js",
+    "Hash": "0FE677826DC2EAD0270A37E198C9737936BE23DC429AB261F6AE7CDF48F21A55"
+  },
+  {
+    "Path": "lib/week-one-rules.js",
+    "Hash": "327573DAA07552C425347820DC981CC6C6375A4CCA5D5FD28E330B7D4A21FCBF"
+  },
+  {
+    "Path": "lib/week-one-store.js",
+    "Hash": "BF6FF272AFB8262367CC3524A4B99525D3A55D7DE8D59ACD2060D188250C5D08"
+  },
+  {
+    "Path": "lib/week-one.js",
+    "Hash": "A724CC9A514D9CB34D8571E3E259DA7B1C04D956D814C7C3D1E9555A5FD2D571"
+  },
+  {
+    "Path": "lib/work-history.js",
+    "Hash": "B15D704E1A15E65F843C06F0A4669675EEC33B2AB1DDE077BA7C556ECCC9CF42"
+  },
+  {
+    "Path": "lib/work-sessions.js",
+    "Hash": "B43F45DB6FB22EEF502C47E4C90FDF70B4AC02768F073235F29389A239069BD9"
+  },
+  {
+    "Path": "lib/workflow-guidance.js",
+    "Hash": "DE57665FAF18A55B9B55E0E37DA99ABBF9C0217428FFB62AF0A143597C6E7C71"
+  },
+  {
+    "Path": "lib/working-calendar-rules.js",
+    "Hash": "61218E90667314F220057D6BE0EBF35CF6470D388DA1BBDF418F5D4A985C0FEA"
+  },
+  {
+    "Path": "lib/workspace-navigation.js",
+    "Hash": "6346B3E9E39162EA3CB51F30DEA9D8E6D2E3DCA6C651FB28A36438137B9880F5"
+  },
+  {
+    "Path": "lib/workspace-state-signature.js",
+    "Hash": "3383F0928D3920765E4E55308BBFAC681ECA752A30CB5372E0AFA2E8FE1BBDD2"
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "passed": 26,
+  "checks": [
+    {
+      "label": "CC signs into the real CMS password endpoint",
+      "status": 200
+    },
+    {
+      "label": "Unauthenticated V2 API is denied",
+      "status": 401
+    },
+    {
+      "label": "mc signs into the real college password endpoint",
+      "status": 200
+    },
+    {
+      "label": "g0 signs into the real college password endpoint",
+      "status": 200
+    },
+    {
+      "label": "g1 signs into the real college password endpoint",
+      "status": 200
+    },
+    {
+      "label": "Player cannot prepare a V2 run",
+      "status": 403
+    },
+    {
+      "label": "Global CC prepares V2 in the selected college",
+      "status": 200
+    },
+    {
+      "label": "Duplicate preparation is idempotent with real authentication",
+      "status": 200
+    },
+    {
+      "label": "An enrolled Player signs straight into V2",
+      "status": 200
+    },
+    {
+      "label": "Player reads only own V2 enrollment/accounts",
+      "status": 200
+    },
+    {
+      "label": "MC reads its assigned V2 group",
+      "status": 200
+    },
+    {
+      "label": "Player cannot load CC setup controls",
+      "status": 403
+    },
+    {
+      "label": "Player cookies cannot authorize a global CC route",
+      "status": 401
+    },
+    {
+      "label": "A run ID cannot cross college databases even for global CC",
+      "status": 404
+    },
+    {
+      "label": "College A session cannot read through College B path",
+      "status": 409
+    },
+    {
+      "label": "Forged CC headers cannot elevate a Player",
+      "status": 200
+    },
+    {
+      "label": "Global CC saves the scoped V2 content draft",
+      "status": 200
+    },
+    {
+      "label": "MC cannot approve curriculum",
+      "status": 403
+    },
+    {
+      "label": "Global CC explicitly approves the saved V2 revision",
+      "status": 200
+    },
+    {
+      "label": "MC cannot open before the configured future class window",
+      "status": 409
+    },
+    {
+      "label": "MC college V2 page renders through the production server",
+      "status": 200
+    },
+    {
+      "label": "Player college V2 page renders through the production server",
+      "status": 200
+    },
+    {
+      "label": "Global CC V2 page renders in its selected college/cohort context",
+      "status": 200
+    },
+    {
+      "label": "Revoked MC cannot keep reading V2 data",
+      "status": 401
+    },
+    {
+      "label": "Password-setup accounts cannot bypass the V2 access boundary",
+      "status": 403
+    },
+    {
+      "label": "V2 actions preserve existing V1 balances and Day 1 evidence",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Local production build with TENANCY_ENABLED=true, DEMO_MODE=false, real CMS/college password logins and disposable databases. This is not hosted or human classroom UAT.",
+  "navigation": {
+    "passed": 139,
+    "directory": "D:\\Projects\\Jungle\\tmp\\bub-v2-ui-phase1"
+  }
+}

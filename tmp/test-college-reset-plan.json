@@ -1,0 +1,832 @@
+{
+  "collegeId": "980544aa-d457-4358-a2b4-288eedf00ef3",
+  "slug": "college-for-test",
+  "database": "codewild",
+  "sharedDatabaseCollegeCount": 1,
+  "accountCount": 33,
+  "players": 27,
+  "credentials": 31,
+  "progressDocuments": 215,
+  "collections": [
+    {
+      "name": "technicalissues",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "githubconnections",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "sprintcontacts",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2DiscoveryReview",
+      "count": 1,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "discoverybaselines",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2ContentRevision",
+      "count": 4,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "playerresultnotices",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "pilotbanks",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "pilotevents",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "weekonedeliveries",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2CompletionPolicyRevision",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2DiscoveryAttempt",
+      "count": 1,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "sprintmarks",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "weekonereleases",
+      "count": 1,
+      "action": "RESET_STATE_PRESERVE_CONTENT"
+    },
+    {
+      "name": "teamlabpresences",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "academyrewards",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "credentials",
+      "count": 31,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "teams",
+      "count": 6,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "labcheckpoints",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "weekoneattempts",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2ForestRelease",
+      "count": 2,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "dayonerecords",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "monitorrecordings",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "verifiedcomparisons",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "projectlevelevents",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2DayEvent",
+      "count": 13,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "githuboauthattempts",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "pipprogresses",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "attendances",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2DiscoveryRevision",
+      "count": 2,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "challenges",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "teamlablocalgrants",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "teamlabrevisions",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2DailyAttempt",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "teamlabs",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "effortwrites",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "pilotclients",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "pilottasks",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "sprintfiles",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "academyenrollments",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "attendanceresults",
+      "count": 27,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "academytasktimes",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "pilotreviews",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2DailyRelease",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2Audit",
+      "count": 1,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "pilotdailies",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2CompletionPolicy",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "tasks",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "weekonelearners",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "discussiongrants",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2CompletionGroup",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "monitorviewers",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2ForestResponse",
+      "count": 3,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "weekonelevels",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "projectattempts",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "clearances",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwQuestionQuestQuestions",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "users",
+      "count": 33,
+      "action": "RESET_STATE_PRESERVE_CONTENT"
+    },
+    {
+      "name": "rescues",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "monitoraudits",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2ForestContent",
+      "count": 4,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "teamrepositories",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2ExplorationEvidence",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2InductionIssue",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "pilotevidences",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "supportinterventions",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "sprintarchives",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "growthreports",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "pilotrecoveries",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "privatereportfiles",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "migrations",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "messagedispatches",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "extraplaysessions",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "dayonesetups",
+      "count": 1,
+      "action": "RESET_STATE_PRESERVE_CONTENT"
+    },
+    {
+      "name": "sprintprogrammes",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2QuestRelease",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "energy",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "projectlevels",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "projectevents",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "proposals",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "trophyconducts",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2Day",
+      "count": 1,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2Mastery",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwQuestionQuestWinners",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "taskevents",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cohorts",
+      "count": 1,
+      "action": "RESET_STATE_PRESERVE_CONTENT"
+    },
+    {
+      "name": "pilotsprints",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "academycertificates",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "sprintcards",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "experiences",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "notificationreceipts",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2Account",
+      "count": 33,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "weekonetickets",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2ForestEvent",
+      "count": 14,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2Run",
+      "count": 1,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2DailyContent",
+      "count": 8,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwQuestionQuestWall",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "journals",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2ForestDiscovery",
+      "count": 2,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2DailyReview",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2Enrollment",
+      "count": 27,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "researchselections",
+      "count": 5,
+      "action": "RESET_STATE_PRESERVE_CONTENT"
+    },
+    {
+      "name": "levelonerewards",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "rewardmigrations",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2Eod",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "coachings",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2QuestReply",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2ForestEvidence",
+      "count": 3,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2DailyEvent",
+      "count": 12,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "dayoneevents",
+      "count": 5,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "academyworks",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "knowledgecases",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "effortsessions",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "calendarevents",
+      "count": 3,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "monitorpresences",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "attendanceenergyevents",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2Ledger",
+      "count": 33,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "pilotbatches",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2RewardState",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "trophies",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "teammembershipevents",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "attendanceenergydecisions",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "crasharrivals",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2ForestPack",
+      "count": 1,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "weekonebatches",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "labs",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "supportevents",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2CompletionEvent",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2Assessment",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "weekoneevents",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2Group",
+      "count": 6,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "sprintbatches",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "academyevents",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "helptickets",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "messages",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "monitorsessions",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2QuestEntry",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "flightopenings",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "attendancecorrections",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "pilotledgers",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "clientevents",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "pilothandovers",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "weekoneprograms",
+      "count": 1,
+      "action": "RESET_STATE_PRESERVE_CONTENT"
+    },
+    {
+      "name": "cwBubV2GenreChoices",
+      "count": 1,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "pilotpolicies",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2LearnerDay",
+      "count": 1,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "progresses",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2DailySession",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2DiscoveryEvent",
+      "count": 8,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "challengeevents",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2EvidenceNote",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "sprintaudits",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "academyprojects",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2DailyPack",
+      "count": 1,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "caseversions",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2QuestEvent",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "cwBubV2DailyRevision",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "platformmanagementevents",
+      "count": 9,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "ruleversions",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "pilotnotices",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "supportattempts",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "teamlabreviews",
+      "count": 0,
+      "action": "PRESERVE"
+    },
+    {
+      "name": "cwBubV2AssessmentRevision",
+      "count": 0,
+      "action": "CLEAR_PROGRESS"
+    },
+    {
+      "name": "maplayouts",
+      "count": 0,
+      "action": "PRESERVE"
+    }
+  ]
+}

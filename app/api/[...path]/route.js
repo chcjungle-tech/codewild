@@ -1,4 +1,5 @@
 import { collegeRoute } from "@/lib/college-request.js";
+import {v2PlayerHome,v2EntryUser} from '@/lib/player-entry.js';
 import { sendTeamMessage } from "@/lib/team-messages.js";
 import {authenticateLegacyCC} from "@/lib/global-cc.js";
 import {setPlatformSession} from "@/lib/platform-session.js";
@@ -165,6 +166,8 @@ async function handle(request, { params }) {
         );
         await setSession(user._id, user.authVersion ?? 1);
         const account = await withPasswordStatus(user);
+        const entry=await v2PlayerHome(account);
+        if(entry)return NextResponse.json({success:true,redirect:entry,user:v2EntryUser(account)});
         if (!account.mustChangePassword&&user.role!=="DISCUSSION_ONLY") await dayOneSignIn(user);
         return NextResponse.json({ success: true, user: await publicPlayer(account) });
       }
@@ -188,6 +191,8 @@ async function handle(request, { params }) {
       if (!user || user.active === false)
         fail("Unknown or inactive persona.", 404);
       await setSession(user._id, user.authVersion ?? 1);
+      const entry=await v2PlayerHome(user);
+      if(entry)return NextResponse.json({success:true,redirect:entry,user:v2EntryUser(user)});
       await dayOneSignIn(user);
       return NextResponse.json({ success: true, user: await publicPlayer(user) });
     }
@@ -207,6 +212,8 @@ async function handle(request, { params }) {
       await setPermanentPassword(user, body);
       await setSession(user._id);
       const account = await currentUser();
+      const entry=await v2PlayerHome(account);
+      if(entry)return NextResponse.json({success:true,redirect:entry,user:v2EntryUser(account)});
       if(account.role!=="DISCUSSION_ONLY")await dayOneSignIn(account);
       return NextResponse.json({ success: true, user: await publicPlayer(account) });
     }

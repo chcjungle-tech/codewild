@@ -13,6 +13,7 @@ import { pipImage } from "@/lib/pip-expressions.js";
 import { gameAudio } from "@/lib/game-audio.js";
 import { pipTutorial } from "@/lib/pip-tutorial.js";
 import { findPipTarget } from "@/lib/pip-pointer.js";
+import { scheduledBaseline } from "@/lib/day-one-policy.js";
 import {
   flightObservation,
   flightReaction,
@@ -275,9 +276,10 @@ export default function FlightExperience({
       : expanded
         ? "guiding"
         : "welcoming";
-  const help = flightHelp[level] || flightHelp[0];
+  const independent = level <= 1 && scheduledBaseline(data.dayOne?.records?.find(row => row.userId === data.user._id)?.config || data.dayOne?.config);
+  const help = independent ? ["Independent baseline", "Choose a genre, acknowledge the question and begin your 90-minute independent research. Submit one shareable conversation URL.", "MC can help with sign-in, access or submission problems. Research answers and coaching wait until your independent baseline is sealed."] : flightHelp[level] || flightHelp[0];
   const tutorial =
-    level <= 1
+    level <= 1 && !independent
       ? pipTutorial(data, { missionOpen: level === 1, now: new Date() })
       : null;
   const showTarget = () => {

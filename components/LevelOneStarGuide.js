@@ -9,16 +9,17 @@ import {
   Search,
   Send,
   Lightbulb,
-  ShieldCheck,
 } from "lucide-react";
 import { levelOneReward } from "@/lib/level-one-rules.js";
 import MissionStars from "./MissionStars";
 import XpIcon from "./XpIcon";
 import { Modal } from "./ui";
+import { scheduledBaseline } from "@/lib/day-one-policy.js";
 
 export function LevelOneStarGuideContent({ record, now }) {
   const [target, setTarget] = useState(3);
   const [tip, setTip] = useState(false);
+  if (scheduledBaseline(record?.config)) return <section aria-label="Independent baseline guidance"><h3>One independent research baseline</h3><p>Investigate, verify and explain within one external AI conversation. Submit its shareable URL during your 90-minute attempt. There is no second mission or star target. CC verifies link access and records your private baseline; MC or CC controls the next day's release.</p></section>;
   const deadline = record?.deadline;
   const expired = deadline && now && new Date(now) > new Date(deadline);
   const objectives = [
@@ -34,15 +35,6 @@ export function LevelOneStarGuideContent({ record, now }) {
         ? "Share a conversation about your mission with at least 80 words, your question and an AI response."
         : "Reach 3 player messages and 3 AI responses about your mission, with at least 80 words. Your first question counts.",
     ],
-    ...(record?.levelOne?.claimCheckRequired
-      ? [
-          [
-            ShieldCheck,
-            "Check before you trust",
-            "Complete Mission 2: choose one claim, check an independent HTTPS source and explain your judgement in at least 20 words. Supported, challenged and uncertain are all valid conclusions.",
-          ],
-        ]
-      : []),
     ...(target >= 2
       ? [
           [
@@ -57,7 +49,7 @@ export function LevelOneStarGuideContent({ record, now }) {
           [
             Send,
             "Beat your research deadline",
-            record?.levelOne?.claimCheckRequired ? "Meet every objective above and submit both your shared chat and Mission 2 claim check before the same saved deadline." : "Meet every objective above and submit your shared chat before the deadline.",
+            "Meet every objective above and submit your shared chat before the deadline.",
           ],
         ]
       : []),

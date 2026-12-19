@@ -1,0 +1,77 @@
+/* P4: scoped to V2. Existing V1 layouts, assets and controls are untouched. */
+.vpp-live .vpp-world{background-image:url('/images/vow-v2/aerial-clouds.webp')}
+.vpp-live .vpp-world[data-scene=day]{background-image:linear-gradient(#10271b26,#10271b26),url('/images/vow-v2/mission-ground.webp')}
+.vpp-live .vpp-cloud{background-image:radial-gradient(ellipse at 50% 50%,#f8f4dfa8,#e5e6d4b0 65%,#d2ddcd),url('/images/vow-v2/aerial-clouds.webp')}
+.vpp-aircraft-track{position:absolute;inset:0;pointer-events:none;z-index:5;transition:transform .85s cubic-bezier(.45,0,.3,1)}
+.vpp-aircraft-track.is-travelling{will-change:transform}
+.vpp-aircraft-track>.vpp-aircraft{left:0;top:0;transition:none}
+@media(max-width:800px){
+  .vpp-live .vpp-compact-route .vpp-aircraft{width:76px;height:44px;transform:translate(-50%,-100%)}
+  .vpp-live .vpp-compact-route .vpp-aircraft img{width:76px}
+  .vpp-live .vpp-compact-route .vpp-aircraft-shadow{bottom:-5px;width:42px;height:8px;left:17px}
+}
+/* An explicit player choice overrides the application's device-default rule. */
+.vpp-live.vpp-motion-full .vpp-aircraft img{animation:vpp-hover 4s ease-in-out infinite!important}
+.vpp-live.vpp-motion-full .vpp-aircraft.is-flying img{animation:vpp-lift .85s ease-in-out!important}
+.vpp-live.vpp-motion-full .vpp-aircraft.is-flying .vpp-aircraft-shadow{animation:vpp-shadow .85s ease-in-out!important}
+.vpp-live.vpp-motion-full .vpp-destination-main .vpp-pad::after{animation:vpp-beacon 3s ease-out infinite!important}
+.vpp-live.vpp-motion-full .vpp-aircraft-track{transition:transform .85s cubic-bezier(.45,0,.3,1)!important}
+.vpp-live.vpp-motion-full .vpp-cloud{transition:transform .42s cubic-bezier(.55,.05,.25,1)!important}
+.vpp-live.vpp-motion-full .vpp-cloud-curtain>span{transition:opacity .12s!important}
+.vpp-live.vpp-paused *,.vpp-live.vpp-paused *::after{animation-play-state:paused!important}
+.vpp-live :is(button,a,input,textarea):focus-visible,.vpp-dialog :is(button,a,input,textarea):focus-visible{outline:3px solid #f3dfa0;outline-offset:3px;scroll-margin-block:90px}
+.vpp-live .vpp-breadcrumb>button,.vpp-live .vpp-refresh{width:44px;height:44px;min-width:44px;min-height:44px}
+.vpp-live .vpp-hud>button,.vpp-live .vpp-map-footer button,.vpp-live .vpp-bottom button,.vpp-live .vpp-text-button,.vpp-live .vpp-live-scope button{min-height:44px}
+.vpp-live .vpp-map-toggle{min-height:44px;top:12px}
+.vpp-live .vpp-hud>button.vpp-settings{min-width:44px;justify-content:center}
+.vpp-live .vpp-hud>button>span{font-size:10px}
+.vpp-live .vpp-account{font-size:12px}
+.vpp-live .vpp-account{min-width:0;max-width:55%}
+.vpp-live .vpp-account>span:not(.vpp-avatar){min-width:0;overflow-wrap:anywhere}
+.vpp-live .vpp-hud>button>span{white-space:normal}
+.vpp-live .vpp-live-scope>span{min-width:0;overflow-wrap:anywhere}
+.vpp-live .vpp-live-scope>button{overflow-wrap:anywhere;line-height:1.5}
+.vpp-live .vpp-activity-scroll p:not(.vpp-eyebrow):not(.vpp-small-note){font-size:14px;line-height:1.75}
+.vpp-live .vpp-small-note{font-size:12px}
+.vpp-live .vpp-native-controls .bubv2-checkbox{min-height:44px;align-items:center}
+.vpp-live .vpp-native-controls :is(button,input,textarea){scroll-margin-block:90px}
+.vpp-live button:disabled[aria-pressed=true]{opacity:1;color:#eaf1cf;background:#334b2e;border-color:#d3dfa3}
+.vpp-live .vpa-question-tabs>button,.vpp-live .vpa-stops>button{min-height:44px}
+.vpp-dialog{max-height:min(760px,calc(100dvh - 32px));overscroll-behavior:contain;scroll-padding-top:96px}
+.vpp-dialog>header{position:sticky;top:0;z-index:6;background:#142f22}
+.vpp-dialog>header button{width:44px;height:44px;min-width:44px;min-height:44px}
+.vpp-dialog-content{min-width:0;overflow-wrap:anywhere}
+.vpp-dialog .vpp-motion-options{display:grid;gap:10px;margin:18px 0}
+.vpp-dialog .vpp-motion-options .vpp-option{margin:0;min-height:48px;justify-content:space-between}
+.vpp-dialog .vpp-motion-options [aria-pressed=true]{border-color:#e1eab0;background:#355031}
+.vpp-dialog .nav-logout{min-height:44px;width:100%;margin-top:14px;border:1px solid #c5a581;padding:12px;justify-content:center;background:#3e3027;color:#f2dfc5;border-radius:5px}
+.vpp-dialog .vpa-help p{font-size:13px}
+.vpp-dialog :is(.vpp-text-button,.vpp-secondary,.vpp-primary){min-height:44px}
+.vpp-dialog .bubv2-checkbox{min-height:44px}
+.bubv2-staff-workspace :is(button,a,input,textarea):focus-visible,.modal:has(.bubv2-dialog-body) :is(button,a,input,textarea):focus-visible{outline:3px solid #f3dfa0;outline-offset:3px;scroll-margin-block:90px}
+.modal.modal-dialog:has(>.modal-content>.bubv2-dialog-body){max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:100px}
+.modal.modal-dialog:has(>.modal-content>.bubv2-dialog-body)>.panel-heading{position:sticky;top:0;z-index:4;background:var(--exp-surface,#142f22)}
+.modal:has(.bubv2-dialog-body) .icon-btn{min-width:44px;min-height:44px}
+.bubv2 .bubv2-schedule-field>.btn{min-height:44px}
+.vpp-live :is(.vpp-status,.vpp-map-footer,.vpp-announcement){color:#d4dfc1}
+@media(max-width:540px){
+  .vpp-live .vpp-hud{flex-wrap:wrap;gap:6px 0}
+  .vpp-live .vpp-hud>button>span{font-size:10px}
+  .vpp-live .vpp-hud-timer{font-size:23px;min-height:44px}
+  .vpp-live .vpp-hud-timer small{font-size:9px}
+  .vpp-live .vpp-cockpit{min-width:0}
+  .vpp-live .vpp-live-scope{font-size:10px}
+  .vpp-live .vpp-live-scope button{font-size:11px}
+  .vpp-live .vpp-activity h1{font-size:32px}
+  .vpp-live .vpp-status{font-size:10px;white-space:normal}
+  .vpp-live .vpp-map-footer{font-size:10px;flex-wrap:wrap;gap:0 8px}
+  .vpp-live .vpp-map-footer button{font-size:11px}
+  .vpp-live .vpp-bottom{font-size:11px;align-items:flex-start}
+  .vpp-live .vpp-bottom button{font-size:11px}
+  .vpp-live .vpp-announcement{font-size:10px;padding-top:12px}
+  .vpp-live .vpp-activity-footer>p{font-size:10px}
+  .vpp-live .vpp-text-button{font-size:12px!important}
+  .vpp-live .vpa-stops>button,.vpp-live .vpa-question-tabs>button{font-size:12px!important}
+}
+@media(max-height:500px){.vpp-dialog>header{padding:12px 18px}.vpp-dialog h2{font-size:23px}.vpp-dialog-content{padding:18px}.modal:has(.bubv2-dialog-body)>.panel-heading{padding:12px 18px!important}}
+@media(forced-colors:active){.vpp-live :is(button,a,input,textarea):focus-visible,.vpp-dialog :focus-visible,.bubv2-staff-workspace :focus-visible{outline:3px solid Highlight!important}.vpp-live button[aria-pressed=true]{border:2px solid Highlight}.vpp-aircraft-shadow{display:none}}

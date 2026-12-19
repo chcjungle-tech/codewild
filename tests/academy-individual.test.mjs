@@ -94,7 +94,9 @@ test("generated Node tests exercise every authored behaviour in the actual priva
     delete env.NODE_TEST_CONTEXT;
     const child = spawn(
       process.execPath,
-      ["--test", "test/individual.test.js"],
+      // The assertion below parses TAP; Node's default reporter varies by
+      // runtime and whether stdout is attached to a terminal.
+      ["--test", "--test-reporter=tap", "test/individual.test.js"],
       { cwd: folder, windowsHide: true, env },
     );
     let log = "";

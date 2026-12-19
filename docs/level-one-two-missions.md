@@ -1,4 +1,8 @@
-# Level 1: explore and verify
+# Historical Level 1 claim-check format
+
+The live Level 1 journey now contains one research mission for existing and new player profiles. The second card, prompts and completion gate have been removed, including when an older record still stores `claimCheckRequired: true`. New starts and retries do not reinstate that gate. Earlier claim-check answers remain in the saved history, and optional historical API requests still retain their validation and account boundaries.
+
+The text below documents the retired two-mission format for interpreting earlier records; it is not the current completion contract. The [original scheduled baseline workflow](original-level-one-workflow.md) separately supplies reviewed four-genre setup, private assessment and staff release. Existing timer, result and reward records are preserved; an older pending research result can be rechecked through the existing shared-chat review action.
 
 ## Mission 2 completion checklist
 

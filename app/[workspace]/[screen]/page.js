@@ -16,6 +16,7 @@ import CollegeManagementPage from "@/components/CollegeManagementPage";
 import { playerStage } from "@/lib/player-stage.js";
 import { flightScreens } from "@/lib/flight-rules.js";
 import FlightLockedPage from "@/components/FlightLockedPage";
+import {v2PlayerHome} from '@/lib/player-entry.js';
 export const dynamic = "force-dynamic";
 async function renderPage({ params, searchParams }, college) {
   const { workspace, screen } = await params;
@@ -33,6 +34,11 @@ async function renderPage({ params, searchParams }, college) {
   if (user && user.role !== role)
     await collegeRedirect(`/${prefix(user.role)}/dashboard`);
   if (user?.mustChangePassword) return null;
+  if(screen==='dashboard'&&user?.role==='GAMER'){
+    const query=await searchParams;
+    const entry=await v2PlayerHome(user,{legacy:query?.journey==='v1'});
+    if(entry)await collegeRedirect(entry);
+  }
   if (screen === "college-management")
     return <CollegeManagementPage role={role} />;
   if (user?.role === "GAMER") {

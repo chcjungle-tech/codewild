@@ -1,5 +1,7 @@
 # CODEWILD
 
+Level 1 shows one research mission for both existing and new player profiles. Historical claim-check flags no longer show a second mission or gate research completion; earlier evidence, deadlines, completed results and the retry flow are preserved. New cohorts can use the [full original Phase 1 workflow](docs/original-level-one-workflow.md): a 90-minute baseline, four CC-reviewed genre questions, private 50/50 marking and explicit MC/CC day release. Select **Set up original Level 1** in Game Configuration for an unstarted cohort to configure that full scheduled workflow.
+
 The [Phase 1–3 requirements and policy baseline](docs/programme-policy/README.md) records the six-week runbook audit, Question Quest integration gaps, proposed policies, explicit approvals, and implementation sequence. It is planning documentation; pending recommendations do not override current application behaviour.
 
 ## College tenancy

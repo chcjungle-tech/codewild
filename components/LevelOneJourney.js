@@ -78,10 +78,6 @@ export default function LevelOneJourney({
     if (scroller) scroller.scrollTop = 0;
   }, [mission]);
   const researchReady = firstResearchReady(record),
-    checkReady = Boolean(
-      record.claimCheck?.at &&
-      record.claimCheck.researchRevisionId === record.submissions.at(-1)?.id,
-    ),
     completed = Boolean(record.levelOne?.result?.completed);
   const go = async (value) => {
     setError("");
@@ -96,25 +92,25 @@ export default function LevelOneJourney({
     <section
       ref={journey}
       className={`first-discovery-journey ${mission ? "has-mission" : ""}`}
-      aria-label="Level 1 two-mission journey"
+      aria-label="Level 1 independent research mission"
     >
       {error && <p role="alert">{error}</p>}
       {mission && (
         <button className="discovery-back" onClick={() => go(null)}>
-          <ArrowLeft size={14} /> Level 1 missions
+          <ArrowLeft size={14} /> Level 1 research
         </button>
       )}
       {!mission ? (
         <div className="discovery-mission-hub">
           <header>
             <span>LEVEL 1 / FIRST DISCOVERY</span>
-            <h3>Curiosity needs a second look.</h3>
-            <p>Explore with AI. Then decide what deserves your trust.</p>
+            <h3>Your independent discovery.</h3>
+            <p>One research mission. Investigate, verify and explain in your AI conversation.</p>
           </header>
-          <div className="discovery-concept-cards">
+          <div className="discovery-concept-cards single-mission">
             <button onClick={() => go(1)} data-pip-target="genres">
               <MessagesSquare size={44} />
-              <span>MISSION 01 / EXPLORE</span>
+              <span>DISCOVERY RESEARCH</span>
               <h4>Ask. Follow up. Discover.</h4>
               <p>
                 Choose your question, use AI to investigate, and bring back your
@@ -133,38 +129,9 @@ export default function LevelOneJourney({
                 <ArrowRight size={17} />
               </strong>
             </button>
-            <button
-              data-pip-target="claim-check"
-              disabled={!researchReady}
-              onClick={() => go(2)}
-            >
-              <ShieldCheck size={44} />
-              <span>MISSION 02 / VERIFY</span>
-              <h4>Check before you trust.</h4>
-              <p>
-                Which claim from your research should you trust? Check it
-                against an independent source and explain your conclusion.
-              </p>
-              <strong>
-                {!researchReady ? (
-                  <>
-                    <LockKeyhole size={15} /> Complete Mission 1 first
-                  </>
-                ) : checkReady ? (
-                  <>
-                    <Check size={16} /> Claim check recorded
-                  </>
-                ) : (
-                  <>
-                    Investigate one claim <ArrowRight size={17} />
-                  </>
-                )}
-              </strong>
-            </button>
           </div>
           <footer>
-            <Search size={16} /> Two short missions. One discovery you can
-            explain.
+            <Search size={16} /> Submit one shared research conversation. There is no second mission.
           </footer>
           {completed && (
             <div className="discovery-hub-result">
@@ -177,19 +144,7 @@ export default function LevelOneJourney({
             </div>
           )}
         </div>
-      ) : mission === 1 ? (
-        children(() => go(2))
-      ) : (
-        <ClaimCheck
-          key={record.submissions.at(-1)?.id}
-          record={record}
-          act={act}
-          now={now}
-          open={open}
-          onContinue={onContinue}
-          nextLevel={nextLevel}
-        />
-      )}
+      ) : children()}
     </section>
   );
 }

@@ -8,7 +8,7 @@ import { programmePath } from "@/lib/workspace-navigation.js";
 export default function WeekOneRelease({ data, act, now }) {
   const release = data.weekOne;
   if (!release || data.user.role === "GAMER") return null;
-  if(data.user.role==="CENTRE_COMMAND")return <>{data.programme?.entryMode !== "SCHEDULED" && <FirstPartLaunch data={data} act={act}/>}<ScheduledRelease data={data} act={act} now={now}/></>;
+  if(data.user.role==="CENTRE_COMMAND")return <><FirstPartLaunch data={data} act={act}/><ScheduledRelease data={data} act={act} now={now}/></>;
   return <ScheduledRelease data={data} act={act} now={now}/>;
 }
 function ScheduledRelease({data,act,now}) {
@@ -29,6 +29,9 @@ function ScheduledRelease({data,act,now}) {
   const current = release.days.find((d) => d.state === "OPEN");
   const cc = data.user.role === "CENTRE_COMMAND" &&
     (!Array.isArray(data.user.permissions) || data.user.permissions.includes("game:write"));
+  const original = release.originalLevelOne === true;
+  const canRelease = day => cc || (original && day <= 2 && data.user.role === "MISSION_COMMANDER" &&
+    (!Array.isArray(data.user.permissions) || data.user.permissions.includes("game:write")));
   const next = release.days.find((d) => d.state !== "CLOSED");
   const run = (action, day, values = {}) =>
     act(`week1/${action}`, {
@@ -37,11 +40,9 @@ function ScheduledRelease({data,act,now}) {
       revision: release.revision,
     });
   return (
-    <Panel title="Week 1 day release" kicker="CC RELEASE · MC REVIEW">
+    <Panel title="Week 1 day release" kicker={original ? "ORIGINAL LEVEL 1 · MC / CC RELEASE" : "CC RELEASE · MC REVIEW"}>
       <p className="muted">
-        MC teaches, monitors and reviews evidence. CC prepares and releases each
-        day, publishes its agenda and closes it after scheduled activities end.
-        Assessment reviews can remain pending.
+        {original ? "CC configures Level 1. MC or CC opens Day 1, publishes its agenda and closes it after the scheduled window. Either may explicitly open prepared Day 2; research submission does not unlock it. Baseline marking may remain pending." : "MC teaches, monitors and reviews evidence. CC prepares and releases each day, publishes its agenda and closes it after scheduled activities end. Assessment reviews can remain pending."}
       </p>
       {!release.rulesVersion && (
         <p role="status">
@@ -81,7 +82,7 @@ function ScheduledRelease({data,act,now}) {
                 </td>
                 <td>{day.contentVersion || "Not prepared"}</td>
                 <td>
-                  {cc && day.state === "PREPARED" && (
+                  {canRelease(day.day) && day.state === "PREPARED" && (
                     <button
                       className="btn small primary"
                       disabled={
@@ -94,7 +95,7 @@ function ScheduledRelease({data,act,now}) {
                       Open Day {day.day}
                     </button>
                   )}
-                  {cc && day.state === "OPEN" && (
+                  {canRelease(day.day) && day.state === "OPEN" && (
                     <button
                       className="btn small"
                       disabled={new Date(now) < new Date(day.scheduledEnd)}
@@ -109,14 +110,14 @@ function ScheduledRelease({data,act,now}) {
                   {day.state === "CLOSED" && (
                     <span className="muted">Read-only</span>
                   )}
-                  {!cc && ["PREPARED", "OPEN"].includes(day.state) && <span className="muted">CC controls release</span>}
+                  {!canRelease(day.day) && ["PREPARED", "OPEN"].includes(day.state) && <span className="muted">CC controls release</span>}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {cc && current && !current.agenda && (
+      {current && canRelease(current.day) && !current.agenda && (
         <Form
           key={`agenda-${current.day}`}
           fields={[

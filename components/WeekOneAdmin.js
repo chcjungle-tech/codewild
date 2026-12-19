@@ -543,31 +543,26 @@ function Settings({ data, act }) {
 }
 export function Configuration({ data, act }) {
   const p = data.weekOneProgram;
+  const [section, setSection] = useState("level-one");
+  const sections = [["level-one", "Level 1 setup"], ["accounts", "Accounts"], ["settings", "Programme settings"], ...[2,3,4,5].map(day => [`day-${day}`, `Day ${day} content`])];
   return (
     <>
       <FirstPartLaunch data={data} act={act}/>
-      <details>
-        <summary>Provision 25 Gamers and a Mission Commander</summary>
-        <ProvisionAccounts act={act} />
-      </details>
-      <details>
-        <summary>Organisation settings and operational content</summary>
-        <Settings data={data} act={act} />
-      </details>
-      <details><summary>Advanced Day 1 schedule and research setup</summary><DayOneGameSetup data={data} act={act} /></details>
-      {[2, 3, 4, 5].map((number) => {
+      <nav className="button-row" aria-label="Programme configuration sections">{sections.map(([id,label]) => <button key={id} type="button" className={`btn ${section===id?"primary":""}`} aria-pressed={section===id} onClick={() => setSection(id)}>{label}</button>)}</nav>
+      {section==="accounts" && <ProvisionAccounts act={act} />}
+      {section==="settings" && <Settings data={data} act={act} />}
+      {section==="level-one" && <section id="level-one-setup" aria-label="Level 1 schedule and questions"><DayOneGameSetup data={data} act={act} /></section>}
+      {[2, 3, 4, 5].filter(number=>section===`day-${number}`).map((number) => {
         const day = p.days.find((d) => d.day === number) || {
           day: number,
           title: ["", "", "Explore", "STORY IT!", "FIRE IT!", "Prove"][number],
           state: "DRAFT",
         };
         return (
-          <details key={number}>
-            <summary>
-              Configure Day {number} · {day.title}
-            </summary>
+          <section key={number} aria-label={`Day ${number} content`}>
+            <h3>Configure Day {number} · {day.title}</h3>
             <DayEditor day={day} data={data} act={act} />
-          </details>
+          </section>
         );
       })}
     </>
@@ -1118,7 +1113,7 @@ export function StaffDashboard({ data, act, now }) {
   return (
     <>
       <CommandMissionBoard data={data}/>
-      <details className="game-rule-disclosure"><summary>Mission release and schedule controls</summary><WeekOneRelease data={data} act={act} now={now} /></details>
+      <section aria-label="Mission release and schedule controls"><WeekOneRelease data={data} act={act} now={now} /></section>
       <WeekPanel title="Week 1 evidence overview">
         <div className="button-row">
           <Badge>{p.results.length} GAMERS</Badge>
@@ -1148,7 +1143,7 @@ export function StaffDashboard({ data, act, now }) {
           </p>
         ))}
       </WeekPanel>
-      <details className="game-rule-disclosure"><summary>Level 1 evidence and operational controls</summary><DayOneCohort data={data} act={act} now={now} /></details>
+      <section aria-label="Level 1 evidence and operational controls"><DayOneCohort data={data} act={act} now={now} /></section>
     </>
   );
 }

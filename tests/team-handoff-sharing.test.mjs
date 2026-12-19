@@ -70,15 +70,18 @@ test(
       const { cc, mc, gamers, teams } = await pilotFixture(1),
         teamId = teams[0].id,
         now = new Date("2026-11-10T10:00:00Z");
-      const pilot = (user, action, body = {}) =>
-        pilotAction(user, action, { ...body, requestId: randomUUID() }, now);
-      await pilot(cc, "draft", { config: sprintConfig(teams, mc) });
+      const pilot = (user, action, body = {}, actionTime = now) =>
+        pilotAction(user, action, { ...body, requestId: randomUUID() }, actionTime);
+      // Load the fixture on its actual Saturday preview date. The handoff
+      // remains on Tuesday; it must not bypass the current schedule guard.
+      const previewAt = new Date("2026-11-07T07:00:00Z");
+      await pilot(cc, "draft", { config: sprintConfig(teams, mc) }, previewAt);
       await pilot(cc, "approve", {
         reason: "Approve fictional shared handoff fixture",
-      });
+      }, previewAt);
       await pilot(cc, "load", {
         reason: "Load fictional shared handoff fixture",
-      });
+      }, previewAt);
       const sprint = await models.PilotSprint.findOne().lean();
       await models.PilotSprint.updateOne(
         { _id: sprint._id },
@@ -139,7 +142,12 @@ test(
           { ...body, preview: false, token: initial.token, deadlines },
           now,
         ),
+        (e) => e.status === 403,
+      );
+      await assert.rejects(
+        teamMembershipChange(cc, { ...body, preview: false, token: initial.token, deadlines }, now),
         (e) => e.status === 409,
+        "CC must obtain its own current preview; an MC recommendation token is not an approval",
       );
       assert.equal(
         JSON.stringify(await models.Task.findById("project-task").lean()),
@@ -176,7 +184,7 @@ test(
         "2026-11-16T10:00:00.000Z",
       );
       const preview = await teamMembershipChange(
-        mc,
+        cc,
         { ...body, deadlines },
         now,
       );
@@ -193,7 +201,7 @@ test(
         before,
       );
       await teamMembershipChange(
-        mc,
+        cc,
         { ...body, preview: false, deadlines, token: preview.token },
         now,
       );

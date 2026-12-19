@@ -122,7 +122,7 @@ export default function ProgrammeRewardsGuide({ data, user = data?.user, attenda
     </section>}
     {section === "final" && <section aria-label="Final recognition rules">
       <h3>Week 6: marks, honours and private documents</h3>
-      <p>Final core marks remain out of 100 and separate from bonuses. The frozen recognition categories are 13 criterion honours, Corporate Communication Excellence, Application Knowledge Excellence, Delivery Champions, Quality Guardians, One-Team Award, Client Champions and overall CODEWILD GOAT.</p>
+      <p>Final core marks remain out of 100 and separate from bonuses. The frozen recognition categories are 13 criterion honours, Corporate Communication Excellence, Application Knowledge Excellence, Delivery Champions, Quality Guardians, One-Team Award, Client Champions and overall VOW GOAT.</p>
       <p>Normally one criterion honour per player; specials and GOAT can overlap. Staff must retain evidence and reasons for allocation or overrides without rewriting the underlying scores.</p>
       <p>The voluntary Administrator's Chair can earn 0–5 separate bonus points, one per evidenced criterion after its booked independent assessment and CC verification. Other optional extension bonuses require an explicit approved cap and accepted attributable work. Optional work is not required for core completion.</p>
       <p>Passports and certificates require the actual final evidence, reviews, core acceptance and CC issuance. Attendance trophies or a Spark total alone cannot issue a certificate.</p>

@@ -8,6 +8,7 @@ import Showcase from "./WeekOneShowcase";
 import { LevelOneStarGuideContent } from "./LevelOneStarGuide";
 import FlightJourneyStatus from "./FlightJourneyStatus";
 import TrophyLeague from "./TrophyLeague";
+import { scheduledBaseline } from "@/lib/day-one-policy.js";
 
 const titles = {
   checkin: "Daily check-in",
@@ -34,6 +35,8 @@ export default function SkyMapPanels({
   if (!panel) return null;
   const prepared = Boolean(data.weekOneProgram?.days?.length);
   const boarded = !data.story?.flight || data.story.introComplete;
+  const baselineRecord = data.dayOne?.records?.find(row => row.userId === data.user._id);
+  const baseline = scheduledBaseline(baselineRecord?.config || data.dayOne?.config);
   const fly = (day) => {
     close();
     onFly(day);
@@ -67,7 +70,7 @@ export default function SkyMapPanels({
     ["checkin", "work", "showcase"].includes(panel) && !boarded;
   return (
     <Modal
-      title={titles[panel]}
+      title={baseline && panel === "star-guide" ? "Independent baseline requirements" : titles[panel]}
       kicker="FLIGHT / MAP EQUIPMENT"
       wide
       close={close}
@@ -168,7 +171,7 @@ export default function SkyMapPanels({
                     Read game rules
                   </button>
                   <button className="btn" onClick={() => open("star-guide")}>
-                    How to earn 3 stars
+                    {baseline ? "Baseline requirements" : "How to earn 3 stars"}
                   </button>
                   <Link className="btn" href="/gamer/notifications">
                     Notifications
@@ -179,7 +182,7 @@ export default function SkyMapPanels({
             )}
             {panel === "rules" && (
               <>
-                <p>First attempts, saving and submitting are free. After a timer ends or a level is completed, retry the whole level for 1 energy and fresh mission timers. Retry charges do not remove lives or count as conduct penalties. Improve your best stars for 3 extra trophies; equal or lower stars earn no extra trophies. Completed retries earn 25% XP. Your first earned stars on a level still receive normal trophies. Wrong answers and asking for help are free. Confirmed rule breaches retain their recorded penalties. Help Desk offers energy recovery when your retry balance is empty.</p>
+                {baseline ? <p>Day 1 is one independent 90-minute research activity. Submit one shared AI conversation; verification and explanation belong in that conversation. CC verifies the link and records a private 50/50 baseline assessment. There is no second mission or automatic star target. Retry Level 1 keeps its confirmation and 1-energy cost, archives the previous attempt and starts a fresh 90-minute timer from Begin. MC or CC closes Day 1 after its scheduled window and explicitly opens prepared Day 2; marking may remain pending.</p> : <p>First attempts, saving and submitting are free. After a timer ends or a level is completed, retry the whole level for 1 energy and fresh mission timers. Retry charges do not remove lives or count as conduct penalties. Improve your best stars for 3 extra trophies; equal or lower stars earn no extra trophies. Completed retries earn 25% XP. Your first earned stars on a level still receive normal trophies. Wrong answers and asking for help are free. Confirmed rule breaches retain their recorded penalties. Help Desk offers energy recovery when your retry balance is empty.</p>}
                 {!boarded && (
                   <p>
                     You can read the rules now. Board Level 1 before
@@ -204,7 +207,7 @@ export default function SkyMapPanels({
                 </p>
                 <DayOneRewards data={data} />
                 <button className="btn" onClick={() => open("star-guide")}>
-                  How to earn 3 stars
+                  {baseline ? "Baseline requirements" : "How to earn 3 stars"}
                 </button>
                 <MyResults data={data} />
                 <Link className="btn" href="/gamer/week-one-challenges">
@@ -214,9 +217,7 @@ export default function SkyMapPanels({
             )}
             {panel === "star-guide" && (
               <LevelOneStarGuideContent
-                record={data.dayOne?.records?.find(
-                  (r) => r.userId === data.user._id,
-                )}
+                record={baselineRecord || { config: data.dayOne?.config }}
                 now={now}
               />
             )}

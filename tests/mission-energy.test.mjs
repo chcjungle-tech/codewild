@@ -97,8 +97,8 @@ test(
       assert.equal(
         (await models.DayOneRecord.findById(`alpha:${player._id}`).lean()).data
           .levelOne.claimCheckRequired,
-        true,
-        "older curriculum packs still get both missions",
+        false,
+        "older curriculum packs start a single research mission",
       );
       assert.equal((await read()).energy, 3);
       assert.equal((await models.DayOneRecord.findById(`alpha:${player._id}`).lean()).data.missionEnergy.research.cost,0);
@@ -133,8 +133,9 @@ test(
         draftVersion: 0,
         answers: check,
       };
-      // An in-progress attempt created before deployment follows the free policy too.
-      await models.DayOneRecord.updateOne({_id:`alpha:${player._id}`},{$set:{"data.missionEnergy.policy":"mission-start-v1"}});
+      // Historical optional claim evidence remains supported, but new attempts
+      // neither require nor spend energy on a second mission.
+      await models.DayOneRecord.updateOne({_id:`alpha:${player._id}`},{$set:{"data.missionEnergy.policy":"mission-start-v1","data.levelOne.claimCheckRequired":true}});
       await assert.rejects(
         dayOneAction(player, "claim-check-submit", body, now),
         /Start Mission 2/,

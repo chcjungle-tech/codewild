@@ -1,0 +1,69 @@
+{
+  "message": "Player usability status did not refresh.",
+  "checks": [
+    "Workspace uses VOW branding and the existing expedition theme",
+    "CC sees five named groups for 25 learners",
+    "CC preparation saves and opens the actual saved account view",
+    "UI preparation created exactly 25 energy and five credit accounts",
+    "One UI save created one prepared run",
+    "No dropdowns or disclosure controls",
+    "CC desktop has no horizontal overflow",
+    "CC authored and approved twelve scenarios through the actual editor",
+    "CC content editor fits a 768px tablet",
+    "MC sees five assigned groups without CC preparation controls",
+    "MC never receives scenario prompts",
+    "MC previews approved SOD before releasing it",
+    "MC opens the approved day through its scheduled control",
+    "MC support note persists without checking in the learner",
+    "Player sees own energy and only one group",
+    "Player shows five energy and 500 group credits",
+    "Player mobile has no horizontal overflow",
+    "Player never receives scenario prompts",
+    "Player does not receive staff support notes or unreleased SOD",
+    "Player can read the approved BUB chapter on mobile",
+    "SOD has an honest waiting state before MC release",
+    "Support resolution is audited without altering learner receipts",
+    "Player check-in and both acknowledgements persist in the V2 database",
+    "SOD release creates one immutable release event",
+    "Phase 2 mobile controls do not overflow",
+    "320px layout has no horizontal overflow",
+    "Reload retains the database accounts without opening credits twice",
+    "Reload preserves check-in and acknowledgement receipts without duplicates",
+    "Opened discovery source cannot be changed in the UI",
+    "Opened content is read-only in the actual CC screen",
+    "Opening displays the approved revision instead of an unsaved local draft",
+    "V1-style genre buttons save exactly one V2 change",
+    "No scenario is sent before actual Start",
+    "Start pins one Nature scenario and a full 90-minute deadline",
+    "Reload resumes the same prompt, deadline and saved draft",
+    "A real second-tab draft save succeeds",
+    "A conflict preserves unsaved local findings",
+    "One immutable original submission is stored",
+    "Submitted discovery remains usable at 390px",
+    "MC monitor receives status without private prompts or findings",
+    "Technical support and CC usability review persist separately"
+  ],
+  "pages": [
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nEXPEDITION COUNCIL\nDashboard\nCC02\nManage college\nCM\nExpedition setup\nCC01\nExpedition code\nCC03\nJungle events\nCC04\nExpedition records\nCC05\nProject reviews\nCC06\nPlayer monitor\nCC07\nTeam messages\nCC08\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nLeena\nCentre Command\nLog out\nDay 1\nLeena\nCentre Command\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nConversation usability review saved.\n\nCURRENT SESSION\nVOW Day 1\n\n18 Dec, 08:11 – 18 Dec, 12:11\n\nOpen\nChange session\nSession and balance rules\nOverview\nContent\nGroups\nReviews\nRewards\nChoose a learner\nFind learner\nGamer 01\nGroup 1\nGamer 02\nGroup 1\nGamer 11\nGroup 3\nGamer 12\nGroup 3\nGamer 13\nGroup 3\nGamer 14\nGroup 3\nGamer 15\nGroup 3\nGamer 16\nGroup 4\nPrevious learners\n1 / 4\nNext learners\nConversation usability\nForest evidence\nDaily Five results\nPrivate assessment\nQuestion Quest\nEOD and notes\n\nMonitor independent work and record technical help. No automatic grading, reward or deadline change is performed here. Conversation usability is reviewed independently by CC.\n\nGamer 01\nSUBMITTED\n\nNature · Deadline 18 Dec, 10:31\n\nSubmitted 18 Dec, 09:01 · Usable conversation\n\nRecord technical support for Gamer 01\nReview evidence for Gamer 01\nTechnical support history\nGamer 01\n\nSynthetic network support only; no reasoning assistance was given.\n\n18 Dec, 09:01\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nGUIDE’S LOOKOUT\nDashboard\nMC01\nManage players\nCM\nTrail objectives\nMC02\nRescue camp\nMC03\nHonour nominations\nMC04\nProject reviews\nMC05\nPlayer monitor\nMC06\nTeam messages\nMC07\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nMaya\nMission Commander\nLog out\nBefore You Board\nDay 1\nMaya\nMission Commander\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nDiscovery technical support saved.\n\nCURRENT SESSION\nVOW Day 1\n\n18 Dec, 08:11 – 18 Dec, 12:11\n\nOpen\nChange session\nSession and balance rules\nToday\nLearners\nReleases\nQuestions\nClose day\nGroup in view\nGroup 1\nGroup 2\nGroup 3\nGroup 4\nGroup 5\nChoose a learner\nFind learner\nGamer 01\nGroup 1\nInduction\nDiscovery\nForest\nDaily Five\nBrowser access\n\nMonitor independent work and record technical help. No automatic grading, reward or deadline change is performed here. Conversation usability is reviewed independently by CC.\n\nGamer 01\nSUBMITTED\n\nNature · Deadline 18 Dec, 10:31\n\nSubmitted 18 Dec, 09:01 · Usable conversation\n\nRecord technical support for Gamer 01\nTechnical support history\nGamer 01\n\nSynthetic network support only; no reasoning assistance was given.\n\n18 Dec, 09:01\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to activity\nVOW\nVOYAGE OF WILDERNESS\nGA\nGamer 01\nPlayer\nVOW · Version 2 classroom rehearsal\nVOW Day 1\n\nDiscovery evidence submitted.\n\nYOUR EXPEDITION\nWeek 1 / Day 1\nYour energy\n5 / 5\nYour group credits\n500\nDAY 01 · DISCOVER & CONNECT\nYour flight path\nShow flight map\n07 · Break\nCurrent stop\nSaved milestone\nAll checkpoints\nCHECKPOINT 07 / 11\nVOW 2.0\nThe rest clearing\nYour protected break\n\nDiscovery submitted 18 Dec, 09:01. Your original evidence is saved.\n\nBreak: 18 Dec, 10:26 to 18 Dec, 10:36.\n\nYour MC releases Forest after your protected break. The class end stays unchanged.\n\nReview saved discovery\n\nSaved progress · separate Version 2 accounts\n\nHelp & Question Quest\nBreak · your saved journey\nMeet your group",
+        "alerts": []
+      }
+    }
+  ]
+}

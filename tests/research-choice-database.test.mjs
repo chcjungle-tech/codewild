@@ -81,7 +81,12 @@ test(
       const initialLevel = await models.DayOneRecord.findOne({
         userId: players[0]._id,
       }).lean();
-      assert.equal(initialLevel.data.levelOne.rulesVersion, "level-one-v1");
+      // This historical 17-genre assignment mode remains a V1 workflow. Its
+      // current completion policy is single research; the policy's 'v2' suffix
+      // does not opt the learner into the separate VOW 2.0 programme.
+      assert.equal(initialLevel.data.levelOne.rulesVersion, "level-one-single-research-v2");
+      assert.equal(initialLevel.data.levelOne.claimCheckRequired, false);
+      assert.equal(initialLevel.data.programmeVersion, undefined);
       assert.equal(initialLevel.data.levelOne.creditedTrophies, 0);
       const first = await call(players[0], "genre-offer");
       assert.equal(first.genres.length, 7);

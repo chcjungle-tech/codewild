@@ -1,0 +1,562 @@
+{
+  "passed": 139,
+  "checks": [
+    {
+      "name": "Global CC retains the existing CMS frame and visible college/cohort controls",
+      "status": "PASS"
+    },
+    {
+      "name": "CC workspace links retain the selected college and cohort",
+      "status": "PASS"
+    },
+    {
+      "name": "V2 summary is compact and uses the prepared run",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 1440x600 menu has a bounded, usable scroll region",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 1440x600 wheel scrolls navigation without moving the page",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 1440x600 keyboard scrolls the focused menu",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 1440x600 final menu item and logout stay reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 menu has a bounded, usable scroll region",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 wheel scrolls navigation without moving the page",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 keyboard scrolls the focused menu",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 touch swipe scrolls navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 390x400 final menu item and logout stay reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 menu has a bounded, usable scroll region",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 wheel scrolls navigation without moving the page",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 keyboard scrolls the focused menu",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 touch swipe scrolls navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "CC: 568x320 final menu item and logout stay reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "CC defaults to a compact overview without mounted editors",
+      "status": "PASS"
+    },
+    {
+      "name": "CC dialog body has safe inner padding",
+      "status": "PASS"
+    },
+    {
+      "name": "CC info opens an accessible dialog",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Escape closes guidance and returns focus",
+      "status": "PASS"
+    },
+    {
+      "name": "CC can type normal text without the value being reset",
+      "status": "PASS"
+    },
+    {
+      "name": "Class date can be edited with the keyboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Class start time can be edited with the keyboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsaved native date/time edits survive refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "Changed date and time persist through the authenticated API",
+      "status": "PASS"
+    },
+    {
+      "name": "Required content is grouped into actionable sections",
+      "status": "PASS"
+    },
+    {
+      "name": "Actionable requirements fit 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Actionable requirements fit 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "Scenario fix closes the dialog and focuses the exact missing prompt",
+      "status": "PASS"
+    },
+    {
+      "name": "Handbook fix opens and focuses the right editor",
+      "status": "PASS"
+    },
+    {
+      "name": "Checklist progress updates before save",
+      "status": "PASS"
+    },
+    {
+      "name": "CC schedule fields keep space from the panel border",
+      "status": "PASS"
+    },
+    {
+      "name": "CC content pane is hidden and inert after navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "CC unsaved content survives section changes",
+      "status": "PASS"
+    },
+    {
+      "name": "CC scope navigation protects unsaved content",
+      "status": "PASS"
+    },
+    {
+      "name": "CC refresh retains unsaved content and selected section",
+      "status": "PASS"
+    },
+    {
+      "name": "CC draft save persists through the backend",
+      "status": "PASS"
+    },
+    {
+      "name": "Automobiles scenario 1 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Automobiles scenario 2 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Automobiles scenario 3 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Nature scenario 1 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Nature scenario 2 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Nature scenario 3 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Economics scenario 1 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Economics scenario 2 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Economics scenario 3 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Space scenario 1 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Space scenario 2 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "Space scenario 3 is the sole active scenario form",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Worked example 1 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Worked example 2 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 1 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 2 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 3 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 4 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC Question 5 opens a single editor",
+      "status": "PASS"
+    },
+    {
+      "name": "CC can toggle an initially clean checkbox with the keyboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Criterion 1 label accepts real typing",
+      "status": "PASS"
+    },
+    {
+      "name": "Criterion 1 maximum accepts real typing",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 1440px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 1440px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 1024px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 1024px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC fields and buttons are inset at 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC active task fits 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC modal buttons keep a safe edge inset on mobile",
+      "status": "PASS"
+    },
+    {
+      "name": "CC guidance fits a narrow viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "CC cohort switch stays on V2 with the new cohort and no previous learner content",
+      "status": "PASS"
+    },
+    {
+      "name": "CC college switch stays on V2 and does not retain another college's session",
+      "status": "PASS"
+    },
+    {
+      "name": "Global CC layout fits 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "Global CC layout fits 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Global CC layout fits 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "CC mobile navigation keeps the same college-scoped workspace links",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 1440x600 menu has a bounded, usable scroll region",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 1440x600 wheel scrolls navigation without moving the page",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 1440x600 keyboard scrolls the focused menu",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 1440x600 final menu item and logout stay reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 390x400 menu has a bounded, usable scroll region",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 390x400 wheel scrolls navigation without moving the page",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 390x400 keyboard scrolls the focused menu",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 390x400 touch swipe scrolls navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 390x400 final menu item and logout stay reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 568x320 menu has a bounded, usable scroll region",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 568x320 wheel scrolls navigation without moving the page",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 568x320 keyboard scrolls the focused menu",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 568x320 touch swipe scrolls navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "MC: 568x320 final menu item and logout stay reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "MC defaults to a compact overview without mounted editors",
+      "status": "PASS"
+    },
+    {
+      "name": "MC dialog body has safe inner padding",
+      "status": "PASS"
+    },
+    {
+      "name": "MC info opens an accessible dialog",
+      "status": "PASS"
+    },
+    {
+      "name": "MC Escape closes guidance and returns focus",
+      "status": "PASS"
+    },
+    {
+      "name": "MC learner and group selectors visibly disable during refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "MC releases do not stack learner review forms",
+      "status": "PASS"
+    },
+    {
+      "name": "MC fields and buttons are inset at 1440px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC active task fits 1440px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC fields and buttons are inset at 1024px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC active task fits 1024px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC fields and buttons are inset at 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC active task fits 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC fields and buttons are inset at 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC active task fits 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC fields and buttons are inset at 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC active task fits 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC modal buttons keep a safe edge inset on mobile",
+      "status": "PASS"
+    },
+    {
+      "name": "MC gets the VOW sidebar, one topbar and the college/cohort context",
+      "status": "PASS"
+    },
+    {
+      "name": "MC dashboard and active V2 links retain the college path",
+      "status": "PASS"
+    },
+    {
+      "name": "MC only uses V2 data requests in the Day 1 shell",
+      "status": "PASS"
+    },
+    {
+      "name": "MC has no V1 reward/life HUD mounted",
+      "status": "PASS"
+    },
+    {
+      "name": "MC desktop has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "MC can re-enter V2 through the active navigation link",
+      "status": "PASS"
+    },
+    {
+      "name": "MC can open the existing role workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "MC can return from the role workspace into the scoped V2 page",
+      "status": "PASS"
+    },
+    {
+      "name": "MC mobile navigation opens and contains the same scoped links",
+      "status": "PASS"
+    },
+    {
+      "name": "MC mobile menu traps reverse Tab inside navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "MC Escape closes navigation and restores focus",
+      "status": "PASS"
+    },
+    {
+      "name": "MC layout fits 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC layout fits 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC layout fits 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "MC rendering preserves activity panels and controls",
+      "status": "PASS"
+    },
+    {
+      "name": "MC logout clears the V2 workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "Player gets the VOW game frame and college context",
+      "status": "PASS"
+    },
+    {
+      "name": "Player default dashboard enters V2 Day 1",
+      "status": "PASS"
+    },
+    {
+      "name": "Player return link retains explicit access to the original workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "Player game does not load V1 state or reward HUDs",
+      "status": "PASS"
+    },
+    {
+      "name": "Player enters the Day 1 scene without a session picker or week-map detour",
+      "status": "PASS"
+    },
+    {
+      "name": "Player keeps an honest unopened-day state",
+      "status": "PASS"
+    },
+    {
+      "name": "Player game fits 1440px",
+      "status": "PASS"
+    },
+    {
+      "name": "Player game fits 768px",
+      "status": "PASS"
+    },
+    {
+      "name": "Player game fits 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Player game fits 320px",
+      "status": "PASS"
+    },
+    {
+      "name": "Player settings expose explicit motion controls and logout",
+      "status": "PASS"
+    },
+    {
+      "name": "Player logout clears the private game after a real college login",
+      "status": "PASS"
+    },
+    {
+      "name": "Global CC shell never loads V1 game state",
+      "status": "PASS"
+    },
+    {
+      "name": "All role navigation runs have zero client runtime errors",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Real-password disposable tenant navigation, not a live college reset or release."
+}

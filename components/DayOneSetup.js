@@ -28,6 +28,7 @@ export default function DayOneSetup({ data, act }) {
       <div className="day-setup-body">
         <p className="day-setup-intro">
           Set the schedule and review the questions before preparing Day 1.
+          {data.weekOne.originalLevelOne && " Level 1 contains one independent research mission. Verification belongs in the submitted conversation; there is no second claim-check mission. Retry keeps its confirmation and energy cost."}
           Existing player assignments and results retain their released policy.
         </p>
         {feedback && (

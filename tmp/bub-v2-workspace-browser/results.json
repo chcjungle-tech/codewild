@@ -1,0 +1,22 @@
+{
+  "passed": 15,
+  "checks": [
+    "CC sees five named groups for 25 learners",
+    "CC preparation saves and opens the actual saved account view",
+    "UI preparation created exactly 25 energy and five credit accounts",
+    "One UI save created one prepared run",
+    "No dropdowns or disclosure controls",
+    "CC desktop has no horizontal overflow",
+    "MC sees five assigned groups without CC preparation controls",
+    "Player sees own energy and only one group",
+    "Player shows five energy and 500 group credits",
+    "Player mobile has no horizontal overflow",
+    "320px layout has no horizontal overflow",
+    "Reload retains the database accounts without opening credits twice",
+    "Logout clears private account content",
+    "Version 1 user records remain byte-for-byte unchanged",
+    "No client runtime errors"
+  ],
+  "runId": "ef28906456642c54150c38a97ce03cd18938c98121f9abf9ca11b9b80657c431",
+  "scope": "Local authenticated Phase 1 UI/API only; classroom activities are not implemented by this rehearsal."
+}
