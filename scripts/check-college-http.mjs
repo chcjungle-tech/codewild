@@ -12,6 +12,49 @@ import { hashPassword } from "../lib/password.js";
 import { signToken } from "../lib/session-token.js";
 import {existsSync,rmSync} from "node:fs";
 import { platformModels } from "../lib/platform-auth.js";
+import { defaultSetup, localParts, validateSetup } from "../lib/day-one-rules.js";
+import { scheduleInstant } from "../lib/day-one-setup.js";
+import { researchConfig, researchMode, provisionResearch } from "../lib/research.js";
+import { blankProgram, validateDayContent } from "../lib/week-one-program-rules.js";
+import { initialDays, prepareDay } from "../lib/week-one-rules.js";
+import { starterFlightContent } from "../lib/flight-starter-content.js";
+import { ORIGINAL_LEVEL_ONE_WORKFLOW } from "../lib/original-level-one.js";
+
+// A saved historical launch exercises V1 receipts, review notices and retries.
+// New launch requests must not manufacture this already-approved fixture.
+async function historicalFlight(models, cohortId, userId) {
+  const now = new Date(), at = now.toISOString(), base = defaultSetup();
+  const day = localParts(now, base.timeZone).day;
+  const config = validateSetup(researchConfig({
+    ...base, day, startTime: "00:00", endTime: "23:59",
+    availableAt: scheduleInstant(day, "00:00", base.timeZone),
+    officialStart: scheduleInstant(day, "00:00", base.timeZone),
+    clockCutoff: scheduleInstant(day, "00:30", base.timeZone),
+    closingCutoff: scheduleInstant(day, "23:59", base.timeZone),
+    revealAfter: new Date(+now + 8 * 86400000).toISOString(),
+    selectionMode: researchMode, questionSelection: "PLAYER_CHOICE",
+    bankApproval: "Saved synthetic approval for the historical regression fixture.",
+    researchGroups: [{ members: [userId] }],
+    markingInstructions: "Review the saved synthetic evidence using the frozen rubric before approving results.",
+    championPrompt: "Explain a verified claim, its independent evidence and one limitation without assistance.",
+  }));
+  config.version = 1;
+  config.genres = config.genres.map(genre => ({ ...genre, version: 1 }));
+  await provisionResearch(config, cohortId, null, { allowSmallGroups: true });
+  config.releasedAt = at;
+  await models.DayOneSetup.create({ _id: cohortId, revision: 1, draft: config, released: config, versions: [config] });
+  const release = { _id: cohortId, days: initialDays() };
+  for (const number of [1, 2, 3, 4, 5]) {
+    const content = number === 1 ? config : { ...validateDayContent(number, starterFlightContent(number, config), config), version: 1 };
+    prepareDay(release, number, content, "launch-cc", at);
+  }
+  Object.assign(release.days[0], { state: "OPEN", openedAt: at, openedBy: "launch-cc" });
+  await models.WeekOneRelease.create(release);
+  await models.WeekOneProgram.create({ _id: cohortId, data: {
+    ...blankProgram(), progressionMode: "COMPLETION",
+    flightLaunch: { openedAt: at, openedBy: "launch-cc", version: 1 },
+  } });
+}
 const replica = await MongoMemoryReplSet.create({ binary: { version: "7.0.24" }, replSet: { count: 1 } });
 let server, output = "", checks = 0;
 const connections = [], suffix = randomUUID().replaceAll("-", "");
@@ -43,11 +86,15 @@ try {
         await models.Credential.create({ _id: id, passwordHash, mustChangePassword: false });
       }
       if(index===0){
-        await models.Cohort.create({_id:"launch",name:"Fresh flight",college:college.name,startDate:"2026-11-27",currentWeek:1});
-        for(const [id,role] of [["launch-cc","CENTRE_COMMAND"],["launch-player","GAMER"]]){
-          await models.User.create({_id:id,name:id,username:id,email:`${id}@http.invalid`,cohortId:"launch",role});
-          await models.Credential.create({_id:id,passwordHash,mustChangePassword:false});
+        for(const cohortId of ["launch", "reviewed-launch"]){
+          await models.Cohort.create({_id:cohortId,name:cohortId==="launch"?"Historical flight":"Reviewed launch",college:college.name,startDate:"2026-11-27",currentWeek:1});
+          for(const [suffix,role] of [["cc","CENTRE_COMMAND"],["player","GAMER"]]){
+            const id=`${cohortId}-${suffix}`;
+            await models.User.create({_id:id,name:id,username:id,email:`${id}@http.invalid`,cohortId,role});
+            await models.Credential.create({_id:id,passwordHash,mustChangePassword:false});
+          }
         }
+        await historicalFlight(models, "launch", "launch-player");
       }
       const bytes = Buffer.from(`Private evidence for ${college.name}`), sha256 = createHash("sha256").update(bytes).digest("hex");
       await models.PilotSprint.create({ _id: "same-sprint", cohortId: "alpha", state: "DRAFT", data: { teams: [{ teamId: "team_01", commanderId: "usr_mc01", members: ["usr_g01"] }] } });
@@ -136,14 +183,43 @@ try {
   await request("/api/auth/login", { body: { collegeSlug: "unknown-college", identifier: "usr_g01", password }, status: 404 });
   await request("/api/auth/login", { body: { collegeId: "nonexistent-college", collegeSlug: colleges[0].slug, identifier: "usr_g01", password }, status: 404 });
   const sessions = [];
+  const reviewedSessions={};
+  for(const role of ["cc", "player"]){
+    const login=await request("/api/auth/login",{body:{collegeId:colleges[0]._id,identifier:`reviewed-launch-${role}`,password}});
+    reviewedSessions[role]={college:colleges[0],cookie:cookieFrom(login.response),globalCC:role==="cc",cohortId:"reviewed-launch"};
+  }
+  await request("/api/week1/program/open-first-part",{...reviewedSessions.player,body:{},status:403});
+  const prepared=(await request("/api/week1/program/open-first-part",{...reviewedSessions.cc,body:{}})).json();
+  assert.equal(prepared.prepared,true);
+  assert.equal(prepared.setupRequired,true);
+  assert.equal(prepared.mode,"SCHEDULED");
+  assert.equal(prepared.opened,undefined,"preparing a fresh cohort must not open the game");
+  assert.equal((await request("/api/week1/program/open-first-part",{...reviewedSessions.cc,body:{}})).json().alreadyPrepared,true);
+  const reviewedState=(await request("/api/state",reviewedSessions.player)).json();
+  assert.equal(reviewedState.weekOneProgram.progression.mode,"SCHEDULED");
+  assert.equal(reviewedState.weekOneProgram.levelOneWorkflow,ORIGINAL_LEVEL_ONE_WORKFLOW);
+  assert.equal(reviewedState.weekOneProgram.flightLaunch,null);
+  assert.equal(reviewedState.dayOne.config,null,"unreleased draft content stays hidden from players");
+  assert.notEqual(reviewedState.playSession.state,"FREE_PLAY");
+  const reviewedModels=createModels(connections[0]);
+  const reviewedSetup=await reviewedModels.DayOneSetup.findById("reviewed-launch").lean();
+  const reviewedRelease=await reviewedModels.WeekOneRelease.findById("reviewed-launch").lean();
+  assert.equal(reviewedSetup.draft.durationMinutes,90);
+  assert.deepEqual(reviewedSetup.draft.genres.map(genre=>genre.name),["Automobiles","Nature","Economics","Space"]);
+  assert.ok(reviewedSetup.draft.genres.every(genre=>!genre.question));
+  assert.ok(reviewedRelease.days.every(day=>day.state==="DRAFT"&&!day.content));
+  assert.equal(await reviewedModels.ResearchSelection.countDocuments({cohortId:"reviewed-launch"}),0);
+  assert.equal(await createModels(connections[1]).DayOneSetup.exists({_id:"reviewed-launch"}),null,"preparation stays in the selected college");
+  await request("/api/day1/clock",{...reviewedSessions.player,body:{},status:[403,409]});
   const launchSessions={};
   for(const id of ["launch-cc","launch-player"]){
     const login=await request("/api/auth/login",{body:{collegeId:colleges[0]._id,identifier:id,password}});
     launchSessions[id]={college:colleges[0],cookie:cookieFrom(login.response),globalCC:id==="launch-cc",cohortId:"launch"};
   }
   await request("/api/week1/program/open-first-part",{...launchSessions["launch-player"],body:{},status:403});
-  assert.equal((await request("/api/week1/program/open-first-part",{...launchSessions["launch-cc"],body:{}})).json().opened,true);
-  assert.equal((await request("/api/week1/program/open-first-part",{...launchSessions["launch-cc"],body:{}})).json().alreadyOpen,true);
+  const retained=(await request("/api/week1/program/open-first-part",{...launchSessions["launch-cc"],body:{}})).json();
+  assert.equal(retained.alreadyOpen,true);
+  assert.equal(retained.legacy,true,"existing historical launches retain their saved workflow");
   const flightState=(await request("/api/state",launchSessions["launch-player"])).json();
   assert.equal(flightState.weekOneProgram.progression.mode,"COMPLETION");
   assert.equal(flightState.weekOneProgram.progression.levels[0].available,true);
