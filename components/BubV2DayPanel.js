@@ -6,6 +6,9 @@ import { BUB_V2_GENRES } from "@/lib/bub-v2-policy.js";
 import { Panel, Badge } from "./ui";
 import { v2DiscoverySource, V2_PREDEFINED_DISCOVERY, V2_CUSTOM_DISCOVERY } from "@/lib/bub-v2-content-rules.js";
 import { dayV2RequirementGroups } from "@/lib/bub-v2-requirement-ui.js";
+import BubV2TimeZonePicker from "./BubV2TimeZonePicker";
+import BubV2GamerCode,{BubV2GamerCodeEditor} from "./BubV2GamerCode";
+import BubV2AnnouncementEditor from "./BubV2AnnouncementEditor";
 
 export function BubV2ScheduleField({ label, type, value, readOnly, busy, onChange }) {
   const input = useRef(null);
@@ -70,7 +73,7 @@ export function BubV2ContentEditor({ day, busy, onAction, onDirty }) {
   const editor = useRef(null), pendingFocus = useRef(null);
   const [content, setContent] = useState(() => structuredClone(day.draft)), [baseVersion, setBaseVersion] = useState(day.contentVersion),
     [dirty, setDirty] = useState(false), [tab, setTab] = useState("schedule"), [genreId, setGenreId] = useState("genre-1"), [scenarioIndex, setScenarioIndex] = useState(0),
-    [reviewed, setReviewed] = useState(false), [note, setNote] = useState("");
+    [reviewed, setReviewed] = useState(false), [note, setNote] = useState(""),[rulesEditing,setRulesEditing]=useState(false),[announcementEditing,setAnnouncementEditing]=useState(false);
   const dirtyRef = useRef(false);
   useEffect(() => {
     if (!dirtyRef.current || ["OPEN", "CLOSED"].includes(day.state)) { if (baseVersion !== day.contentVersion) setReviewed(false); setContent(structuredClone(day.draft)); setBaseVersion(day.contentVersion);
@@ -91,10 +94,12 @@ export function BubV2ContentEditor({ day, busy, onAction, onDirty }) {
   const requirements = dayV2RequirementGroups(content), localIssues = requirements.flatMap(group => group.items.map(item => item.description));
   function fixRequirement(target) {
     pendingFocus.current = target.field; setTab(target.section);
+    if(target.field==="Gamer Code of Conduct")setRulesEditing(true);
+    if(target.field==="Approved SOD announcement")setAnnouncementEditing(true);
     if (target.genreId) setGenreId(target.genreId);
     if (target.scenarioIndex !== undefined) setScenarioIndex(target.scenarioIndex);
     // Modal cleanup restores its trigger first, then focus the selected editor.
-    setTimeout(() => { const field = Array.from(editor.current?.querySelectorAll("input,textarea") || []).find(node => node.getAttribute("aria-label") === pendingFocus.current); field?.focus(); field?.scrollIntoView({ block: "center", behavior: "instant" }); },0);
+    setTimeout(() => { const field = Array.from(editor.current?.querySelectorAll("input,textarea,button") || []).find(node => node.getAttribute("aria-label") === pendingFocus.current); field?.focus(); field?.scrollIntoView({ block: "center", behavior: "instant" }); },0);
   }
   return <div ref={editor} className="bubv2-content-editor">
     <BubV2Info label="Content approval guidance"><p className="bubv2-muted">{day.canConfigure === false ? "You have read-only access to this content." : frozen ? "This approved content is frozen because Day 1 is open." : "Review the handbook, SOD and chosen discovery source, then approve the saved revision for MC opening. Custom scenarios are optional."}</p></BubV2Info>
@@ -106,12 +111,12 @@ export function BubV2ContentEditor({ day, busy, onAction, onDirty }) {
     <form onSubmit={save}><fieldset disabled={busy}><legend className="bubv2-sr">Configure Day 1 content</legend>
       {tab === "schedule" && <div className="bubv2-form-fields bubv2-schedule-fields"><BubV2ScheduleField label="Class date" type="date" readOnly={frozen} busy={busy} value={content.schedule.date} onChange={value => field("schedule", "date", value)} />
         <BubV2ScheduleField label="Class start time" type="time" readOnly={frozen} busy={busy} value={content.schedule.startTime} onChange={value => field("schedule", "startTime", value)} />
-        <label>Classroom time zone<input aria-label="Classroom time zone" readOnly={frozen} value={content.schedule.timeZone} maxLength={80} onChange={e => field("schedule", "timeZone", e.target.value)} /><small>Use an IANA name, for example Asia/Kolkata or UTC.</small></label>
+        <BubV2TimeZonePicker value={content.schedule.timeZone} readOnly={frozen} busy={busy} onChange={value=>field("schedule","timeZone",value)}/>
         <p className="bubv2-muted">Day 1 lasts 240 minutes. SOD can be released after induction, from minute 35. MC must open the day inside this approved schedule.</p></div>}
       {tab === "handbook" && <div className="bubv2-handbook-fields"><label>Handbook version label<input aria-label="Handbook version label" readOnly={frozen} value={content.handbook.versionLabel} maxLength={100} onChange={e => field("handbook", "versionLabel", e.target.value)} /></label>
-        <label>Permanent Gamer Code<textarea aria-label="Permanent Gamer Code" readOnly={frozen} value={content.handbook.gamerCode} maxLength={8000} onChange={e => field("handbook", "gamerCode", e.target.value)} placeholder="Write the approved permanent rules and professional expectations." /></label>
+        <BubV2GamerCodeEditor value={content.handbook.gamerCode} readOnly={frozen} busy={busy} editing={rulesEditing} onEditingChange={setRulesEditing} onChange={value=>field("handbook","gamerCode",value)}/>
         <label>Day 1 BUB chapter<textarea aria-label="Day 1 BUB chapter" readOnly={frozen} value={content.handbook.bubChapter} maxLength={8000} onChange={e => field("handbook", "bubChapter", e.target.value)} placeholder="Explain the Day 1 journey, independent discovery, SOD, EOD and how to ask for help." /></label>
-        <label>Approved SOD announcement<textarea aria-label="Approved SOD announcement" readOnly={frozen} value={content.sod} maxLength={4000} onChange={e => edit(next => { next.sod = e.target.value; return next; })} placeholder="This message becomes visible only when MC releases SOD." /></label></div>}
+        <BubV2AnnouncementEditor value={content.sod} readOnly={frozen} busy={busy} editing={announcementEditing} onEditingChange={setAnnouncementEditing} onChange={value=>edit(next=>{next.sod=value;return next;})}/></div>}
       {tab === "scenarios" && <><BubV2Tabs label="Discovery question source" disabled={frozen || busy} items={[[V2_PREDEFINED_DISCOVERY,"Predefined · seven random genres"],[V2_CUSTOM_DISCOVERY,"Custom · 12 scenarios (optional)"]]} value={v2DiscoverySource(content)} onChange={value=>edit(next=>({...next,discoverySource:value}))}/><p className="bubv2-muted">Your saved custom scenarios are retained when you switch sources. Changing the source requires saving and a new approval.</p>
         {predefined ? <section className="bubv2-predefined-guide"><h3>Old Level 1 question bank</h3><p>Each player receives seven random genres from the 17-genre bank. They lock an available genre, then confirm one of its three predefined questions. Teammates reserve different genres. V2 induction, explicit Start and the full 90-minute timer still apply.</p><p className="bubv2-muted">CC approval pins this bank version for the session. No custom scenarios are required.</p><p className="bubv2-muted">17 predefined genres · three questions per genre · bank {day.predefinedBank?.version || "awaiting refresh"}</p><BubV2Info label="Review predefined questions"><BubV2BankPreview bank={day.predefinedBank}/></BubV2Info></section> : <><div className="bubv2-genre-tabs" aria-label="Scenario genres">{BUB_V2_GENRES.map(genre => <button type="button" key={genre.id} aria-pressed={genreId === genre.id} onClick={() => setGenreId(genre.id)}>{genre.name}</button>)}</div>
         <p className="bubv2-muted">Write three distinct scenarios for this genre. One scenario is assigned at Start. Players see only their own assigned prompt; MC receives operational status.</p>
@@ -154,7 +159,7 @@ function BubV2McBriefing({ briefing, contentVersion }) {
   return <section className="bubv2-mc-briefing" aria-label="Approved MC briefing"><h3>Approved MC briefing · revision {contentVersion}</h3>
     <p className="bubv2-muted">Review the approved handbook and announcement before welcoming learners. Players see SOD only after you release it.</p>
     <nav className="bubv2-editor-tabs" aria-label="MC briefing sections">{[["gamerCode", "Gamer Code"], ["bubChapter", "BUB Day 1"], ["sod", "Approved SOD"]].map(([key, label]) => <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>)}</nav>
-    <div className="bubv2-handbook-copy">{tab === "sod" ? briefing.sod : briefing.handbook[tab]}</div>
+    <div className="bubv2-handbook-copy">{tab==="gamerCode"?<BubV2GamerCode text={briefing.handbook.gamerCode}/>:tab === "sod" ? briefing.sod : briefing.handbook[tab]}</div>
   </section>;
 }
 
@@ -169,7 +174,7 @@ export function BubV2PlayerInduction({ day, busy, onAction }) {
     <div className="bubv2-induction-step"><h3>2. Read the Gamer Code and BUB chapter</h3>
       {!learner?.handbookViewedAt ? <button type="button" className="btn bubv2-button bubv2-secondary" disabled={busy || !day.canParticipate || !learner?.clockAt} onClick={() => onAction("handbook-view")}><BookOpen size={16} /> Open handbook</button>
         : <><p className="bubv2-muted">{day.handbook.versionLabel} · Content revision {day.contentVersion}</p><nav className="bubv2-editor-tabs" aria-label="Handbook chapters">{[["gamerCode", "Gamer Code"], ["bubChapter", "BUB Day 1"]].map(([key, label]) => <button type="button" key={key} aria-pressed={chapter === key} onClick={() => setChapter(key)}>{label}</button>)}</nav>
-          <div className="bubv2-handbook-copy">{day.handbook[chapter]}</div>
+          <div className="bubv2-handbook-copy">{chapter==="gamerCode"?<BubV2GamerCode text={day.handbook.gamerCode}/>:day.handbook[chapter]}</div>
           {learner.handbookAckAt ? <p className="bubv2-receipt"><CheckCircle2 size={17} /> Handbook acknowledged {v2DayTime(learner.handbookAckAt, zone)} · revision {learner.contentVersion}</p>
             : <><label className="bubv2-checkbox"><input type="checkbox" checked={understood} onChange={e => setUnderstood(e.target.checked)} disabled={busy || !day.canParticipate} />I have read the Gamer Code and BUB chapter.</label>
               <button type="button" className="btn primary bubv2-button" disabled={busy || !day.canParticipate || !understood} onClick={() => onAction("handbook-ack", { understood: true })}>Yes, I understand</button></>}

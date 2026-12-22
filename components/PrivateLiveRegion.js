@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-export default function PrivateLiveRegion({ ready, children }) {
+export default function PrivateLiveRegion({ ready, children, hideOnBackground = true }) {
   const node = useRef(null);
   useEffect(() => {
     // Hide synchronously before a page enters the back/forward cache.
@@ -11,12 +11,12 @@ export default function PrivateLiveRegion({ ready, children }) {
       if (document.visibilityState === "hidden") hide();
     };
     window.addEventListener("pagehide", hide);
-    document.addEventListener("visibilitychange", visibility);
+    if(hideOnBackground)document.addEventListener("visibilitychange", visibility);
     return () => {
       window.removeEventListener("pagehide", hide);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, []);
+  }, [hideOnBackground]);
   return (
     <div className="live-private-region" ref={node} hidden={!ready}>
       {children}

@@ -20,13 +20,14 @@ test("CC configures core prompts, a separate discussion guide and optional explo
   const html = render(Editor, { forest });
   for (const text of ["Network research prompt", "Cache prompt", "Connection prompt", "Discussion guide", "Exploration cards", "Save Forest draft", "Approve Forest pack"])
     assert.ok(html.includes(text), text);
-  assert.equal((html.match(/<textarea aria-label="(?:Network|Cache|Connect|Discussion)/g) || []).length, 1);
+  assert.equal((html.match(/<textarea aria-label="(?:Network|Cache|Connect|Discussion)/g) || []).length, 0);
+  assert.match(html,/Edit prompt/);assert.match(html,/Restore default/);
   for (const [initialItem, text] of [["cachePrompt", "Cache research prompt"], ["connectionPrompt", "Connect the Dots prompt"], ["discussionGuide", "Discussion and clarification guide"], ["exploration", "Exploration 1 text"]])
     assert.ok(render(Editor, { forest, initialItem }).includes(text), text);
   assert.doesNotMatch(html, /<select|<details|<summary/);
   const frozen = render(Editor, { forest: { ...forest, state: "RELEASED", canConfigure: false } });
   assert.doesNotMatch(frozen, /Save Forest draft|Approve Forest pack|Add optional exploration/);
-  assert.match(frozen, /readOnly=""/i);
+  assert.match(frozen, /data-read-only="true"/);assert.doesNotMatch(frozen,/Edit prompt|Restore default/);
 });
 
 test("the protected break and late discovery waiting screens contain no compulsory activity controls", () => {

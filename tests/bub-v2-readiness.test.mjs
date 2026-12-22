@@ -54,5 +54,7 @@ test("batch readiness is read-only, validates exact targets/accounts/indexes and
     const countBeforeMissingIndex = await ledgerModel.countDocuments();
     assert.equal((await inspect()).checks.find(row => row.id === `indexes:${ledgerModel.collection.name}`).status, "BLOCKED");
     assert.equal(await ledgerModel.countDocuments(), countBeforeMissingIndex); assert.equal((await ledgerModel.collection.indexes()).some(row => row.name === index.name), false, "readiness must not repair indexes implicitly");
+    await action("session-delete",{requestId:randomUUID(),reason:"Deleted synthetic sessions must never pass the launch preflight."});
+    const deleted=await inspect();assert.equal(deleted.automatedChecksPassed,false);assert.equal(deleted.checks.find(row=>row.id==="target").status,"BLOCKED");
   }); } finally { await connection.dropDatabase(); await connection.close(); }
 });

@@ -6,7 +6,7 @@ import { build } from "esbuild";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { v2ContentFixture } from "./bub-v2-content-fixture.mjs";
-import { v2Schedule } from "../lib/bub-v2-content-rules.js";
+import { v2Schedule,blankV2Content } from "../lib/bub-v2-content-rules.js";
 
 const bundle = await build({ entryPoints: ["components/BubV2DayPanel.js"], bundle: true, packages: "external", platform: "node", format: "cjs", write: false,
   alias: { "@": resolve(".") }, loader: { ".js": "jsx" }, jsx: "automatic" });
@@ -24,7 +24,20 @@ test("CC content editor presents 12-scenario readiness and explicit section butt
     assert.ok(html.includes(text), text);
   assert.doesNotMatch(html, /<select|<details|<summary/);
   assert.match(html, /aria-label="Classroom time zone"/);
+  assert.match(html,/India — IST \(Asia\/Kolkata\)/);
   assert.match(html, /Choose date/);assert.match(html, /Choose time/);
+});
+
+test("new CC draft presents India as the searchable classroom time-zone default",()=>{
+  const html=render(Editor,{day:{...day,state:"UNCONFIGURED",draft:blankV2Content(),contentVersion:0}});
+  assert.match(html,/India — IST \(Asia\/Kolkata\)/);assert.match(html,/aria-haspopup="listbox"/);
+  assert.doesNotMatch(html,/Use an IANA name/);
+});
+
+test("a saved non-India classroom zone is preserved in the editor",()=>{
+  const draft=structuredClone(content);draft.schedule.timeZone="UTC";
+  const html=render(Editor,{day:{...day,draft}});
+  assert.match(html,/Coordinated Universal Time — UTC \(UTC\)/);
 });
 
 test("an opened day explains its schedule lock without offering editable dates or a save action", () => {
@@ -32,6 +45,7 @@ test("an opened day explains its schedule lock without offering editable dates o
   assert.match(html,/Schedule and content are locked because MC has opened Day 1/);
   assert.match(html,/readOnly=""/i);assert.doesNotMatch(html,/Save content draft/);
   assert.match(html,/disabled="">Choose date/);assert.match(html,/disabled="">Choose time/);
+  assert.match(html,/<button[^>]*aria-label="Classroom time zone"[^>]*disabled/);
 });
 test("CC can approve predefined discovery without completing custom scenarios",()=>{
   const draft=structuredClone(content);draft.discoverySource="PREDEFINED_7";

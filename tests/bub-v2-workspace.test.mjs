@@ -64,21 +64,49 @@ test("CC preparation and MC waiting screens do not expose Player-only assumption
   const mc = html(BubV2WorkspaceView, { user: { name: "MC", role: "MISSION_COMMANDER" }, detail });
   assert.match(mc, /Learners in your view/);
   assert.doesNotMatch(mc, /Prepare a new session|Your energy/);
+  assert.doesNotMatch(mc,/Delete session/);
+  const selectedCC=html(BubV2WorkspaceView,{user:{name:"CC",role:"CENTRE_COMMAND"},detail,canPrepare:true});
+  assert.match(selectedCC,/Delete session/);
+  const readOnlyCC=html(BubV2WorkspaceView,{user:{name:"CC",role:"CENTRE_COMMAND"},detail,canPrepare:false});
+  assert.doesNotMatch(readOnlyCC,/Delete session/);
   const empty = html(BubV2WorkspaceView, { user: { name: "Gamer", role: "GAMER" }, error: "Access unavailable" });
   assert.match(empty, /Your session is being prepared/);
   assert.match(empty, /role="alert"/);
   const paused = html(BubV2WorkspaceView, { user: { name: "Gamer", role: "GAMER" }, detail, fresh: false });
   assert.match(paused, /class="live-private-region" hidden/);
 });
+
+test("CC can find deletion beside each session before opening it; other roles and read-only CC cannot",()=>{
+  const list=[{id:"unused-a",name:"Unused morning session"},{id:"unused-b",name:"Unused afternoon session"}];
+  const rendered=html(BubV2WorkspaceView,{user:{name:"CC",role:"CENTRE_COMMAND"},list,canPrepare:true});
+  assert.equal((rendered.match(/class="bubv2-session-card"/g)||[]).length,2);
+  for(const run of list)assert.ok(rendered.includes(`aria-label="Delete session: ${run.name}"`));
+  assert.match(rendered,/Delete session beside/);
+  assert.doesNotMatch(rendered,/Confirm deletion/);
+  for(const props of [{role:"CENTRE_COMMAND",canPrepare:false},{role:"MISSION_COMMANDER",canPrepare:false},{role:"GAMER",canPrepare:false}]){
+    const restricted=html(BubV2WorkspaceView,{user:{name:"User",role:props.role},list,canPrepare:props.canPrepare});
+    assert.doesNotMatch(restricted,/Delete session/);
+  }
+});
 test("CC form uses named choices and labelled fields without dropdown/disclosure controls", () => {
-  const rendered = html(BubV2PreparationForm, { options: { learners, commanders }, onSubmit: async () => {}, onCancel: () => {} });
+  const rendered = html(BubV2PreparationForm, { options: { learners, commanders, groups:suggestedV2Groups(learners).map(g=>({...g,commanderId:"mc",name:`Saved ${g.name}`})), rosterRevision:"a".repeat(64),problems:[] }, onSubmit: async () => {}, onCancel: () => {} });
   assert.match(rendered, /25 learners in 5 groups/);
   assert.match(rendered, /Maya/);
   assert.match(rendered, /Session name/);
   assert.match(rendered, /Preparation note/);
-  assert.match(rendered, /aria-pressed="false"/);
+  assert.match(rendered, /Saved Group 1/);
+  assert.match(rendered, /Refresh teams/);
+  assert.match(rendered, /Manage teams and MCs/);
+  assert.doesNotMatch(rendered, /Add a group|Move to|Remove empty group/);
   assert.doesNotMatch(rendered, /<select|<details|<summary|password|policyVersion/);
 });
+test("CC sees actionable roster problems and cannot prepare incomplete saved teams",()=>{
+  const rendered=html(BubV2PreparationForm,{options:{learners,commanders,groups:[],problems:["Aarav: assign an existing team in Manage teams."],rosterRevision:"a".repeat(64)},onSubmit:async()=>{}});
+  assert.match(rendered,/role="alert"/);assert.match(rendered,/Aarav: assign/);
+  assert.match(rendered,/<button[^>]+type="submit"[^>]+disabled/);
+  assert.doesNotMatch(rendered,/<select|<details|<summary|Add a group/);
+});
+
 test("new Version 2 page keeps existing college portal routes and traversal guards", () => {
   assert.equal(collegePortalTarget("/bub-v2/day1"), true);
   assert.equal(collegePortalHref("/bub-v2/day1", { slug: "alpha", pathBased: true }), "/c/alpha/bub-v2/day1");

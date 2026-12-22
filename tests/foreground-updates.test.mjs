@@ -51,3 +51,16 @@ test("back/forward cache restoration validates before displaying private content
   blocked=false;await app.tick(250);assert.equal(calls,1);app.env.window.dispatchEvent(new Event("pagehide"));assert.equal(app.statuses.at(-1),"paused");
   app.env.window.dispatchEvent(new Event("pageshow"));await settle();assert.equal(calls,2);assert.equal(app.statuses.at(-1),"live");app.transport.stop();
 });
+
+test("consumers can distinguish ordinary backgrounding from navigation without changing existing statuses",async()=>{
+  const events=[];
+  const app=harness(async()=>{},{onStatus:(status,context)=>events.push({status,reason:context?.reason})});await settle();
+  app.env.document.visibilityState="hidden";app.env.document.dispatchEvent(new Event("visibilitychange"));
+  assert.deepEqual(events.at(-1),{status:"paused",reason:"background"});
+  app.env.document.visibilityState="visible";app.env.document.dispatchEvent(new Event("visibilitychange"));await settle();
+  assert.equal(events.at(-1).status,"live");
+  app.env.window.dispatchEvent(new Event("pagehide"));
+  assert.deepEqual(events.at(-1),{status:"paused",reason:"pagehide"});
+  app.env.window.dispatchEvent(new Event("pageshow"));await settle();assert.equal(events.at(-1).status,"live");
+  app.transport.stop();assert.equal(app.timers.size,0);
+});

@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-20T09:52:49.159Z",
+  "phase": "both-branches-verified",
+  "sha": "9a78e53208af7764a01da7f8e0d95c3b4c3ad392",
+  "heads": [
+    [
+      "9a78e53208af7764a01da7f8e0d95c3b4c3ad392",
+      "refs/heads/karun"
+    ],
+    [
+      "9a78e53208af7764a01da7f8e0d95c3b4c3ad392",
+      "refs/heads/main"
+    ]
+  ]
+}

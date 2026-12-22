@@ -7,11 +7,13 @@ import { runWithCollege } from "../lib/college-context.js";
 import { bubV2Models } from "../lib/bub-v2-models.js";
 import { prepareBubV2, bubV2Action, bubV2Snapshot } from "../lib/bub-v2-foundation.js";
 import { blankV2Forest, normaliseV2Forest, v2ForestReadiness, v2ForestTiming } from "../lib/bub-v2-forest-rules.js";
+import {V2_DEFAULT_FOREST_PROMPTS,V2_DEFAULT_DISCUSSION_GUIDE} from "../lib/bub-v2-forest-defaults.js";
 import { v2ContentFixture, v2ForestFixture } from "./bub-v2-content-fixture.mjs";
 
 test("Forest content validates separately and protects fixed and late personal breaks", () => {
   assert.deepEqual(v2ForestReadiness(normaliseV2Forest(v2ForestFixture())), []);
-  assert.equal(v2ForestReadiness(blankV2Forest()).length, 4);
+  assert.deepEqual(v2ForestReadiness(blankV2Forest()),[]);
+  assert.equal(v2ForestReadiness(blankV2Forest({prompts:{},discussionGuide:""})).length,4);
   assert.throws(() => normaliseV2Forest({ ...v2ForestFixture(), seedAward: 20 }), /Unknown/);
   assert.throws(() => normaliseV2Forest({ ...v2ForestFixture(), fruits: [v2ForestFixture().fruits[0], v2ForestFixture().fruits[0]] }), /unique/);
   const at = minute => new Date(minute * 60000), schedule = { startAt: at(0).toISOString(), endAt: at(240).toISOString() };
@@ -79,9 +81,28 @@ test("Phase 4 approvals, scoped releases, original responses, discussion and rev
     const groupA = (await view(mc)).groups[0].id, groupB = (await view(other)).groups[0].id;
     const release = (actor, groupId, stage, minute) => call(actor, "forest-release", { groupId, stage }, minute);
 
+    await t.test("new runs have the agreed prompts but old empty sessions are never backfilled",async()=>{
+      const initial=(await view(cc)).forest;
+      for(const [key,text]of Object.entries(V2_DEFAULT_FOREST_PROMPTS))assert.equal(initial.draft[key],text);
+      assert.equal(initial.draft.discussionGuide,V2_DEFAULT_DISCUSSION_GUIDE);
+      assert.equal(initial.packVersion,0);assert.equal((await view(mc)).forest.briefing,undefined);
+      await db.BubV2Run.updateOne({_id:runId},{$unset:{forestDiscussionDefault:1}});
+      assert.equal((await view(cc)).forest.draft.discussionGuide,"");
+      assert.equal((await view(cc)).forest.draft.networkPrompt,V2_DEFAULT_FOREST_PROMPTS.networkPrompt);
+      await db.BubV2Run.updateOne({_id:runId},{$unset:{forestPromptDefaults:1}});
+      const before=JSON.stringify(await db.BubV2Run.findById(runId).lean());
+      const legacy=(await view(cc)).forest.draft;for(const key of Object.keys(V2_DEFAULT_FOREST_PROMPTS))assert.equal(legacy[key],"");
+      assert.equal(legacy.discussionGuide,"");
+      assert.equal(JSON.stringify(await db.BubV2Run.findById(runId).lean()),before);
+      assert.equal(await db.BubV2ForestPack.countDocuments({runId}),0);
+      await db.BubV2Run.updateOne({_id:runId},{$set:{forestPromptDefaults:{...V2_DEFAULT_FOREST_PROMPTS},forestDiscussionDefault:V2_DEFAULT_DISCUSSION_GUIDE}});
+    });
+
     await t.test("drafts and approvals are CC-only, versioned and invalidate on edits", async () => {
       await assert.rejects(call(mc, "forest-content-save", { content: v2ForestFixture() }), e => e.status === 403);
-      await call(cc, "forest-content-save", { content: blankV2Forest() }); packVersion = 1;
+      await call(cc, "forest-content-save", { content: blankV2Forest({prompts:{},discussionGuide:""}) }); packVersion = 1;
+      assert.equal((await view(cc)).forest.draft.networkPrompt,"");
+      assert.equal((await view(cc)).forest.draft.discussionGuide,"");
       await assert.rejects(call(cc, "forest-content-approve", { reviewed: true, reason: "Incomplete Forest cannot be approved." }), /Complete/);
       assert.equal((await view(mc)).forest.briefing, undefined);
       assert.equal(JSON.stringify((await view(gamers[0])).forest).includes("PRIVATE FOREST"), false);

@@ -29,10 +29,11 @@ try {
   const first = await platformCreateCollege("v2-owner", { name: "V2 HTTP College A", slug: "v2-http-college-a", startDate: "2026-12-17" });
   const second = await platformCreateCollege("v2-owner", { name: "V2 HTTP College B", slug: "v2-http-college-b", startDate: "2026-12-17" });
   const context = await contextForCollege({ _id: first.id });
-  for (const [id, role] of [["mc", "MISSION_COMMANDER"], ["g0", "GAMER"], ["g1", "GAMER"]]) {
-    await context.models.User.create({ _id: id, name: id, username: id, role, cohortId: "alpha", email: `${id}@v2-qa.invalid` });
+  for (const [id, role] of [["mc", "MISSION_COMMANDER"], ["mc2", "MISSION_COMMANDER"], ["g0", "GAMER"], ["g1", "GAMER"]]) {
+    await context.models.User.create({ _id: id, name: id, username: id, role, ...(role === "GAMER" ? {teamId:"viper"} : {}), cohortId: "alpha", email: `${id}@v2-qa.invalid` });
     await context.models.Credential.create({ _id: id, passwordHash, mustChangePassword: false });
   }
+  await context.models.Team.create({_id:"viper",name:"Viper Syndicate",code:"VPR",cohortId:"alpha",commanderId:"mc"});
   await context.models.DayOneRecord.create({ _id: "v1-protected", userId: "g0", cohortId: "alpha", data: { assignment: "preserve original V1", energy: 3, marks: 27, max: 33 } });
   const v1Before = JSON.stringify(await context.models.DayOneRecord.findById("v1-protected").lean());
   server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "-p", String(port)], { env: { ...process.env }, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
@@ -66,6 +67,31 @@ try {
   const firstRun = await request("Global CC prepares V2 in the selected college", globalApi(first.id), { cookie: ccCookie, body: preparation });
   const runId = firstRun.json().programme.id;
   await request("Duplicate preparation is idempotent with real authentication", globalApi(first.id), { cookie: ccCookie, body: preparation });
+  let sessionRoster=(await request("CC opens the single session roster editor",globalApi(first.id)+"?view=roster&runId="+runId,{cookie:ccCookie})).json();
+  await request("MC cannot open the CC roster editor",localApi+"?view=roster&runId="+runId,{cookie:signed.mc,status:403});
+  await request("Another college cannot load the session roster",globalApi(second.id)+"?view=roster&runId="+runId,{cookie:ccCookie,status:404});
+  const changeRoster={action:"roster-update",runId,revision:sessionRoster.revision,groups:sessionRoster.groups.map(g=>({...g,commanderId:"mc2"})),requestId:randomUUID(),reason:"Assign the other MC in this V2 session while preserving the college team."};
+  await request("Player cannot edit group membership or MCs",localApi,{cookie:signed.g0,body:changeRoster,status:403});
+  await request("CC updates the session MC",globalApi(first.id),{cookie:ccCookie,body:changeRoster});
+  await request("Former MC immediately loses the reassigned session",localApi+"?runId="+runId,{cookie:signed.mc,status:404});
+  sessionRoster=(await request("CC reloads the updated session roster",globalApi(first.id)+"?view=roster&runId="+runId,{cookie:ccCookie})).json();
+  await request("CC can restore the first MC before day opening",globalApi(first.id),{cookie:ccCookie,body:{...changeRoster,revision:sessionRoster.revision,groups:sessionRoster.groups.map(g=>({...g,commanderId:"mc"})),requestId:randomUUID()}});
+  const teamOptions=(await request("Global CC reads existing team roster",globalApi(first.id)+"?view=setup",{cookie:ccCookie})).json();
+  assert.equal(teamOptions.groups[0].name,"Viper Syndicate");assert.deepEqual(teamOptions.problems,[]);
+  await request("Team names preview is denied to MC",localApi+"?view=group-names&runId="+runId,{cookie:signed.mc,status:403});
+  await request("Another college cannot preview this run",globalApi(second.id)+"?view=group-names&runId="+runId,{cookie:ccCookie,status:404});
+  const preview=(await request("CC reviews exact saved team match",globalApi(first.id)+"?view=group-names&runId="+runId,{cookie:ccCookie})).json().rows[0];
+  assert.equal(preview.status,"READY");
+  const correction={action:"group-name-update",runId,groupId:preview.groupId,sourceTeamId:preview.sourceTeamId,labelVersion:preview.labelVersion,previewHash:preview.previewHash,reason:"Confirm exact team roster and MC for the existing session.",reviewed:true,requestId:randomUUID()};
+  await request("Player cannot correct a group name",localApi,{cookie:signed.g0,body:correction,status:403});
+  await request("CC confirms team name without recreating accounts",globalApi(first.id),{cookie:ccCookie,body:correction});
+  await request("Repeated team name confirmation is idempotent",globalApi(first.id),{cookie:ccCookie,body:correction});
+  const afterName=(await request("Player sees CC's corrected team name",localApi+"?runId="+runId,{cookie:signed.g0})).json();
+  assert.equal(afterName.groups[0].name,"Viper Syndicate");
+  const strict={...preparation,runKey:"saved-team-roster",name:"Saved team roster rehearsal",groups:teamOptions.groups,rosterRevision:teamOptions.rosterRevision};
+  await request("Global CC prepares from the verified saved team roster",globalApi(first.id),{cookie:ccCookie,body:strict});
+  await context.models.Team.updateOne({_id:"viper"},{$set:{name:"Viper renamed"}});
+  await request("Changed saved team roster rejects stale preparation",globalApi(first.id),{cookie:ccCookie,body:{...strict,runKey:"stale-team-roster",name:"Stale roster rehearsal"},status:409});
   const v1Signins=await context.models.DayOneEvent.countDocuments();
   const v2Login=await request("An enrolled Player signs straight into V2", "/c/v2-http-college-a/api/auth/login",{body:{collegeSlug:"v2-http-college-a",identifier:"g0@v2-qa.invalid",password}});
   assert.equal(v2Login.json().redirect,"/bub-v2/day1");signed.g0=cookies(v2Login.response);
@@ -90,10 +116,25 @@ try {
     assert.ok(page.text.includes("VOW")&&page.text.includes("Day 1"),`${role} V2 shell retains VOW and Day 1 identification`);
   }
   await request("Global CC V2 page renders in its selected college/cohort context", `/bub-v2/day1?collegeId=${first.id}&cohortId=alpha`, { cookie: ccCookie });
+  await request("Duplicate session labels are rejected with real authentication",globalApi(first.id),{cookie:ccCookie,body:{...preparation,runKey:"duplicate-label",name:`  ${preparation.name.toUpperCase()}  `},status:409});
+  const deletion={action:"session-delete",runId,requestId:randomUUID(),reason:"Delete this disposable session after the authenticated workflow checks."};
+  for(const role of ["mc","g0"])await request(`${role} cannot delete a session`,localApi,{cookie:signed[role],body:deletion,status:403});
+  await request("CC cannot delete a session from another college",globalApi(second.id),{cookie:ccCookie,body:deletion,status:404});
+  await request("Deletion requires a meaningful reason",globalApi(first.id),{cookie:ccCookie,body:{...deletion,reason:"short"},status:400});
+  await request("CC deletes the selected session",globalApi(first.id),{cookie:ccCookie,body:deletion});
+  await request("Deletion replay returns its original receipt",globalApi(first.id),{cookie:ccCookie,body:deletion});
+  await request("Player cannot read a deleted session by its saved URL",`${localApi}?runId=${runId}`,{cookie:signed.g0,status:404});
+  await request("CC cannot edit deleted session content",globalApi(first.id),{cookie:ccCookie,body:{action:"content-save",runId,contentVersion:1,content},status:404});
+  const remaining=(await request("Deleted session is absent from Player selection",localApi,{cookie:signed.g0})).json();
+  assert.ok(remaining.programmes.every(run=>run.id!==runId));
+  await request("A new session can reuse a deleted name",globalApi(first.id),{cookie:ccCookie,body:{...preparation,runKey:"replacement-after-delete"}});
+  // Remaining revocation tests target the replacement rather than the deleted run.
+  const replacement=(await request("MC sees the replacement session",localApi,{cookie:signed.mc})).json().programmes.find(run=>run.name===preparation.name);
+  assert.ok(replacement);
   await context.models.User.updateOne({ _id: "mc" }, { $set: { active: false } });
-  await request("Revoked MC cannot keep reading V2 data", `${localApi}?runId=${runId}`, { cookie: signed.mc, status: [401, 403] });
+  await request("Revoked MC cannot keep reading V2 data", `${localApi}?runId=${replacement.id}`, { cookie: signed.mc, status: [401, 403] });
   await context.models.Credential.updateOne({ _id: "g1" }, { $set: { mustChangePassword: true } });
-  await request("Password-setup accounts cannot bypass the V2 access boundary", `${localApi}?runId=${runId}`, { cookie: signed.g1, status: [401, 403] });
+  await request("Password-setup accounts cannot bypass the V2 access boundary", `${localApi}?runId=${replacement.id}`, { cookie: signed.g1, status: [401, 403] });
   assert.equal(await balances(), beforeBalances); assert.equal(JSON.stringify(await context.models.DayOneRecord.findById("v1-protected").lean()), v1Before);
   checks.push({ label: "V2 actions preserve existing V1 balances and Day 1 evidence", status: "PASS" });
   let navigation;
@@ -101,7 +142,7 @@ try {
     // Restore only the deliberately revoked disposable MC before the navigation check.
     await context.models.User.updateOne({ _id: "mc" }, { $set: { active: true } });
     const { rehearseV2Navigation } = await import("./check-bub-v2-navigation-browser.mjs");
-    navigation = await rehearseV2Navigation({ origin, ccCookie, signed, first, second, context, runId });
+    navigation = await rehearseV2Navigation({ origin, ccCookie, signed, first, second, context, runId:replacement.id });
   }
   const report = { passed: checks.length, checks, scope: "Local production build with TENANCY_ENABLED=true, DEMO_MODE=false, real CMS/college password logins and disposable databases. This is not hosted or human classroom UAT." };
   await writeFile(`${directory}/results.json`, JSON.stringify({ ...report, navigation }, null, 2)); console.log(JSON.stringify({ passed: checks.length, directory, navigation }));

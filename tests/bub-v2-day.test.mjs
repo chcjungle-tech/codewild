@@ -6,13 +6,15 @@ import { runWithCollege } from "../lib/college-context.js";
 import { prepareBubV2, bubV2Action, bubV2Snapshot } from "../lib/bub-v2-foundation.js";
 import { bubV2Models } from "../lib/bub-v2-models.js";
 import { blankV2Content, normaliseV2Content, v2ContentReadiness, v2Schedule } from "../lib/bub-v2-content-rules.js";
+import {V2_DEFAULT_GAMER_CODE} from "../lib/bub-v2-gamer-code.js";
+import {V2_DEFAULT_ANNOUNCEMENT} from "../lib/bub-v2-announcement.js";
 import { v2ContentFixture } from "./bub-v2-content-fixture.mjs";
 
 test("V2 content validation retains four genres and exactly 12 stable scenario slots", () => {
   const content = normaliseV2Content(v2ContentFixture());
   assert.equal(content.genres.flatMap(genre => genre.scenarios).length, 12);
   assert.deepEqual(v2ContentReadiness(content), []);
-  assert.ok(v2ContentReadiness({...blankV2Content(),discoverySource:"CUSTOM_12"}).length >= 15);
+  assert.ok(v2ContentReadiness({...blankV2Content(),discoverySource:"CUSTOM_12"}).length >= 14);
   assert.ok(v2ContentReadiness(blankV2Content()).every(issue=>!issue.includes("scenario")));
   const bad = structuredClone(content); bad.genres[0].scenarios.pop();
   assert.throws(() => normaliseV2Content(bad), /three scenario/);
@@ -76,7 +78,7 @@ test("Phase 2 V2 content approval, MC releases and attributable Player receipts"
   const cc = user("cc", "CENTRE_COMMAND"), mc = user("mc", "MISSION_COMMANDER"), other = user("other", "MISSION_COMMANDER"),
     g0 = user("g0", "GAMER"), g1 = user("g1", "GAMER"), outside = user("outside", "GAMER", "elsewhere");
   const start = Date.parse("2026-12-17T03:30:00Z"), at = minute => new Date(start + minute * 60000);
-  const preparation = key => ({ runKey: key, name: "Synthetic Phase 2", reason: "Reviewed synthetic Phase 2 preparation.",
+  const preparation = key => ({ runKey: key, name: `Synthetic Phase 2 ${key}`, reason: "Reviewed synthetic Phase 2 preparation.",
     groups: [{ id: "a", name: "Group A", members: ["g0", "g1"], commanderId: "mc" }] });
   let runId, version = 0;
   const call = (actor, action, body = {}, minute = 0) => bubV2Action(actor, action, { runId, contentVersion: version, ...body }, at(minute));
@@ -94,12 +96,27 @@ test("Phase 2 V2 content approval, MC releases and attributable Player receipts"
     runId = (await prepareBubV2(cc, preparation("day1"), at(-30))).programme.id;
     const before = await protectedV1();
 
+    await t.test("only new sessions receive the pinned default; reading old empty sessions does not backfill them",async()=>{
+      assert.equal((await view(cc)).day.draft.handbook.gamerCode,V2_DEFAULT_GAMER_CODE);
+      assert.equal((await view(cc)).day.draft.sod,V2_DEFAULT_ANNOUNCEMENT);
+      assert.equal((await view(cc)).day.contentVersion,0);
+      await db.BubV2Run.updateOne({_id:runId},{$unset:{gamerCodeDefault:1,sodDefault:1}});
+      const original=JSON.stringify(await db.BubV2Run.findById(runId).lean());
+      assert.equal((await view(cc)).day.draft.handbook.gamerCode,"");
+      assert.equal((await view(cc)).day.draft.sod,"");
+      assert.equal(JSON.stringify(await db.BubV2Run.findById(runId).lean()),original);
+      assert.equal(await db.BubV2ContentRevision.countDocuments({runId}),0);
+      await db.BubV2Run.updateOne({_id:runId},{$set:{gamerCodeDefault:V2_DEFAULT_GAMER_CODE,sodDefault:V2_DEFAULT_ANNOUNCEMENT}});
+    });
+
     await t.test("drafts persist incomplete content, remain CC-only and reject stale saves", async () => {
       assert.equal((await view(g0)).day.state, "UNCONFIGURED");
       await assert.rejects(call(mc, "content-save", { content: v2ContentFixture() }), e => e.status === 403);
       await assert.rejects(call(outside, "check-in"), e => e.status === 404);
       await assert.rejects(call(other, "day-open"), e => e.status === 404);
-      await call(cc, "content-save", { content: blankV2Content() }); version = 1;
+      await call(cc, "content-save", { content: blankV2Content({gamerCode:"",sod:""}) }); version = 1;
+      assert.equal((await view(cc)).day.draft.handbook.gamerCode,"");
+      assert.equal((await view(cc)).day.draft.sod,"");
       assert.ok((await view(cc)).day.issues.length);
       await assert.rejects(call(cc, "content-approve", { reviewed: true, reason: "Reviewing incomplete draft." }), /Set the class date/);
       assert.equal((await view(mc)).day.draft, undefined);

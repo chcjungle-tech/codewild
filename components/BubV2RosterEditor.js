@@ -1,0 +1,80 @@
+"use client";
+import {useEffect,useId,useRef,useState} from "react";
+import {ArrowLeft,ArrowRight,Check,Info,Search,Undo2,Users} from "lucide-react";
+import {moveOrSwapV2Player,v2RosterProblems,v2RosterChanges,sameV2Roster} from "@/lib/bub-v2-roster-rules.js";
+
+// The parent keeps the previous screen mounted while this workspace is open.
+export default function BubV2RosterEditor({initial,onLoad,onSave,onClose,busy=false}){
+  const [view,setView]=useState(null),[groups,setGroups]=useState([]),[groupId,setGroupId]=useState(""),[query,setQuery]=useState(""),[mobileTeam,setMobileTeam]=useState(false),[panel,setPanel]=useState(null),[targetId,setTargetId]=useState(""),[swapId,setSwapId]=useState(""),[mcId,setMcId]=useState(""),[review,setReview]=useState(false),[history,setHistory]=useState([]),[reason,setReason]=useState(""),[message,setMessage]=useState(""),[error,setError]=useState(""),[loading,setLoading]=useState(true),[help,setHelp]=useState(false),[confirm,setConfirm]=useState(null);
+  const pending=useRef(false),intent=useRef(null),generation=useRef(0),heading=useRef(null),panelHeading=useRef(null),origin=useRef(null),leaving=useRef(false),nextHref=useRef(null),helpId=useId();
+  const group=groups.find(row=>row.id===groupId),target=groups.find(row=>row.id===targetId);
+  const personName=id=>view?.learners.find(person=>person.id===id)?.name||"Player";
+  const mcName=id=>view?.commanders.find(person=>person.id===id)?.name||"Not assigned";
+  const changed=!!view&&!sameV2Roster(groups,view.groups),dirty=changed||Boolean(panel),blocked=busy||loading||view?.canEdit===false;
+  const problems=view?v2RosterProblems(groups,view.learners,view.commanders):[],changes=view?v2RosterChanges(view.groups,groups):[];
+  const groupName=id=>groups.find(row=>row.id===id)?.name||"Team";
+  async function load(){
+    const token=++generation.current;setLoading(true);setError("");
+    try{const result=onLoad?await onLoad():initial;if(token!==generation.current)return;setView(result);setGroups(structuredClone(result.groups));setGroupId(result.groups[0]?.id||"");setHistory([]);setReason("");setPanel(null);setReview(false);setMessage("");setQuery("");setMobileTeam(false);intent.current=null;}
+    catch(failure){if(token===generation.current)setError(failure.message);}finally{if(token===generation.current)setLoading(false);}
+  }
+  useEffect(()=>{load();heading.current?.focus({preventScroll:true});return()=>{generation.current++;};},[]);
+  useEffect(()=>{if(panel)panelHeading.current?.focus({preventScroll:true});else if(review||confirm)heading.current?.focus({preventScroll:true});},[panel?.kind,review,confirm]);
+  useEffect(()=>{
+    if(!dirty)return;
+    const warn=event=>{if(leaving.current)return;event.preventDefault();event.returnValue="";};
+    const navigate=event=>{const link=event.target.closest?.("a[href]");if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||link.target==="_blank"||link.hasAttribute("download")||link.href===location.href||link.getAttribute("href").startsWith("#"))return;event.preventDefault();event.stopPropagation();nextHref.current=link.href;setConfirm("navigate");};
+    window.addEventListener("beforeunload",warn);document.addEventListener("click",navigate,true);
+    return()=>{window.removeEventListener("beforeunload",warn);document.removeEventListener("click",navigate,true);};
+  },[dirty]);
+  function requestClose(){if(busy||pending.current)return;if(dirty)setConfirm("exit");else onClose();}
+  function cancelPanel(){setPanel(null);setTargetId("");setSwapId("");setTimeout(()=>origin.current?.focus({preventScroll:true}),0);}
+  function edit(next,text){if(sameV2Roster(next,groups))return;setHistory(old=>[...old,groups]);setGroups(next);setMessage(text);setPanel(null);setTargetId("");setSwapId("");setReview(false);setMobileTeam(true);setTimeout(()=>heading.current?.focus({preventScroll:true}),0);}
+  function openPanel(next,event){origin.current=event.currentTarget;setPanel(next);setTargetId("");setSwapId("");setMcId(group.commanderId);}
+  function undo(){if(!history.length||blocked||panel)return;setGroups(history.at(-1));setHistory(old=>old.slice(0,-1));setMessage("Last change undone.");}
+  async function save(event){
+    event.preventDefault();if(blocked||pending.current||!changed||problems.length||reason.trim().length<10)return;
+    const body={groups,reason,revision:view.revision},signature=JSON.stringify(body);
+    if(intent.current?.signature!==signature)intent.current={signature,id:globalThis.crypto.randomUUID()};
+    pending.current=true;setLoading(true);setError("");
+    try{const result=await onSave({...body,requestId:intent.current.id});if(result)onClose();else setError("Changes were not saved. Your draft is retained; try again or reload the saved roster.");}
+    catch(failure){setError(failure.message);}finally{pending.current=false;setLoading(false);}
+  }
+  const filtered=groups.filter(row=>`${row.name} ${row.members.map(personName).join(" ")} ${mcName(row.commanderId)}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const canMove=target&&group?.members.length>1&&target.members.length<5;
+  return <section className="bubv2-roster-editor" aria-labelledby={`${helpId}-heading`} aria-busy={busy||loading}>
+    <header className="bubv2-team-header"><div><button type="button" className="btn bubv2-team-back" disabled={busy||pending.current} onClick={requestClose}><ArrowLeft size={16}/>{onLoad?"Back to session":"Back to preparation"}</button><span className="eyebrow">VOW 2.0 / TEAM SETUP</span><h2 ref={heading} id={`${helpId}-heading`} tabIndex={-1}>{confirm?"Keep your unsaved changes?":review?"Review team changes":"Manage teams and MCs"}</h2></div><button type="button" className="bubv2-info-button" aria-expanded={help} aria-controls={helpId} onClick={()=>setHelp(!help)}><Info size={16}/><span>How team changes work</span></button></header>
+    {help&&<aside className="bubv2-team-help" id={helpId}><strong>Changes apply to this V2 session</strong><p>College teams and V1 stay unchanged. Each team needs 1–5 players and an eligible MC. One MC can guide multiple teams.</p><p>Saved work, running timers, main-game approval and unlocked activities stay with each player. Energy and group balances stay unchanged. Past question stakes, awards and corrections use the original charged team; future entries use the player's new team.</p><p>{view?.explanation}</p><button type="button" className="btn" onClick={()=>setHelp(false)}>Close guidance</button></aside>}
+    {loading&&<p role="status">{pending.current?"Saving team changes…":"Loading the current session roster…"}</p>}
+    {error&&<div className="bubv2-roster-error" role="alert"><p>{error}</p>{onLoad&&<button type="button" className="btn" disabled={busy||loading} onClick={()=>dirty?setConfirm("reload"):load()}>Reload saved roster</button>}</div>}
+    {view&&<>
+      <p className="bubv2-roster-impact" role="note">{view.canEdit===false?"Team setup is read-only · Open guidance for details":view.opened?"Session open · Player progress is preserved":"Session preparation · Changes stay in this V2 session"}</p>
+      {confirm?<div className="bubv2-team-exit"><h3>{confirm==="reload"?"Reload the saved team setup?":"You have unsaved team changes"}</h3><p>{confirm==="reload"?"Reloading discards your current team changes and loads the latest saved roster.":"Keep editing to retain your draft, or discard these changes and return."}</p><div className="bubv2-actions"><button type="button" className="btn primary" onClick={()=>setConfirm(null)}>Keep editing</button><button type="button" className="btn" onClick={()=>{const next=confirm;setConfirm(null);if(next==="reload")load();else if(next==="navigate"){leaving.current=true;window.location.assign(nextHref.current);}else onClose();}}>{confirm==="reload"?"Discard and reload":"Discard and return"}</button></div></div>
+      :review?<div className="bubv2-roster-review"><button type="button" className="btn bubv2-team-back" disabled={busy||loading} onClick={()=>setReview(false)}><ArrowLeft size={16}/>Back to editing</button>
+        <p>{changes.length} {changes.length===1?"change":"changes"} to review. Nothing is saved until you confirm below.</p>
+        <div className="bubv2-team-diff" role="table" aria-label="Team changes before and after"><div className="bubv2-team-diff-head" role="row"><span role="columnheader">Change</span><span role="columnheader">From</span><span role="columnheader">To</span></div>{changes.map(change=><div role="row" key={change.id}><strong role="cell">{change.kind==="PLAYER"?personName(change.userId):`${groupName(change.groupId)} · MC`}</strong><span role="cell"><small>From</small>{change.kind==="PLAYER"?groupName(change.fromGroupId):mcName(change.fromCommanderId)}</span><span role="cell"><small>To</small>{change.kind==="PLAYER"?groupName(change.toGroupId):mcName(change.toCommanderId)}</span></div>)}</div>
+        <form id={`${helpId}-save`} onSubmit={save}><label>Reason for these changes (at least 10 characters)<textarea aria-label="Roster change note" minLength={10} maxLength={2000} disabled={blocked} value={reason} onChange={event=>setReason(event.target.value)} required/></label></form>
+      </div>
+      :<div className="bubv2-team-shell" data-mobile-view={panel?"panel":mobileTeam?"team":"list"}>
+        <aside className="bubv2-team-sidebar" aria-label="Session teams"><label><span>Find a team or player</span><div className="bubv2-team-search"><Search size={16}/><input type="search" aria-label="Find team or player" value={query} onChange={event=>setQuery(event.target.value)}/></div></label><p>{groups.length} teams · {view.learners.length} players</p><nav aria-label="Choose roster group">{filtered.map(row=><button type="button" key={row.id} disabled={busy||loading||Boolean(panel)} aria-label={`${row.name} (${row.members.length}/5)`} aria-pressed={groupId===row.id} onClick={()=>{setGroupId(row.id);setPanel(null);setMobileTeam(true);setTimeout(()=>heading.current?.focus({preventScroll:true}),0);}}><span><strong>{row.name}</strong><small>{mcName(row.commanderId)}</small></span><span>{row.members.length}/5<ArrowRight size={15}/></span></button>)}</nav>{!filtered.length&&<div><p>No matching team or player.</p><button type="button" className="btn" onClick={()=>setQuery("")}>Clear search</button></div>}</aside>
+        <div className="bubv2-team-main" data-panel={Boolean(panel)}>
+          {group&&<section className="bubv2-team-detail" aria-label={`Team ${group.name}`}><button type="button" className="btn bubv2-team-mobile-back" onClick={()=>setMobileTeam(false)}><ArrowLeft size={16}/>Back to teams</button><div className="bubv2-team-title"><h3>{group.name}</h3><span><Users size={16}/>{group.members.length}/5 players</span></div>
+            <div className="bubv2-team-mc"><div><small>ASSIGNED MC</small><strong>{mcName(group.commanderId)}</strong></div><button type="button" className="btn" disabled={blocked} onClick={event=>openPanel({kind:"mc"},event)}>Change MC</button></div>
+            <h4>Players</h4><ul className="bubv2-roster-edit-members">{group.members.map(id=><li key={id}><span>{personName(id)}</span><button type="button" className="btn" disabled={blocked||groups.length<2} aria-label={`Move or swap ${personName(id)}`} onClick={event=>openPanel({kind:"move",userId:id},event)}>Move<ArrowRight size={15}/></button></li>)}</ul>
+          </section>}
+          {panel&&<section className="bubv2-team-panel" aria-labelledby={`${helpId}-panel`}><button type="button" className="btn bubv2-team-back" onClick={cancelPanel}><ArrowLeft size={16}/>Back to team</button><h3 ref={panelHeading} id={`${helpId}-panel`} tabIndex={-1}>{panel.kind==="mc"?`Change MC for ${group.name}`:`Move ${personName(panel.userId)}`}</h3>
+            {panel.kind==="mc"?<><p>Current MC: {mcName(group.commanderId)}. Choose an eligible MC for this team.</p><div className="bubv2-team-candidates">{view.commanders.map(person=><button type="button" className="btn" disabled={blocked} key={person.id} aria-label={`Assign ${person.name}`} aria-pressed={mcId===person.id} onClick={()=>setMcId(person.id)}><span><strong>{person.name}</strong><small>{groups.filter(row=>row.commanderId===person.id).length} teams assigned</small></span>{mcId===person.id&&<Check size={17}/>}</button>)}</div>{!view.commanders.length&&<p role="status">No eligible MCs are available. Ask CC to check account access.</p>}<button type="button" className="btn primary" disabled={blocked||!mcId||mcId===group.commanderId} onClick={()=>edit(groups.map(row=>row.id===group.id?{...row,commanderId:mcId}:row),`${group.name}: MC changed to ${mcName(mcId)} in this draft.`)}>Apply MC change</button></>
+            :<><p>From {group.name}. {target?"Review the selected destination below.":"Choose a destination team."}</p>{target?<div className="bubv2-team-destination"><span><small>DESTINATION</small><strong>{target.name} · {target.members.length}/5 players</strong></span><button type="button" className="btn" onClick={()=>{setTargetId("");setSwapId("");}}>Change destination</button></div>:<div className="bubv2-team-candidates">{groups.filter(row=>row.id!==group.id).map(row=><button type="button" className="btn" disabled={blocked} key={row.id} aria-label={`To ${row.name} (${row.members.length}/5)`} aria-pressed={targetId===row.id} onClick={()=>{setTargetId(row.id);setSwapId("");}}><strong>{row.name}</strong><span>{row.members.length}/5 · {row.members.length===5?"Full":"Space available"}</span></button>)}</div>}
+              {target&&<>{!canMove&&<><p>{target.members.length===5?"This team is full. Choose a player to swap.":"The source team must keep at least one player. Choose a swap instead."}</p><div className="bubv2-team-candidates">{target.members.map(id=><button type="button" className="btn" key={id} disabled={blocked} aria-pressed={swapId===id} onClick={()=>setSwapId(id)}>Swap with {personName(id)}</button>)}</div></>}
+                {(canMove||swapId)&&<div className="bubv2-team-preview"><strong>Proposed change</strong><p>{personName(panel.userId)}: {group.name} → {target.name}</p>{swapId&&<p>{personName(swapId)}: {target.name} → {group.name}</p>}</div>}
+                <button type="button" className="btn primary" disabled={blocked||(!canMove&&!swapId)} onClick={()=>edit(moveOrSwapV2Player(groups,panel.userId,targetId,canMove?null:swapId),canMove?`${personName(panel.userId)} moved to ${target.name} in this draft.`:`${personName(panel.userId)} and ${personName(swapId)} swapped teams in this draft.`)}>{canMove?"Apply move":"Apply swap"}</button></>}
+            </>}
+          </section>}
+        </div>
+      </div>}
+      {message&&!confirm&&<p className="bubv2-team-message" role="status">{message}</p>}
+      {!!problems.length&&!confirm&&<ul className="bubv2-roster-error" role="alert">{problems.map(problem=><li key={problem}>{problem}</li>)}</ul>}
+      {!confirm&&<footer className="bubv2-team-footer"><div><strong>{changes.length?`${changes.length} unsaved ${changes.length===1?"change":"changes"}`:"No unsaved changes"}</strong><small>{panel?"Apply or cancel this edit before reviewing.":view.canEdit===false?"Open guidance for read-only details.":"Changes take effect only after you save."}</small></div><div className="bubv2-team-footer-actions">{view.canEdit!==false&&<><button type="button" className="btn" disabled={blocked||!history.length||Boolean(panel)} onClick={undo}><Undo2 size={16}/>Undo</button><button type="button" className="btn" disabled={busy||loading} onClick={requestClose}>Discard changes</button>{review?<button type="submit" form={`${helpId}-save`} className="btn primary" disabled={blocked||!changed||!!problems.length||reason.trim().length<10}>{loading?"Saving…":onLoad?"Save session changes":"Apply to session draft"}</button>:<button type="button" className="btn primary" disabled={blocked||!changed||!!problems.length||Boolean(panel)} onClick={()=>setReview(true)}>Review changes<ArrowRight size={16}/></button>}</>}</div></footer>}
+    </>}
+  </section>;
+}

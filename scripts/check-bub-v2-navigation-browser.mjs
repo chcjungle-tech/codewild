@@ -25,15 +25,15 @@ export async function rehearseV2Navigation({ origin, ccCookie, signed, first, se
     await new Promise(resolve=>setTimeout(resolve,100));
   }
   async function ccRequirements(page){
-    const value=label=>page.evaluate(`document.querySelector('[aria-label="${label}"]').value`);
-    const fill=async(label,next)=>{await page.evaluate(`{const e=document.querySelector('[aria-label="${label}"]');Object.getOwnPropertyDescriptor(e.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,'value').set.call(e,${JSON.stringify(next)});e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}`);await new Promise(r=>setTimeout(r,60));};
-    await press(page,'Handbook and SOD');
-    const typedBefore=await value('Permanent Gamer Code');
-    await page.evaluate("{const e=document.querySelector('[aria-label=\"Permanent Gamer Code\"]');e.focus();e.setSelectionRange(e.value.length,e.value.length)}");
+    const value=label=>page.evaluate(`document.querySelector('${label==="Gamer Code of Conduct"?"textarea":""}[aria-label="${label}"]').value`);
+    const fill=async(label,next)=>{await page.evaluate(`{const e=document.querySelector('${label==="Gamer Code of Conduct"?"textarea":""}[aria-label="${label}"]');Object.getOwnPropertyDescriptor(e.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype,'value').set.call(e,${JSON.stringify(next)});e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}`);await new Promise(r=>setTimeout(r,60));};
+    await press(page,'Handbook and SOD');await press(page,'Edit rules');
+    const typedBefore=await value('Gamer Code of Conduct');
+    await page.evaluate("{const e=document.querySelector('textarea[aria-label=\"Gamer Code of Conduct\"]');e.focus();e.setSelectionRange(e.value.length,e.value.length)}");
     await page.command('Input.insertText',{text:' Native typing probe.'});
     await new Promise(r=>setTimeout(r,100));
-    check('CC can type normal text without the value being reset',await value('Permanent Gamer Code')===typedBefore+' Native typing probe.');
-    await fill('Permanent Gamer Code',typedBefore);await press(page,'Class schedule');
+    check('CC can type normal text without the value being reset',await value('Gamer Code of Conduct')===typedBefore+' Native typing probe.');
+    await fill('Gamer Code of Conduct',typedBefore);await press(page,'Class schedule');
     const original={date:await value('Class date'),startTime:await value('Class start time')};
     for(const label of ['Class date','Class start time']){
       const before=await value(label);await page.evaluate(`document.querySelector('[aria-label="${label}"]').focus()`);
@@ -49,16 +49,16 @@ export async function rehearseV2Navigation({ origin, ccCookie, signed, first, se
     await fill('Class date',original.date);await fill('Class start time',original.startTime);
     await press(page,'Discovery questions');await press(page,'Automobiles');await press(page,'Scenario 2');
     const prompt=await value('Scenario 2 prompt');await fill('Scenario 2 prompt','');
-    await press(page,'Handbook and SOD');const code=await value('Permanent Gamer Code');await fill('Permanent Gamer Code','');
+    await press(page,'Handbook and SOD');const code=await value('Gamer Code of Conduct');await fill('Gamer Code of Conduct','');
     await press(page,'View missing requirements');
     check('Required content is grouped into actionable sections',await page.evaluate("!!document.querySelector('[aria-label=\"Missing content sections\"]')&&document.querySelectorAll('.bubv2-requirement-cards article').length===1"));
     await press(page,'Automobiles (1)');await page.screenshot(resolve(directory,'cc-actionable-requirements.png'));
     for(const width of [390,320]){await page.command('Emulation.setDeviceMetricsOverride',{width,height:900,mobile:true,deviceScaleFactor:1});check('Actionable requirements fit '+width+'px',await page.evaluate('document.documentElement.scrollWidth<=innerWidth'));await page.screenshot(resolve(directory,'cc-requirements-'+width+'.png'));}
     await page.command('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,mobile:false,deviceScaleFactor:1});await press(page,'Edit scenario 2');
     check('Scenario fix closes the dialog and focuses the exact missing prompt',await page.evaluate("!document.querySelector('[role=dialog]')&&document.activeElement.getAttribute('aria-label')==='Scenario 2 prompt'"));
-    await fill('Scenario 2 prompt',prompt);await press(page,'View missing requirements');await press(page,'Edit Permanent Gamer Code');
-    check('Handbook fix opens and focuses the right editor',await page.evaluate("document.activeElement.getAttribute('aria-label')==='Permanent Gamer Code'"));
-    await fill('Permanent Gamer Code',code);
+    await fill('Scenario 2 prompt',prompt);await press(page,'View missing requirements');await press(page,'Edit Gamer Code of Conduct');
+    check('Handbook fix opens and focuses the right editor',await page.evaluate("document.activeElement.getAttribute('aria-label')==='Gamer Code of Conduct'"));
+    await fill('Gamer Code of Conduct',code);
     check('Checklist progress updates before save',await page.evaluate("!document.querySelector('.bubv2-day-panel .bubv2-readiness-summary')"));
   }
   async function staffChecks(page,role) {

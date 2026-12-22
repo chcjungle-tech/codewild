@@ -147,7 +147,7 @@ test("Version 2 preparation, account isolation, permissions and API boundary", {
 
     await t.test("second V2 run does not reset or duplicate first-run balances", async () => {
       const before = await db.BubV2Account.find({ runId }).sort({ _id: 1 }).lean();
-      const next = await prepareBubV2(cc, preparation("another-run"));
+      const next = await prepareBubV2(cc, {...preparation("another-run"),name:"Version 2 Day 1 second fixture"});
       assert.notEqual(next.programme.id, runId);
       assert.deepEqual(await db.BubV2Account.find({ runId }).sort({ _id: 1 }).lean(), before);
       assert.equal((await bubV2Snapshot(g0)).defaultProgrammeVersion, 2);
