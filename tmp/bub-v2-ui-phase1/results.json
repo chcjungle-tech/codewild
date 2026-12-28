@@ -1,5 +1,5 @@
 {
-  "passed": 139,
+  "passed": 140,
   "checks": [
     {
       "name": "Global CC retains the existing CMS frame and visible college/cohort controls",
@@ -506,7 +506,7 @@
       "status": "PASS"
     },
     {
-      "name": "Player default dashboard enters V2 Day 1",
+      "name": "Player college-scoped link opens V2 Day 1",
       "status": "PASS"
     },
     {
@@ -518,7 +518,7 @@
       "status": "PASS"
     },
     {
-      "name": "Player enters the Day 1 scene without a session picker or week-map detour",
+      "name": "Player opens the expedition with Week and Day navigation",
       "status": "PASS"
     },
     {
@@ -530,15 +530,19 @@
       "status": "PASS"
     },
     {
-      "name": "Player game fits 768px",
+      "name": "Player game fits 1024px",
       "status": "PASS"
     },
     {
-      "name": "Player game fits 390px",
+      "name": "Player PC-only size message fits 768px",
       "status": "PASS"
     },
     {
-      "name": "Player game fits 320px",
+      "name": "Player PC-only size message fits 390px",
+      "status": "PASS"
+    },
+    {
+      "name": "Player PC-only size message fits 320px",
       "status": "PASS"
     },
     {

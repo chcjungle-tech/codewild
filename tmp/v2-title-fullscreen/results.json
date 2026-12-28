@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "image": "linear-gradient(rgba(3, 23, 14, 0.85) 0%, rgba(3, 23, 14, 0.15) 26%, rgba(3, 23, 14, 0.4) 100%), url(\"http://127.0.0.1:3000/images/vow-v2/deep-forest-title-v3.webp\")",
+      "edge": true,
+      "world": true,
+      "frame": "0px",
+      "play": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "image": "linear-gradient(rgba(3, 23, 14, 0.85) 0%, rgba(3, 23, 14, 0.15) 26%, rgba(3, 23, 14, 0.4) 100%), url(\"http://127.0.0.1:3000/images/vow-v2/deep-forest-title-v3.webp\")",
+      "edge": true,
+      "world": true,
+      "frame": "0px",
+      "play": true,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "image": "linear-gradient(rgba(3, 23, 14, 0.85) 0%, rgba(3, 23, 14, 0.15) 26%, rgba(3, 23, 14, 0.4) 100%), url(\"http://127.0.0.1:3000/images/vow-v2/deep-forest-title-v3.webp\")",
+      "edge": true,
+      "world": true,
+      "frame": "0px",
+      "play": true,
+      "overflow": false
+    }
+  ],
+  "scope": "Actual component static markup with current development styles; layout/image check only, no hydrated workflow or production build rerun."
+}

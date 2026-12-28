@@ -1,0 +1,630 @@
+{
+  "user": {
+    "_id": "usr_g01",
+    "name": "Aarav Patel",
+    "role": "GAMER"
+  },
+  "run": {
+    "_id": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+    "name": "VOW Day 1",
+    "state": "PREPARED"
+  },
+  "records": {
+    "cwBubV2OperatorPlayerReset": [
+      {
+        "_id": "bf503dc3-590f-464a-95ce-ac1c8f8af3d0",
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "cohortId": "alpha",
+        "userId": "usr_g01",
+        "actorId": "operator:user-request",
+        "at": "2026-12-24T10:45:22.599Z",
+        "reason": "Reset Aarav Patel induction and unclaimed genre offers for unit testing; preserve accounts, ledger, enrolment, releases and other players.",
+        "deleted": {
+          "cwBubV2LearnerDay": 1,
+          "cwBubV2DayEvent": 5,
+          "cwBubV2DiscoveryEvent": 1
+        },
+        "backup": "D:\\Projects\\Jungle\\.data\\operations\\college-for-test-aarav-reset\\bf503dc3-590f-464a-95ce-ac1c8f8af3d0"
+      }
+    ],
+    "cwBubV2DiscoveryAttempt": [
+      {
+        "_id": "5b4a5b660a5722ada92b21d0c4c6ce08c17852e03b48b828d404d8c35917d72d",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "contentVersion": 2,
+        "policy": "bub-v2-day1-baseline-90m-v1",
+        "genreId": "room-design",
+        "choiceVersion": 2,
+        "changesUsed": 0,
+        "bankVersion": "2026-11-12-v1",
+        "draftVersion": 2,
+        "draft": {
+          "conversationUrl": "https://chatgpt.com/share/6b2d00b6-16e8-83ec-a527-95d260b91b2e",
+          "findings": "I have examined the prompt and learnt about arranging my hostel corner in an aesthetic way to impress my roommates and make myself cozier too"
+        },
+        "reviewVersion": 0,
+        "questionChosenAt": "2026-12-24T11:19:55.768Z",
+        "scenario": {
+          "id": "room-design-1",
+          "title": "Fix my hostel corner",
+          "prompt": "Two students share a small hostel room. One studies late; the other sleeps early. You cannot drill walls or replace furniture. Compare three ways to rearrange the space. Choose one and explain how both students benefit."
+        },
+        "freshChatDeclaredAt": "2026-12-24T11:20:15.999Z",
+        "missionAckAt": "2026-12-24T11:20:15.999Z",
+        "deadline": "2026-12-24T12:50:24.745Z",
+        "startedAt": "2026-12-24T11:20:24.745Z",
+        "submissionHash": "d82dd532a7b8cc0d69adb7dab054f374fc864b7e74bbd5e35f609c7973f553e7",
+        "submissionId": "ec8fd3e4cdcd0afceac19fd0a56459d09b5205bcee8ecc1c5085e6e5ba55968f",
+        "submittedAt": "2026-12-24T11:29:16.642Z"
+      }
+    ],
+    "cwBubV2DayEvent": [
+      {
+        "_id": "e2d41d4a847fa61bac40d8c61021ab4a01e1a9772dfa2cce4ba2f1013695cff7",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "eventKey": "check-in:usr_g01",
+        "action": "check-in",
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "contentVersion": 2,
+        "at": "2026-12-24T10:45:50.886Z"
+      },
+      {
+        "_id": "065ede4816a0f2737216001a14f351cbe302066ed749b990cbf34143ee3f16fa",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "eventKey": "handbook-ack:usr_g01",
+        "action": "handbook-ack",
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "contentVersion": 2,
+        "at": "2026-12-24T10:57:41.487Z"
+      },
+      {
+        "_id": "6d9abc2beb948f69154a07b303f809248e33681f62c961a9e46a25b727149ce9",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "eventKey": "handbook-view:usr_g01",
+        "action": "handbook-view",
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "contentVersion": 2,
+        "at": "2026-12-24T10:46:06.509Z"
+      },
+      {
+        "_id": "4061e21c3cebd93443d0b6088922933ea7e641cc3405f1fdada31aa4a4c4aec5",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "eventKey": "sod-ack:usr_g01",
+        "action": "sod-ack",
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "contentVersion": 2,
+        "at": "2026-12-24T11:17:31.805Z"
+      },
+      {
+        "_id": "ef0dc8ac5b94904ae31161c83fd52f1ad8a8be11348685af50f09b2b0f442d28",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "eventKey": "sod-view:usr_g01",
+        "action": "sod-view",
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "contentVersion": 2,
+        "at": "2026-12-24T11:17:18.448Z"
+      }
+    ],
+    "cwBubV2DiscoveryRevision": [
+      {
+        "_id": "86816042b97d60948a02d46c078dd23cfd70c4f2750f5c0c6757ef93ef95ddca",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "contentVersion": 2,
+        "revision": 1,
+        "kind": "DRAFT",
+        "data": {
+          "conversationUrl": "https://chatgpt.com/share/6b2d00b6-16e8-83ec-a527-95d260b91b2e",
+          "findings": "I have examined the prompt and learnt about arranging my hostel corner in an aesthetic way to impress my roommates and make myself cozier too"
+        },
+        "payloadHash": "d82dd532a7b8cc0d69adb7dab054f374fc864b7e74bbd5e35f609c7973f553e7",
+        "at": "2026-12-24T11:26:55.382Z"
+      },
+      {
+        "_id": "ec8fd3e4cdcd0afceac19fd0a56459d09b5205bcee8ecc1c5085e6e5ba55968f",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "contentVersion": 2,
+        "revision": 2,
+        "kind": "SUBMISSION",
+        "data": {
+          "conversationUrl": "https://chatgpt.com/share/6b2d00b6-16e8-83ec-a527-95d260b91b2e",
+          "findings": "I have examined the prompt and learnt about arranging my hostel corner in an aesthetic way to impress my roommates and make myself cozier too"
+        },
+        "payloadHash": "d82dd532a7b8cc0d69adb7dab054f374fc864b7e74bbd5e35f609c7973f553e7",
+        "at": "2026-12-24T11:29:16.642Z"
+      }
+    ],
+    "cwBubV2ForestResponse": [
+      {
+        "_id": "23c21e917ddb06f07d9255070d73ca92cb99aa107efecb0e200c57c53473363b",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "activity": "CACHE",
+        "draftVersion": 1,
+        "draft": "Cache is the temporary memory which is stored in the device used specifically in secondary memory storage",
+        "draftKind": "ORIGINAL",
+        "originalId": "4bc36349f3d4cc39053d947801c6963aca93fd4961b519f40a8801dccf1e8c99",
+        "originalText": "Cache is the temporary memory which is stored in the device used specifically in secondary memory storage",
+        "originalAt": "2026-12-24T13:05:33.254Z"
+      },
+      {
+        "_id": "cc4f9167afb75a5e7944958a582d372181126485066d37602bbdbc59b643920a",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "activity": "NETWORK",
+        "draftVersion": 2,
+        "draft": "Network is a open area where it is filled with websites, webpages and information which is accessed by internet",
+        "draftKind": "ORIGINAL",
+        "originalAt": "2026-12-24T13:00:06.183Z",
+        "originalId": "bf566c6a3ea88f3cfbe8bd5e8949c676e68c3dbc56c37006f8fc41269a3ba26f",
+        "originalText": "Network is a open area where it is filled with websites, webpages and information which is accessed by internet"
+      }
+    ],
+    "cwBubV2Account": [
+      {
+        "_id": "4f5ac2d5ca4970b76bf2abc0976f69a0bd6a1e291feff0f13933fbd5003d1d28",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "asset": "ENERGY",
+        "subjectType": "LEARNER",
+        "subjectId": "usr_g01",
+        "policy": "bub-v2-week1-energy-fixed5-v1",
+        "balance": 5,
+        "correctionDebt": 0,
+        "createdAt": "2026-12-24T04:43:18.923Z"
+      }
+    ],
+    "cwBubV2ForestEvent": [
+      {
+        "_id": "ba7e347b47ad158be28b7c3714c7fe5d2260371df9404dff4a9473aa45ac8e36",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "contentVersion": 2,
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "requestId": "03d02acc-e9e2-431d-9913-68836bdaad4b",
+        "action": "forest-discover",
+        "payloadHash": "67dc31610fde5ca648ce071f1a2f4cb194b1e835f9cce35f41fc90c2c27f8f70",
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T12:55:55.548Z",
+          "packVersion": 1,
+          "rewardStatus": "NOT_CONFIGURED"
+        },
+        "at": "2026-12-24T12:55:55.548Z"
+      },
+      {
+        "_id": "bf566c6a3ea88f3cfbe8bd5e8949c676e68c3dbc56c37006f8fc41269a3ba26f",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "contentVersion": 2,
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "requestId": "344a88a7-7253-473b-b45e-4eec604267af",
+        "action": "forest-submit",
+        "payloadHash": "6ae26dc759cd30831f336a6b348143548da7b503f819536d2af87931c2d7faa6",
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T13:00:06.183Z",
+          "packVersion": 1,
+          "draftVersion": 2,
+          "evidenceId": "bf566c6a3ea88f3cfbe8bd5e8949c676e68c3dbc56c37006f8fc41269a3ba26f"
+        },
+        "at": "2026-12-24T13:00:06.183Z"
+      },
+      {
+        "_id": "b7bd6c95eec92bf417075e94880b4dd5083f271256a19fc619cd5b473bb2e98f",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "contentVersion": 2,
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "requestId": "86e067f6-75e3-45ee-afe9-f7ed7ace8731",
+        "action": "forest-discover",
+        "payloadHash": "e8b14cdbbac592fad4f99e4e96b99159a5e9e3a907ec75fdc4d805c985ed2a3d",
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T13:04:21.979Z",
+          "packVersion": 1,
+          "rewardStatus": "NOT_CONFIGURED"
+        },
+        "at": "2026-12-24T13:04:21.979Z"
+      },
+      {
+        "_id": "4bc36349f3d4cc39053d947801c6963aca93fd4961b519f40a8801dccf1e8c99",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "contentVersion": 2,
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "requestId": "a7b2cd5c-0144-4afb-802a-ac7c49b381b5",
+        "action": "forest-submit",
+        "payloadHash": "5fef981fb18b604fdb2c8989e812db7da34a5b0f408c20b489fa963f399d26b7",
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T13:05:33.254Z",
+          "packVersion": 1,
+          "draftVersion": 1,
+          "evidenceId": "4bc36349f3d4cc39053d947801c6963aca93fd4961b519f40a8801dccf1e8c99"
+        },
+        "at": "2026-12-24T13:05:33.254Z"
+      },
+      {
+        "_id": "2ce7383b79b961751e3dacab598948e3dab790253db6c11ecbd001133bc1d7fc",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "contentVersion": 2,
+        "actorId": "usr_g01",
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "requestId": "a8ad2332-0a67-4a7c-b6f4-c36153274f07",
+        "action": "forest-save",
+        "payloadHash": "5fcc3970a5ecbf2d6b36f12ac87455cd9aa37b27bd6e9567283ae884f913366f",
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T12:59:39.971Z",
+          "packVersion": 1,
+          "draftVersion": 1
+        },
+        "at": "2026-12-24T12:59:39.971Z"
+      }
+    ],
+    "cwBubV2ForestDiscovery": [
+      {
+        "_id": "0c086a025932c55b051129c4f478785577115f6b524b063cd63c7ed7b820db8d",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "itemId": "CACHE",
+        "at": "2026-12-24T13:04:21.979Z"
+      },
+      {
+        "_id": "f68351bc619f56ccf92b3a7c1da779cf429a5b1ddf4c9476f91b0c45b043ea85",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "itemId": "NETWORK",
+        "at": "2026-12-24T12:55:55.548Z"
+      }
+    ],
+    "cwBubV2Enrollment": [
+      {
+        "_id": "1b8caa0d32ebd2a5e93ffe9734652a57e925cf0c1fe4edbaf77c684da38e55f0",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "policies": {
+          "workflow": "bub-v2-day1-240m-v1",
+          "energy": "bub-v2-week1-energy-fixed5-v1",
+          "questionCredits": "bub-v2-question-credits-v1"
+        },
+        "createdAt": "2026-12-24T04:43:18.923Z"
+      }
+    ],
+    "cwBubV2ForestEvidence": [
+      {
+        "_id": "4bc36349f3d4cc39053d947801c6963aca93fd4961b519f40a8801dccf1e8c99",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "activity": "CACHE",
+        "kind": "ORIGINAL",
+        "text": "Cache is the temporary memory which is stored in the device used specifically in secondary memory storage",
+        "actorId": "usr_g01",
+        "at": "2026-12-24T13:05:33.254Z"
+      },
+      {
+        "_id": "2ce7383b79b961751e3dacab598948e3dab790253db6c11ecbd001133bc1d7fc",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "activity": "NETWORK",
+        "kind": "DRAFT",
+        "text": "Network is a open area where it is filled with websites, webpages and information which is accessed by internet",
+        "actorId": "usr_g01",
+        "at": "2026-12-24T12:59:39.971Z"
+      },
+      {
+        "_id": "bf566c6a3ea88f3cfbe8bd5e8949c676e68c3dbc56c37006f8fc41269a3ba26f",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "packVersion": 1,
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "activity": "NETWORK",
+        "kind": "ORIGINAL",
+        "text": "Network is a open area where it is filled with websites, webpages and information which is accessed by internet",
+        "actorId": "usr_g01",
+        "at": "2026-12-24T13:00:06.183Z"
+      }
+    ],
+    "cwBubV2GenreChoices": [
+      {
+        "_id": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c:2:aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "contentVersion": 2,
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "bankVersion": "2026-11-12-v1",
+        "revision": 4,
+        "offers": [
+          {
+            "userId": "usr_g01",
+            "genreIds": [
+              "events",
+              "room-design",
+              "mysteries",
+              "social-media",
+              "food",
+              "movies",
+              "gaming"
+            ]
+          }
+        ],
+        "claims": [
+          {
+            "userId": "usr_g01",
+            "genreId": "room-design",
+            "at": "2026-12-24T11:18:13.395Z"
+          }
+        ]
+      }
+    ],
+    "cwBubV2LearnerDay": [
+      {
+        "_id": "84bf4f59c0b6f4195d22b5db8a1ecc09d2bc8cb1ed66ee568da96e163d429f38",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "groupId": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+        "contentVersion": 2,
+        "clockAt": "2026-12-24T10:45:50.886Z",
+        "handbookViewedAt": "2026-12-24T10:46:06.509Z",
+        "handbookAckAt": "2026-12-24T10:57:41.487Z",
+        "sodReleaseId": "3a55d5338f0b1778694c6e97b77756a3ea2bea7a7e48075a4a3ec33815e206c0",
+        "sodViewedAt": "2026-12-24T11:17:18.448Z",
+        "sodAckAt": "2026-12-24T11:17:31.805Z"
+      }
+    ],
+    "cwBubV2DiscoveryEvent": [
+      {
+        "_id": "00cd4c558bb30a0e39f8e731e6fb2b74c39c62ca156b804fd0c91fabce83d459",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "actorId": "usr_g01",
+        "requestId": "2c524699-f82a-4218-b8f0-c11956c734d7",
+        "action": "discovery-select",
+        "payloadHash": "5b4bb0e9299b4446271722a285a7fa3431e8e1bf20fddfd9b147769cec3b912a",
+        "details": {
+          "source": "PREDEFINED_7",
+          "bankVersion": "2026-11-12-v1",
+          "genreId": "room-design",
+          "questionId": null
+        },
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T11:18:13.395Z",
+          "contentVersion": 2,
+          "choiceVersion": 1
+        },
+        "at": "2026-12-24T11:18:13.395Z"
+      },
+      {
+        "_id": "d0d8ed06896a9bdc6f819e6675ce53527ac5dbf95eca3c82f538fa060472bce3",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "actorId": "usr_g01",
+        "requestId": "49e3215f-a1b3-4713-b570-1fde5a6cc26e",
+        "action": "discovery-save",
+        "payloadHash": "5838bcc40918bae031d5c3827f6764e640c829729c969df435542db832ca0310",
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T11:26:55.382Z",
+          "contentVersion": 2,
+          "draftVersion": 1
+        },
+        "at": "2026-12-24T11:26:55.382Z"
+      },
+      {
+        "_id": "584d4832e7fe16075d820149c74e7849fc084cd67e7d1d9dfd63259aadd22fea",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "actorId": "usr_g01",
+        "requestId": "528789eb-b046-4e0e-9a4f-f11ff0f8b07c",
+        "action": "discovery-start",
+        "payloadHash": "368379fc5efab355f859849200997a2f71d3b88fcb6839b28f9d3ed43ed14c90",
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T11:20:24.745Z",
+          "contentVersion": 2,
+          "startedAt": "2026-12-24T11:20:24.745Z",
+          "deadline": "2026-12-24T12:50:24.745Z"
+        },
+        "at": "2026-12-24T11:20:24.745Z"
+      },
+      {
+        "_id": "b0e04bcbfcde47171dfeeb761d78b838f30349285b0d2089459fd32702010444",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "actorId": "usr_g01",
+        "requestId": "74fdfaf0-c998-40a8-9123-b6c349a9dabb",
+        "action": "discovery-question",
+        "payloadHash": "f8990eb985d0274a2d179d3e8eadf0830e6c50dce5d02a51c5816eeb076b8568",
+        "details": {
+          "source": "PREDEFINED_7",
+          "bankVersion": "2026-11-12-v1",
+          "genreId": "room-design",
+          "questionId": "room-design-1"
+        },
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T11:19:55.768Z",
+          "contentVersion": 2,
+          "choiceVersion": 2
+        },
+        "at": "2026-12-24T11:19:55.768Z"
+      },
+      {
+        "_id": "fc27c0258fdb71df511745f228f2055f920e95c46223d7e45a58dd6641d4b726",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "actorId": "usr_g01",
+        "requestId": "ad3a0c0c-583d-4ac4-a54f-fcbd76103e22",
+        "action": "discovery-offers",
+        "payloadHash": "4494dce3c997c23dee27fe1c93143c6b5e460046eaf74d03a79b18f5f830f20c",
+        "details": {
+          "source": "PREDEFINED_7",
+          "bankVersion": "2026-11-12-v1"
+        },
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T11:17:43.260Z",
+          "contentVersion": 2,
+          "offerVersion": 3
+        },
+        "at": "2026-12-24T11:17:43.260Z"
+      },
+      {
+        "_id": "dced58c181bf7c74cc400192ee563641609330eaee4f7c70618ecabe6160076f",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "actorId": "usr_g01",
+        "requestId": "dff28a76-2aa5-446d-954e-48845299c800",
+        "action": "discovery-ready",
+        "payloadHash": "3e864b1bb65c89ec966c2c9a77d07423058d45aa3118597e8d90529146ace2b8",
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T11:20:15.999Z",
+          "contentVersion": 2
+        },
+        "at": "2026-12-24T11:20:15.999Z"
+      },
+      {
+        "_id": "ebe831a88225c93840450021df45ddaa0317b332b376c021d8da5634f8bf3a12",
+        "cohortId": "alpha",
+        "programmeId": "codewild-bub-v2",
+        "programmeVersion": 2,
+        "runId": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+        "userId": "usr_g01",
+        "actorId": "usr_g01",
+        "requestId": "ec59644a-9007-4753-8153-0d2b87afcab4",
+        "action": "discovery-submit",
+        "payloadHash": "1737b9b8de7e5e157046eba6f410e14757250163e466cb9314adc6d1bb289b1e",
+        "receipt": {
+          "success": true,
+          "at": "2026-12-24T11:29:16.642Z",
+          "contentVersion": 2,
+          "submissionId": "ec8fd3e4cdcd0afceac19fd0a56459d09b5205bcee8ecc1c5085e6e5ba55968f",
+          "draftVersion": 2
+        },
+        "at": "2026-12-24T11:29:16.642Z"
+      }
+    ]
+  }
+}

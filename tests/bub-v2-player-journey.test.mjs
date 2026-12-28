@@ -34,3 +34,21 @@ test("HUD selects the player's personal accounts and their own group's credit/de
 test("legacy custom selection needs no predefined question receipt",()=>{
   const data=detail();data.day.learners=[{userId:"p",contentVersion:2,clockAt:"saved",handbookAckAt:"saved",sodAckAt:"saved"}];data.discovery.discoverySource="CUSTOM_12";data.discovery.attempts=[{userId:"p",genreId:"genre-1"}];assert.equal(playerJourney(data,"p").active,4);
 });
+
+test('advance browser pairing never unlocks Daily Five before its actual quiz release',()=>{
+ const data=detail();data.testingTime={active:true};data.day.learners=[{userId:'p',contentVersion:2,clockAt:'saved',handbookAckAt:'saved',sodAckAt:'saved'}];
+ data.discovery.attempts=[{userId:'p',questionChosenAt:'saved',startedAt:'saved',submittedAt:'saved'}];
+ data.forest={timing:{canParticipate:true},content:{discussionGuide:null},releases:[{groupId:'group',stage:'FOREST'}],responses:['NETWORK','CACHE','CONNECTION'].map(activity=>({userId:'p',activity,originalId:activity}))};
+ data.daily={canRequestSession:true,mainGame:true,browserSession:{state:'APPROVED'},examples:[],quiz:null};
+ let state=playerJourney(data,'p');assert.equal(state.active,7);assert.equal(state.complete[7],true);assert.equal(state.unlocked[8],false);assert.equal(state.unlocked[9],false);
+ data.daily.quiz={releasedAt:'saved'};state=playerJourney(data,'p');assert.equal(state.unlocked[9],true);
+});
+
+test('simultaneous testing releases never move past unfinished discussion, practice or quiz',()=>{
+ const data=detail();data.testingTime={active:true};data.day.learners=[{userId:'p',contentVersion:2,clockAt:'saved',handbookAckAt:'saved',sodAckAt:'saved'}];data.discovery.attempts=[{userId:'p',questionChosenAt:'saved',startedAt:'saved',submittedAt:'saved'}];
+ data.forest={timing:{canParticipate:true},content:{discussionGuide:'Released discussion'},releases:[{groupId:'group',stage:'FOREST'}],responses:['NETWORK','CACHE','CONNECTION'].map(activity=>({userId:'p',activity,originalId:activity}))};
+ data.daily={examples:[{},{}],quiz:{releasedAt:'saved'},attempts:[]};data.completion={canEod:true,eods:[]};
+ let state=playerJourney(data,'p');assert.equal(state.active,7);assert.equal(state.activeTopic,'DISCUSSION');assert.equal(state.complete[8],false);assert.equal(state.complete[9],false);
+ data.daily.attempts=[{userId:'p',startedAt:'saved'}];assert.equal(playerJourney(data,'p').active,9);
+ data.daily.attempts[0].submittedAt='saved';assert.equal(playerJourney(data,'p').active,10);
+});

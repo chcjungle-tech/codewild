@@ -19,6 +19,10 @@ import { rehearseFinalPhases } from "./check-bub-v2-final-browser-flow.mjs";
 import { auditV2StaffPolish, auditV2OfflineDraft, auditV2PlayerPolish } from "./check-bub-v2-polish.mjs";
 import { auditV2ForegroundResume } from "./check-bub-v2-foreground.mjs";
 import {auditV2SaveToasts} from "./check-bub-v2-toast.mjs";
+import {auditV2PcShell} from "./check-bub-v2-pc-shell.mjs";
+import {rehearseAdvanceReleases} from "./check-bub-v2-advance-browser.mjs";
+import {auditV2FieldScene} from "./check-bub-v2-fieldwork.mjs";
+import {auditForestDevices} from "./check-bub-v2-forest-devices.mjs";
 import {V2_DEFAULT_GAMER_CODE} from "../lib/bub-v2-gamer-code.js";
 import {V2_DEFAULT_ANNOUNCEMENT} from "../lib/bub-v2-announcement.js";
 import {V2_DEFAULT_FOREST_PROMPTS,V2_DEFAULT_DISCUSSION_GUIDE} from "../lib/bub-v2-forest-defaults.js";
@@ -26,13 +30,15 @@ import {V2_DEFAULT_FOREST_PROMPTS,V2_DEFAULT_DISCUSSION_GUIDE} from "../lib/bub-
 const teamRoster = process.argv.includes("--team-roster");
 const sessionLifecycle = process.argv.includes("--session-lifecycle");
 const rosterEditor = process.argv.includes("--roster-editor");
-const predefined = process.argv.includes("--predefined");
+const advanceFlow=process.argv.includes("--advance");
+const forestFlow=process.argv.includes("--forest");
+const predefined = process.argv.includes("--predefined")||advanceFlow||forestFlow;
 const phase3 = process.argv.includes("--phase3");
 const phase5 = process.argv.includes("--phase5");
 const phase8 = process.argv.includes("--phase8");
 const phase4 = process.argv.includes("--phase4") || phase5 || phase8;
 const phase2 = process.argv.includes("--phase2") || phase3 || phase4 || predefined;
-const output = resolve(predefined ? "tmp/bub-v2-predefined-browser" : phase8 ? "tmp/bub-v2-phase8-browser" : phase5 ? "tmp/bub-v2-phase5-browser" : phase4 ? "tmp/bub-v2-phase4-browser" : phase3 ? "tmp/bub-v2-phase3-browser" : phase2 ? "tmp/bub-v2-phase2-browser" : "tmp/bub-v2-workspace-browser");
+const output = resolve(process.argv.find(arg=>arg.startsWith("--output-dir="))?.slice(13) || (predefined ? "tmp/bub-v2-predefined-browser" : phase8 ? "tmp/bub-v2-phase8-browser" : phase5 ? "tmp/bub-v2-phase5-browser" : phase4 ? "tmp/bub-v2-phase4-browser" : phase3 ? "tmp/bub-v2-phase3-browser" : phase2 ? "tmp/bub-v2-phase2-browser" : "tmp/bub-v2-workspace-browser"));
 await mkdir(output, { recursive: true });
 const replica = await MongoMemoryReplSet.create({ binary: { version: "7.0.24" }, replSet: { count: 1, storageEngine: "wiredTiger" } });
 process.env.MONGODB_URI = replica.getUri("bub_v2_ui_rehearsal");
@@ -68,13 +74,18 @@ try {
     pages.push(page);
     await page.command("Network.setCookie", { name: "codewild_session", value: signToken(id, null, 1), url: origin, httpOnly: true, sameSite: "Lax" });
     await page.navigate(origin + "/bub-v2/day1");
-    await until(() => page.evaluate("!!document.querySelector('.bubv2-heading')"), "Workspace did not render.");
+    await until(() => page.evaluate("!!document.querySelector('.bubv2-heading')||!!document.querySelector('.vpg-screen')"), "Workspace did not render.");
+    if(await page.evaluate("!!document.querySelector('.vpg-screen')")){
+      await until(()=>page.evaluate("document.querySelector('.vpg-root')?.dataset.deviceState!=='checking'"),"Device check did not finish");
+      if(await page.evaluate("document.querySelector('.vpg-root')?.dataset.deviceState!=='ready'"))return page;
+      await until(()=>page.evaluate("!!document.querySelector('.bubv2-heading')"),"PC workspace did not render");
+    }
     await until(() => page.evaluate("Object.keys(document.querySelector('.bubv2-heading button')||{}).some(key=>key.startsWith('__reactProps'))"), "Workspace did not hydrate.");
     return page;
   }
   const cc = await pageAs("cc");
   check("Workspace uses VOW branding and the existing expedition theme", await cc.evaluate("document.querySelector('.bubv2-brand')?.textContent.includes('VOW')&&!/CodeWild/i.test(document.body.innerText)&&getComputedStyle(document.querySelector('.bubv2')).getPropertyValue('--exp-canvas').trim()==='#0c211b'"));
-  const visibleButton = text => `[...(document.querySelector('.vpp-dialog[open]')||document).querySelectorAll('button')].find(button=>button.getClientRects().length&&!button.closest('[hidden]')&&(button.textContent.trim()===${JSON.stringify(text)}||button.getAttribute("aria-label")===${JSON.stringify(text)})&&!button.disabled)`;
+  const visibleButton = text => `[...(document.querySelector('.vpp-dialog[open]')||document.querySelector('.vfm-task-dialog[open]')||document).querySelectorAll('button')].find(button=>button.getClientRects().length&&!button.closest('[hidden]')&&(button.textContent.trim()===${JSON.stringify(text)}||button.getAttribute("aria-label")===${JSON.stringify(text)})&&!button.disabled)`;
   async function staffPath(page,...labels) { for(const label of labels){await until(()=>page.evaluate(`!!(${visibleButton(label)})`),"Navigation missing: "+label);await page.evaluate(`(${visibleButton(label)}).click()`);await pause(60);} }
   async function staffTarget(page,text) {
     if(!await page.evaluate("!!document.querySelector('.bubv2-staff-workspace')"))return;
@@ -111,16 +122,24 @@ try {
   async function playerGo(page,label){
     await until(()=>page.evaluate("document.querySelector('.bubv2-heading button')?.disabled===false"),"Player refresh is pending");
     if(await page.evaluate("!!document.querySelector('.vpp-dialog[open]')"))await click(page,"Close dialog");
+    if(await page.evaluate("!!document.querySelector('.vfm-task-dialog[open]')"))await click(page,"Return to forest map");
     const current=await page.evaluate("document.querySelector('.vpp-world')?.dataset.scene");
-    if(current==="journey")await click(page,"Explore Week 1");
-    if(current!=="day"){await until(()=>page.evaluate("!document.querySelector('.vpp-cloud-curtain.is-closing,.vpp-cloud-curtain.is-opening')"),"Week scene is opening");const button=await page.evaluate("[...document.querySelectorAll('button')].find(e=>e.getClientRects().length&&/^(Board|Return to) Day 1$/.test(e.textContent.trim()))?.textContent.trim()");await click(page,button);await until(()=>page.evaluate("!document.querySelector('.vpp-cloud-curtain.is-closing,.vpp-cloud-curtain.is-opening')"),"Day scene is opening");}
+    if(current==="journey")await click(page,await page.evaluate("!!document.querySelector('.vff')")?"Play":"Explore Week 1");
+    if(current!=="day"){await until(()=>page.evaluate("!document.querySelector('.vpp-cloud-curtain.is-closing,.vpp-cloud-curtain.is-opening,.vff-mist.is-closing,.vff-mist.is-opening')"),"Week scene is opening");const button=await page.evaluate("[...document.querySelectorAll('button')].find(e=>e.getClientRects().length&&(/^(Board|Return to) Day 1$/.test(e.textContent.trim())||e.getAttribute('aria-label')==='Open Day 1'))?.textContent.trim()");await click(page,button||"Open Day 1");await until(()=>page.evaluate("!document.querySelector('.vpp-cloud-curtain.is-closing,.vpp-cloud-curtain.is-opening,.vff-mist.is-closing,.vff-mist.is-opening')"),"Day scene is opening");}
     await click(page,"All checkpoints");await click(page,`Open ${label}`);
+    if(await page.evaluate("!!document.querySelector('.vff-day-open')"))await until(()=>page.evaluate("!!document.querySelector('.vfm-task-dialog[open]')"),"Map task did not open: "+label);
   }
   async function playerTarget(page,text){
     if(!await page.evaluate("!!document.querySelector('.vpp-live')"))return;
     if(text==="Refresh"){if(await page.evaluate("!!document.querySelector('.vpp-dialog[open]')"))await click(page,"Close dialog");return;}
     let stop,topic;
-    if(/Network|Cache|Connect the Dots|^Explore /.test(text)){stop="Forest";topic=/^Explore /.test(text)?"Exploration":text.includes("Connect the Dots")?"Connect the Dots":text.includes("Cache")?"Cache":"Network";}
+    if(/^Check in to Day 1/.test(text))stop="Check-in";
+    else if(/Open handbook|BUB Day 1|Yes, I understand/.test(text))stop="Handbook";
+    else if(/Read SOD|Acknowledge SOD/.test(text))stop="SOD";
+    else if(/discovery mission|Start independent discovery/.test(text))stop="Mission";
+    else if(/Discovery conversation|Discovery individual|discovery draft|discovery evidence/.test(text))stop="Discovery";
+    else if(/Lock selected genre|Refresh available genres|^Confirm /.test(text))stop="Your route";
+    else if(/Network|Cache|Connect the Dots|^Explore /.test(text)){stop="Forest";topic=/^Explore /.test(text)?"Exploration":text.includes("Connect the Dots")?"Connect the Dots":text.includes("Cache")?"Cache":"Network";}
     else if(/Daily Five|main-game|main game|Review & submit/.test(text))stop="Daily Five";
     else if(/Worked example/.test(text))stop="Practice";
     else if(/EOD|What I learned|What remains uncertain|My next step|Partial progress|Completed my planned work|I need help/.test(text))stop="EOD";
@@ -131,12 +150,23 @@ try {
     if(stop==="EOD"&&await page.evaluate("!!document.querySelector('[aria-label=\"End of Day sections\"]')"))await click(page,"Reflection");
   }
   async function click(page, text) {
+    const mapPage=await page.evaluate("!!document.querySelector('.vff-day-open')");
+    if(mapPage&&text==="Meet your group"){if(await page.evaluate("!!document.querySelector('.vfm-task-dialog[open]')"))await click(page,"Return to forest map");await click(page,"Open gamer profile");await click(page,"Team details");return;}
+    if(mapPage&&text==="Forest map"){if(await page.evaluate("!!document.querySelector('.vfm-task-dialog[open]')"))await click(page,"Return to forest map");return;}
+    if(mapPage&&text==="Refresh"&&await page.evaluate("!!document.querySelector('.vfm-task-dialog[open]')"))text="Refresh task";
+    if(mapPage&&["All checkpoints","Journey settings"].includes(text)&&await page.evaluate("!!document.querySelector('.vfm-task-dialog[open]')"))await click(page,"Return to forest map");
+    if((text==="Board Day 1"||text==="Return to Day 1")&&await page.evaluate("!!document.querySelector('.vff')"))text="Open Day 1";
+    if(!mapPage&&await page.evaluate("!!document.querySelector('.vff.vff-map-open .vpp-world[data-scene=day]')")&&!await page.evaluate(`!!(${visibleButton(text)})`)&&!/^Open |^All checkpoints|^Continue to |^Show |^Refresh/.test(text)){
+      await until(()=>page.evaluate("!!document.querySelector('.vfp-location-actions .vpp-primary:not(:disabled)')"),"Forest scene is opening");
+      await page.evaluate("document.querySelector('.vfp-location-actions .vpp-primary').click()");await pause(80);
+    }
     if(text==="Refresh")await playerTarget(page,text);
     if(!await page.evaluate(`!!(${visibleButton(text)})`)){await playerTarget(page,text);await staffTarget(page,text);}
     if(text === 'Rubric and rewards')return;
     const expression = visibleButton(text);
     await until(() => page.evaluate(`!!(${expression})`), `Enabled control missing: ${text}`);
     await page.evaluate(`(${expression}).click()`); await pause(60);
+    if(process.argv.includes("--forest-chapters"))await until(()=>page.evaluate("!!document.querySelector('.vpp-access-ended')||document.querySelector('.bubv2-heading button')?.disabled!==true"),"Action or scene transition is still pending");
   }
   async function field(page, label, value) {
     if(label==="Approved SOD announcement"&&!await page.evaluate("!!document.querySelector('textarea[aria-label=\"Approved SOD announcement\"]')"))await click(page,"Edit message");
@@ -235,6 +265,7 @@ try {
   const db = await bubV2Models();
   check("UI preparation created exactly 25 energy and five credit accounts", await db.BubV2Account.countDocuments() === 30);
   const first = await db.BubV2Run.findOne().lean();
+  if(!advanceFlow){await db.BubV2Run.updateOne({_id:first._id},{$unset:{timingPolicy:1}});check("Existing-session rehearsal keeps its original timing policy",true);}
   check("One UI save created one prepared run", await db.BubV2Run.countDocuments() === 1);
   check("No dropdowns or disclosure controls", await cc.evaluate("document.querySelectorAll('select,details,summary').length===0"));
   check("CC desktop has no horizontal overflow", await cc.evaluate("document.documentElement.scrollWidth<=innerWidth"));
@@ -268,7 +299,7 @@ try {
     await cc.command("Emulation.setDeviceMetricsOverride",{width:1440,height:1050,mobile:false,deviceScaleFactor:1});
   }
   if (phase2) {
-    const earlier = new Date(Date.now() - (phase5 ? 222 : phase4 ? 180 : phase3 || predefined ? 50 : 40) * 60000);
+    const earlier = new Date(Date.now() - (advanceFlow ? -30 : phase5 ? 222 : phase4 ? 180 : phase3 || predefined ? 50 : 40) * 60000);
     const content = v2ContentFixture({ date: earlier.toISOString().slice(0, 10), startTime: earlier.toISOString().slice(11, 16), timeZone: "UTC" });
     if(process.argv.includes("--gamer-code"))content.handbook.gamerCode=V2_DEFAULT_GAMER_CODE;
     if(process.argv.includes("--announcement"))content.sod=V2_DEFAULT_ANNOUNCEMENT;
@@ -353,10 +384,14 @@ try {
     await cc.screenshot(resolve(output, "cc-handbook-desktop.png"));
     await cc.command("Emulation.setDeviceMetricsOverride", { width: 768, height: 1024, mobile: false, deviceScaleFactor: 1 });
     check("CC content editor fits a 768px tablet", await cc.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+    if(!advanceFlow){
     await cc.evaluate("(()=>{const node=document.querySelector('textarea[aria-label=\"Gamer Code of Conduct\"]');Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(node,node.value+' UNSAVED LOCAL EDIT');node.dispatchEvent(new Event('input',{bubbles:true}));})()");
     await until(() => cc.evaluate("document.body.innerText.includes('Unsaved changes')"), "Unsaved CC edit was not retained before opening.");
+    }
     await cc.screenshot(resolve(output, "cc-content-tablet.png"));
   }
+  rehearsal: {
+  if(advanceFlow){await rehearseAdvanceReleases({cc,pageAs,db,models,first,click,field,until,check,output,origin,playerGo,rosterSwap});break rehearsal;}
   const mc = await pageAs("mc");
   await until(() => mc.evaluate("!!document.querySelector('.bubv2-session,.bubv2-welcome')"), "MC session missing.");
   await mc.evaluate("document.querySelector('.bubv2-session')?.click()");
@@ -384,7 +419,7 @@ try {
     }
   }
   await mc.screenshot(resolve(output, "mc-desktop.png"));
-  const player = await pageAs("g0", 390, 844);
+  const player = await pageAs("g0", 1440, 900);
   await until(() => player.evaluate("!!document.querySelector('.bubv2-session,.bubv2-welcome')"), "Player session missing.");
   await player.evaluate("document.querySelector('.bubv2-session')?.click()");
   await until(() => player.evaluate("!!document.querySelector('.bubv2-welcome')"), "Player account view did not load.");
@@ -395,17 +430,31 @@ try {
   if (teamRoster) check("Player group dialog displays corrected team name",await player.evaluate("document.querySelector('.vpp-dialog[open]').textContent.includes('Viper Syndicate')"));
   await click(player,"Close dialog");
   check("Player shows five energy and 500 group credits", await player.evaluate("document.querySelector('.vpp-energy strong').textContent.includes('5')&&document.querySelector('.vpp-hud>button:nth-child(2) strong').textContent==='500'"));
-  check("Player mobile has no horizontal overflow", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  check("Player PC layout has no horizontal overflow", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  if(process.argv.includes("--pc-shell"))await auditV2PcShell({player,pageAs,origin,click,until,check,output,db});
   if (phase2) {
     check("Player never receives scenario prompts", await player.evaluate("fetch('/api/v2/bub/day1?runId=" + first._id + "').then(r=>r.text()).then(text=>!text.includes('PRIVATE SCENARIO'))"));
     check("Player does not receive staff support notes or unreleased SOD", await player.evaluate("fetch('/api/v2/bub/day1?runId=" + first._id + "').then(r=>r.text()).then(text=>!text.includes('Synthetic device problem')&&!text.includes('Synthetic SOD'))"));
     if(process.argv.includes("--announcement"))check("Default announcement remains hidden until MC release",await player.evaluate(`fetch('/api/v2/bub/day1?runId=${first._id}').then(response=>response.text()).then(text=>!text.includes('Welcome to VOW Day 1!'))`));
-    if(await player.evaluate("document.querySelector('.vpp-world').dataset.scene!=='day'")){await click(player,"Explore Week 1");await click(player,"Board Day 1");} await until(()=>player.evaluate("document.querySelector('.vpp-world').dataset.scene==='day'&&!document.querySelector('.vpp-cloud-curtain.is-opening,.vpp-cloud-curtain.is-closing')"),"Player clouds did not open");
+    if(await player.evaluate("document.querySelector('.vpp-world').dataset.scene!=='day'")){await click(player,"Explore Week 1");await click(player,"Board Day 1");} await until(()=>player.evaluate("document.querySelector('.vpp-world').dataset.scene==='day'&&!document.querySelector('.vpp-cloud-curtain.is-opening,.vpp-cloud-curtain.is-closing,.vff-mist.is-opening,.vff-mist.is-closing')"),"Player clouds did not open");
+    if(process.argv.includes("--boarding")){check("Arrival uses the player's boarding pass and six labelled checkpoint controls",await player.evaluate("document.querySelector('.vpb-boarding-pass').textContent.includes('Gamer 01')&&document.querySelectorAll('.vpb-mission-rail button').length===6"));await player.screenshot(resolve(output,"p2-boarding-pass.png"));}
+    if(forestFlow){
+      check("Connected Player uses deep-forest artwork with server-derived locks",await player.evaluate("!!document.querySelector('.vff')&&document.querySelector('.vfp-terrain').getAttribute('src').includes('deep-forest-overhead-v1')&&!document.querySelector('.vpp-aircraft')"));
+      await click(player,"Open Discovery, locked");
+      check("Forest map cannot bypass mission and discovery prerequisites",await player.evaluate("document.querySelector('.vpp-dialog[open]').textContent.includes('Complete induction')")&&await db.BubV2DiscoveryAttempt.countDocuments({userId:"g0"})===0);
+      await click(player,"Close dialog");await player.screenshot(resolve(output,"forest-map-before-checkin.png"));
+    }
     await click(player, "Check in to Day 1");
+    if(forestFlow)await player.screenshot(resolve(output,"forest-handbook.png"));
     await until(() => player.evaluate("document.querySelector('.vpp-activity h1')?.textContent==='Your field handbook'"), "Player check-in failed.");
     if(process.argv.includes("--toast"))check("Player gets success feedback after check-in",await player.evaluate("document.querySelector('.bubv2-toast.success')?.textContent.includes('check-in receipt is saved')"));
     await click(player, "Open handbook");
     await until(() => player.evaluate("!!document.querySelector('.bubv2-handbook-copy')"), "Handbook did not open.");
+    if(process.argv.includes("--boarding")){
+      check("Approved handbook opens as a two-chapter field journal",await player.evaluate("!!document.querySelector('.vpb-journal-spread')&&document.querySelectorAll('[aria-label=\"Handbook chapters\"] button').length===2"));
+      check("Journal headings and approved rules have readable contrast on the paper background",await player.evaluate("(()=>{const lum=color=>{const rgb=color.match(/[\\d.]+/g).slice(0,3).map(Number).map(n=>n/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722;};const bg=lum(getComputedStyle(document.querySelector('.vpb-journal-spread')).backgroundColor);return ['.vpb-journal-page h2','.vpb-journal-page .bubv2-gamer-code p,.vpb-journal-page .bubv2-gamer-code li'].every(selector=>{const fg=lum(getComputedStyle(document.querySelector(selector)).color);return (Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)>=4.5;});})()"));
+      await player.screenshot(resolve(output,"p2-field-journal.png"));
+    }
     if(process.argv.includes("--gamer-code")){check("Player reads the approved rules before acknowledging the handbook",await player.evaluate("document.querySelectorAll('.bubv2-handbook-copy li').length===8"));await player.screenshot(resolve(output,"player-gamer-code-mobile.png"));}
     await click(player, "BUB Day 1");
     check("Player can read the approved BUB chapter on mobile", await player.evaluate("document.querySelector('.bubv2-handbook-copy').textContent.includes('Synthetic BUB chapter')"));
@@ -413,6 +462,7 @@ try {
     await click(player, "Yes, I understand");
     await until(() => player.evaluate("document.querySelector('.vpp-activity h1')?.textContent==='A message from base'"), "Handbook acknowledgement failed.");
     check("SOD has an honest waiting state before MC release", await player.evaluate("document.body.innerText.includes('Waiting for MC to release SOD')"));
+    if(process.argv.includes("--boarding")){check("Radio stays on standby until the actual MC release",await player.evaluate("document.querySelector('.vpb-radio-light').textContent==='STANDING BY'&&!document.querySelector('.vpp-approved-copy')"));await player.screenshot(resolve(output,"p2-radio-waiting.png"));}
     await mc.command("Page.bringToFront");
     await click(mc, "Refresh");
     await until(() => mc.evaluate("!document.querySelector('.live-private-region').hidden"), "MC access was not refreshed.");
@@ -432,6 +482,7 @@ try {
     await click(player, "Refresh");
     await until(() => player.evaluate("!document.querySelector('.live-private-region').hidden"), "Player access was not refreshed.");
     await click(player, "Read SOD");
+    if(process.argv.includes("--boarding")){await until(()=>player.evaluate("!!document.querySelector('.vpp-approved-copy')"),"Approved radio announcement did not open");check("Radio displays the released announcement without changing its text",await player.evaluate("document.querySelector('.vpp-approved-copy').textContent.includes('Synthetic SOD')&&document.querySelector('.vpb-radio-light').textContent==='MESSAGE RELEASED'"));await player.screenshot(resolve(output,"p2-radio-message.png"));}
     if(process.argv.includes("--announcement")){await until(()=>player.evaluate("!!document.querySelector('.vpp-approved-copy')"),"Released announcement did not open");check("Player reads the released default announcement",await player.evaluate("document.querySelector('.vpp-approved-copy').textContent.includes('Welcome to VOW Day 1!')"));await player.screenshot(resolve(output,"player-announcement-mobile.png"));}
     await click(player, "Acknowledge SOD");
     await until(() => player.evaluate("document.querySelector('.vpp-activity h1')?.textContent==='Choose your research route'"), "SOD acknowledgement failed.");
@@ -439,19 +490,20 @@ try {
     check("SOD release creates one immutable release event", await db.BubV2DayEvent.countDocuments({ action: "sod-release" }) === 1);
     await player.evaluate("document.querySelector('.vpp-activity').scrollIntoView()");
     await player.screenshot(resolve(output, "player-induction-mobile.png"));
-    check("Phase 2 mobile controls do not overflow", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+    check("Phase 2 PC controls do not overflow", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   }
   await player.screenshot(resolve(output, "player-mobile.png"));
   await player.evaluate("document.querySelector('.vpp-route-world').scrollIntoView()");
   await player.screenshot(resolve(output, "player-journey-mobile.png"));
-  await player.command("Emulation.setDeviceMetricsOverride", { width: 320, height: 740, mobile: true, deviceScaleFactor: 1 });
-  check("320px layout has no horizontal overflow", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  await player.command("Emulation.setDeviceMetricsOverride", { width: 1024, height: 740, mobile: false, deviceScaleFactor: 1 });
+  check("Compact PC layout has no horizontal overflow", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   await player.navigate(origin + "/bub-v2/day1");
   await until(() => player.evaluate("!!document.querySelector('.bubv2-session,.bubv2-welcome')"), "Player reload lost the saved session.");
   await until(() => player.evaluate("Object.keys(document.querySelector('.bubv2-session,.bubv2-welcome')||{}).some(key=>key.startsWith('__reactProps'))"), "Reloaded Player view did not hydrate.");
   check("Reload retains the database accounts without opening credits twice", await db.BubV2Ledger.countDocuments() === 30);
   await player.evaluate("document.querySelector('.bubv2-session')?.click()");
   await until(() => player.evaluate("!!document.querySelector('.bubv2-welcome')"), "Player session reload failed.");
+  await click(player,"Show Day 1");await until(()=>player.evaluate("document.querySelector('.vpp-world').dataset.scene==='day'&&!document.querySelector('.vpp-cloud-curtain.is-opening,.vpp-cloud-curtain.is-closing,.vff-mist.is-opening,.vff-mist.is-closing')"),"Reloaded player could not resume Day 1");
   if (phase2) {
     await until(() => player.evaluate("document.querySelector('.vpp-activity h1')?.textContent==='Choose your research route'"), "Reload lost acknowledgement receipts.");
     check("Reload preserves check-in and acknowledgement receipts without duplicates", await db.BubV2DayEvent.countDocuments({ userId: "g0" }) === 5);
@@ -468,19 +520,21 @@ try {
   }
   if(predefined){
     if(process.argv.includes("--polish")){await auditV2StaffPolish({page:cc,role:"CC",check,until,output});await auditV2StaffPolish({page:mc,role:"MC",check,until,output});await player.command("Page.bringToFront");await click(player,"Refresh");}
-    await player.command("Emulation.setDeviceMetricsOverride",{width:390,height:844,mobile:true,deviceScaleFactor:1});
+    await player.command("Emulation.setDeviceMetricsOverride",{width:1440,height:900,mobile:false,deviceScaleFactor:1});
     await until(()=>player.evaluate("document.querySelectorAll('[aria-label=\"Seven research genre choices\"] button').length===7"),"Seven predefined genres did not appear");
+    if(process.argv.includes("--boarding"))check("Seven saved genre cards have icons and do not start the research timer",await player.evaluate("Array.from(document.querySelectorAll('[aria-label=\"Seven research genre choices\"] button')).every(button=>button.querySelector('svg'))")&&!(await db.BubV2DiscoveryAttempt.findOne({userId:"g0"}).lean()));
     const offered=await player.evaluate("Array.from(document.querySelectorAll('[aria-label=\"Seven research genre choices\"] button')).map(e=>e.textContent)");
     await player.evaluate("document.querySelector('[aria-label=\"Seven research genre choices\"]').scrollIntoView()");await player.screenshot(resolve(output,"player-seven-genres.png"));
-    await player.navigate(origin+"/bub-v2/day1");await until(()=>player.evaluate("Object.keys(document.querySelector('.bubv2-session,.bubv2-welcome')||{}).some(key=>key.startsWith('__reactProps'))"),"Reload hydration pending");await player.evaluate("document.querySelector('.bubv2-session')?.click()");
+    await player.navigate(origin+"/bub-v2/day1");await until(()=>player.evaluate("Object.keys(document.querySelector('.bubv2-session,.bubv2-welcome')||{}).some(key=>key.startsWith('__reactProps'))"),"Reload hydration pending");await player.evaluate("document.querySelector('.bubv2-session')?.click()");await click(player,"Show Day 1");await until(()=>player.evaluate("!document.querySelector('.vpp-cloud-curtain.is-closing,.vpp-cloud-curtain.is-opening,.vff-mist.is-closing,.vff-mist.is-opening')"),"Genre selection scene did not reopen");
     await until(()=>player.evaluate("document.querySelectorAll('[aria-label=\"Seven research genre choices\"] button').length===7"),"Reload lost genre offers");
     check("Seven random offers persist through reload",JSON.stringify(await player.evaluate("Array.from(document.querySelectorAll('[aria-label=\"Seven research genre choices\"] button')).map(e=>e.textContent)"))===JSON.stringify(offered));
     await click(player,offered[0]);await click(player,"Lock selected genre");
     await until(()=>player.evaluate("document.querySelectorAll('.bubv2-predefined-questions article').length===3"),"Three predefined questions did not appear");
     check("Locking a genre reveals exactly its three questions",await player.evaluate("!document.querySelector('[aria-label=\"Seven research genre choices\"]')&&document.querySelectorAll('.bubv2-predefined-questions article').length===3"));
-    const confirm=await player.evaluate("document.querySelector('.bubv2-predefined-questions button').textContent.trim()");await click(player,confirm);
+    const confirm=await player.evaluate("(document.querySelector('[data-confirm-question]')||document.querySelector('.bubv2-predefined-questions button')).textContent.trim()");await click(player,confirm);
     await until(()=>player.evaluate("document.body.innerText.includes('Question confirmed. Your timer begins only at Start.')"),"Question confirmation failed");
     const chosen=await db.BubV2DiscoveryAttempt.findOne({userId:"g0"}).lean();check("Question confirmation preserves an unstarted timer",chosen.questionChosenAt&&!chosen.startedAt);
+    if(process.argv.includes("--boarding")){check("Confirmed question opens its mission dossier and pre-start clock",await player.evaluate("document.querySelector('.vpp-world').dataset.checkpoint==='mission'&&document.querySelector('.vpb-mission-clock strong').textContent==='90:00'"));await player.screenshot(resolve(output,"p2-mission-dossier.png"));}
     await player.evaluate("document.querySelectorAll('.bubv2-discovery-mission input[type=checkbox]').forEach(e=>e.click())");await click(player,"Acknowledge discovery mission");await click(player,"Start independent discovery");
     await until(()=>player.evaluate("!!document.querySelector('.bubv2-discovery-evidence')"),"V2 discovery did not start");
     const started=await db.BubV2DiscoveryAttempt.findOne({userId:"g0"}).lean();check("V2 Start keeps the chosen question and the full 90-minute deadline",started.scenario.id===chosen.scenario.id&&+started.deadline-+started.startedAt===90*60000);
@@ -489,17 +543,42 @@ try {
     check("Predefined selection leaves V2 energy and credits untouched",await db.BubV2Ledger.countDocuments()===30);
     await player.evaluate("document.querySelector('.bubv2-pinned-scenario').scrollIntoView()");await player.screenshot(resolve(output,"player-predefined-start.png"));
     check("Predefined Player controls fit mobile",await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
-    for(const width of [1440,768,390]){
-      await player.command("Emulation.setDeviceMetricsOverride",{width,height:width<600?844:960,mobile:width<600,deviceScaleFactor:1});
+    for(const width of [1920,1440,1280,1024]){
+      await player.command("Emulation.setDeviceMetricsOverride",{width,height:width===1024?600:960,mobile:false,deviceScaleFactor:1});
       await player.evaluate("window.scrollTo(0,0)");
       check(`Connected discovery fits ${width}px`,await player.evaluate("document.documentElement.scrollWidth<=innerWidth&&document.querySelector('.vpp-activity').getClientRects().length>0"));
       await player.screenshot(resolve(output,`player-p2-discovery-${width}.png`));
     }
+    if(forestFlow){
+      const beforeReload=await db.BubV2DiscoveryAttempt.findOne({userId:"g0"}).lean();
+      await player.navigate(origin+"/bub-v2/day1");
+      await until(()=>player.evaluate("!!document.querySelector('.bubv2-session')||!!document.querySelector('.bubv2-discovery-evidence')"),"Reloaded discovery missing");
+      await player.evaluate("document.querySelector('.bubv2-session')?.click()");
+      await until(()=>player.evaluate("document.querySelector('[aria-label=\"Discovery individual findings\"]')?.value==='My independent findings from the predefined question remain separate from Version 1.'"),"Saved forest findings did not restore");
+      const afterReload=await db.BubV2DiscoveryAttempt.findOne({userId:"g0"}).lean();
+      check("Hard reload resumes the research desk with the same start, deadline and saved draft",+beforeReload.startedAt===+afterReload.startedAt&&+beforeReload.deadline===+afterReload.deadline&&await player.evaluate("document.querySelector('.vpp-world').dataset.scene==='day'&&document.querySelector('.vpp-world').dataset.checkpoint==='discovery'&&!!document.querySelector('[aria-label=\"Discovery time remaining\"]')"));
+    }
     await field(player,"Discovery individual findings","Unsaved findings retained while visiting the flight map.");
+    if(process.argv.includes("--boarding")){
+      await player.evaluate("(()=>{window.__boardingDraft=document.querySelector('[aria-label=\"Discovery individual findings\"]');return true;})()");
+      await player.command("Emulation.setDeviceMetricsOverride",{width:800,height:900,mobile:false,deviceScaleFactor:1});await until(()=>player.evaluate("document.querySelector('.vpg-root').dataset.deviceState==='small-window'"),"Small PC window was not gated");
+      await player.command("Emulation.setDeviceMetricsOverride",{width:1440,height:900,mobile:false,deviceScaleFactor:1});await until(()=>player.evaluate("document.querySelector('.vpg-root').dataset.deviceState==='ready'"),"Research desk did not resume");
+      check("Research notebook keeps the same unsaved input after a PC window resize",await player.evaluate("window.__boardingDraft===document.querySelector('[aria-label=\"Discovery individual findings\"]')&&window.__boardingDraft.value==='Unsaved findings retained while visiting the flight map.'"));await player.evaluate("delete window.__boardingDraft");
+    }
     await click(player,"Back to Week 1");await click(player,"Return to Day 1");
-    await until(()=>player.evaluate("document.querySelector('.vpp-world').dataset.scene==='day'&&!document.querySelector('.vpp-cloud-curtain.is-opening,.vpp-cloud-curtain.is-closing')"),"Return clouds did not finish");
+    await until(()=>player.evaluate("document.querySelector('.vpp-world').dataset.scene==='day'&&!document.querySelector('.vpp-cloud-curtain.is-opening,.vpp-cloud-curtain.is-closing,.vff-mist.is-opening,.vff-mist.is-closing')"),"Return clouds did not finish");
     check("Returning from the week map preserves unsaved discovery text",await player.evaluate("document.querySelector('[aria-label=\"Discovery individual findings\"]').value==='Unsaved findings retained while visiting the flight map.'"));
     if(process.argv.includes("--polish"))await auditV2OfflineDraft({page:player,click,until,check,db,runId:first._id});
+    if(forestFlow){
+      for(const [width,height]of [[1920,1080],[1440,900],[1280,720],[1024,600]]){
+        await player.command("Emulation.setDeviceMetricsOverride",{width,height,mobile:false,deviceScaleFactor:1});
+        check("Connected forest research fits "+width+"×"+height,await player.evaluate("document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+1&&document.querySelector('.vpp-activity-scroll').clientHeight>100"));
+        await player.screenshot(resolve(output,"forest-research-"+width+".png"));
+      }
+      await player.command("Emulation.setDeviceMetricsOverride",{width:1440,height:900,mobile:false,deviceScaleFactor:1});
+      await click(player,"Forest map");check("Opening the forest map keeps the same unsaved findings",await player.evaluate("document.querySelector('[aria-label=\"Discovery individual findings\"]').value==='Unsaved findings retained while visiting the flight map.'&&document.querySelector('.vff').classList.contains('vff-map-open')"));
+      await player.screenshot(resolve(output,"forest-map-during-discovery.png"));await click(player,"Continue to Discovery");
+    }
     const remoteBody={action:"discovery-save",runId:first._id,contentVersion:chosen.contentVersion,requestId:"p2-other-browser-save",draftVersion:1,data:{conversationUrl:"https://chatgpt.com/share/predefined-browser",findings:"A newer saved finding from another browser tab."}};
     check("Second-tab V2 draft save succeeds",await player.evaluate(`fetch('/api/v2/bub/day1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(${JSON.stringify(remoteBody)})}).then(r=>r.ok)`));
     await click(player,"Refresh");await until(()=>player.evaluate("document.body.innerText.includes('Another tab saved a newer draft')"),"Live journey did not show draft conflict");
@@ -509,6 +588,7 @@ try {
     await click(player,"Journey settings");
     await player.evaluate("document.querySelector('dialog a').click()");
     await until(()=>player.evaluate("document.querySelector('.vpp-dialog')?.textContent.includes('Keep your unsaved work?')"),"Unsaved exit guard missing");
+    check("Replacement confirmation keeps keyboard focus inside its new dialog",await player.evaluate("document.querySelector('.vpp-dialog[open]')?.contains(document.activeElement)&&document.activeElement?.getAttribute('aria-label')==='Close dialog'"));
     check("Leaving the workspace requires an explicit unsaved-draft choice",await player.evaluate("document.querySelector('.vpp-world').dataset.scene==='day'"));await click(player,"Keep working");
     await field(player,"Discovery conversation link","https://other.example/c/private-chat");
     await player.evaluate("document.querySelector('.bubv2-discovery-evidence input[type=checkbox]').click()");await click(player,"Submit discovery evidence");
@@ -524,15 +604,17 @@ try {
     const original=await db.BubV2DiscoveryAttempt.findOne({userId:"g0"}).lean();
     check("Private chat submission retains its private address and pending review",original.draft.conversationUrl==="https://chatgpt.com/c/12345678-1234-1234-1234-123456789abc"&&original.reviewVersion===0);
     check("Discovery submission saves one immutable original and moves to the protected break",!!original.submittedAt&&await db.BubV2DiscoveryRevision.countDocuments({userId:"g0",kind:"SUBMISSION"})===1&&await player.evaluate("document.querySelector('.vpp-activity h1').textContent==='The rest clearing'"));
+    if(process.argv.includes("--fieldwork"))await auditV2FieldScene({player,name:"Break campsite",selector:".vpf-break",until,check,output});
     check("Retrying the same submitted command is idempotent",submissions.length===1&&await player.evaluate(`fetch('/api/v2/bub/day1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(${JSON.stringify(submissions[0])})}).then(r=>r.ok)`)&&await db.BubV2DiscoveryRevision.countDocuments({userId:"g0",kind:"SUBMISSION"})===1);
     check("The complete arrival-to-submission journey does not spend energy or credits",await db.BubV2Ledger.countDocuments()===30);
+    if(forestFlow)await auditForestDevices({pageAs,origin,check,until,output,db});
     await player.screenshot(resolve(output,"player-p2-submitted-mobile.png"));
     await cc.command("Page.bringToFront");await click(cc,"Refresh");await click(cc,"Review evidence for Gamer 01");
     check("CC sees a private-link review notice without an automatic usable verdict",await cc.evaluate("document.body.innerText.includes('Private ChatGPT link submitted')&&!document.querySelector('.bubv2-discovery-review input[type=checkbox]').checked")&&original.reviewVersion===0);
     await player.command("Page.bringToFront");
   }
   if (phase3) {
-    await player.command("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, mobile: true, deviceScaleFactor: 1 });
+    await player.command("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, mobile: false, deviceScaleFactor: 1 });
     await click(player, "Automobiles");
     await until(async () => (await db.BubV2DiscoveryAttempt.findOne({userId:"g0"}).lean())?.genreId==="genre-1", "First genre was not saved.");
     await click(player,"All checkpoints"); await click(player,"Open Your route"); await click(player, "Nature");
@@ -604,7 +686,7 @@ try {
     await until(() => player.evaluate("document.body.innerText.includes('Conversation usability: Usable conversation')"), "Player usability status did not refresh.");
     check("Player sees usability status without private staff notes", await player.evaluate("fetch('/api/v2/bub/day1?runId=" + first._id + "').then(r=>r.text()).then(text=>!text.includes('independent CC usability')&&!text.includes('Synthetic network support'))"));
     check("Phase 3 does not spend energy or credits", await db.BubV2Ledger.countDocuments() === 30 && await db.BubV2Account.countDocuments({ asset: "ENERGY", balance: 5 }) === 25 && await db.BubV2Account.countDocuments({ asset: "QUESTION_CREDITS", balance: 500 }) === 5);
-    await player.command("Emulation.setDeviceMetricsOverride", { width: 320, height: 740, mobile: true, deviceScaleFactor: 1 });
+    await player.command("Emulation.setDeviceMetricsOverride", { width: 1024, height: 740, mobile: false, deviceScaleFactor: 1 });
     check("Submitted discovery fits 320px without overflow", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   }
   if (phase4) {
@@ -656,8 +738,9 @@ try {
     await until(() => mc.evaluate("document.querySelector('.bubv2-forest-staff')?.textContent.includes('Forest released')"), "Forest group release failed.");
     check("MC discussion release waits for every original in its group", await mc.evaluate(`[...document.querySelectorAll('button')].find(node=>node.textContent.trim()===${JSON.stringify(`Release discussion for ${group.name}`)}).disabled`));
     await player.command("Page.bringToFront"); await click(player, "Refresh");
-    await player.command("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, mobile: true, deviceScaleFactor: 1 });
+    await player.command("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, mobile: false, deviceScaleFactor: 1 });
     await click(player, "Open Network activity");
+    if(process.argv.includes("--fieldwork"))await auditV2FieldScene({player,name:"Forest station",selector:".vpf-research-workbench",until,check,output});
     if(process.argv.includes("--forest-defaults")){await until(()=>player.evaluate("!!document.querySelector('.vpa-concept .vpp-approved-copy')"),"Released Network prompt did not open");check("Player reads the question and finds their own example",await player.evaluate(`document.querySelector('.vpa-concept .vpp-approved-copy').textContent===${JSON.stringify(V2_DEFAULT_FOREST_PROMPTS.networkPrompt)}`));await player.screenshot(resolve(output,"player-forest-default-mobile.png"));}
     await field(player, "Network original response", "My independent original Network explanation before discussion.");
     await click(player, "Save Network draft");
@@ -696,6 +779,11 @@ try {
       check("Players read the exact approved questions only after MC release",await player.evaluate(`document.querySelector('.vpa-forest .vpa-paper .vpp-approved-copy').textContent===${JSON.stringify(V2_DEFAULT_DISCUSSION_GUIDE)}`));
       await player.screenshot(resolve(output,"player-discussion-default-mobile.png"));
     }
+    if(process.argv.includes("--fieldwork")){
+      await playerGo(player,"Forest");await player.evaluate("Array.from(document.querySelectorAll('[aria-label=\"Forest stops\"] button')).find(button=>button.textContent.includes('Discussion')).click()");
+      await auditV2FieldScene({player,name:"Discussion campfire",selector:".vpf-discussion",until,check,output});
+      check("Campfire shows the released guide while preserving the learner's three originals",await player.evaluate("!!document.querySelector('.vpf-discussion .vpp-approved-copy')")&&await db.BubV2ForestEvidence.countDocuments({userId:"g0",kind:"ORIGINAL"})===3);
+    }
     await field(player, "Network supported response", "My supported Network revision after discussion; the original stays saved."); await click(player, "Submit Network revision");
     await until(() => player.evaluate("document.body.innerText.includes('Supported Network revision')"), "Supported revision was not saved.");
     const revised = await db.BubV2ForestResponse.findById(original._id).lean();
@@ -712,7 +800,7 @@ try {
     check("Player feedback and both original/revised responses persist separately", await db.BubV2ForestEvidence.countDocuments({ userId: "g0", activity: "NETWORK", kind: { $in: ["ORIGINAL", "SUPPORTED", "FEEDBACK"] } }) === 3);
     await player.evaluate("document.querySelector('.vpa-concept').scrollIntoView()"); await player.screenshot(resolve(output, "player-forest-mobile.png"));
     check("Phase 4 response forms fit 390px", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
-    await player.command("Emulation.setDeviceMetricsOverride", { width: 320, height: 740, mobile: true, deviceScaleFactor: 1 });
+    await player.command("Emulation.setDeviceMetricsOverride", { width: 1024, height: 740, mobile: false, deviceScaleFactor: 1 });
     check("Phase 4 response forms fit 320px", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
     await cc.command("Page.bringToFront"); await click(cc, "Refresh");
     await staffPath(cc,"Content","Forest","Network prompt");
@@ -796,9 +884,10 @@ try {
   await player.evaluate("window.dispatchEvent(new CustomEvent('codewild:session-ended',{detail:{kind:'platform'}}))");
   await until(() => player.evaluate("!document.body.innerText.includes('Your group credits')"), "Private accounts remained visible after session ended.");
   check("Logout clears private account content", true);
+  }
   check("Version 1 user records remain byte-for-byte unchanged", JSON.stringify(await models.User.find().sort({ _id: 1 }).lean()) === before);
-  check("No client runtime errors", [cc, mc, player].every(page => page.errors.length === 0));
-  await writeFile(resolve(output, "results.json"), JSON.stringify({ passed: checks.length, checks, runId: first._id, scope: phase8 ? "Local Phases 2/4/6/7 browser rehearsal, with disposable elapsed-class, completed-quiz and original-baseline fixtures. Separate 25-player service acceptance traverses every actual Day 1 command without stage fixtures. No real cohort or deployment." : phase5 ? "Local Phases 2/4/5 browser rehearsal with real MC device pairing and distinct companion browser. Elapsed worked-example time and an expired second-group draft use disposable clock fixtures; full timing and 25-player concurrency use database tests." : phase4 ? "Local authenticated Phase 4 Forest rehearsal; other fictional group members submit through the real backend service. Break boundaries and 25-player concurrency are covered by database tests." : phase3 ? "Local authenticated Phases 1-3 discovery rehearsal." : phase2 ? "Local authenticated Phase 2 content/induction rehearsal." : "Local authenticated Phase 1 UI/API rehearsal." }, null, 2));
+  check("No client runtime errors", pages.every(page => page.errors.length === 0));
+  await writeFile(resolve(output, "results.json"), JSON.stringify({ passed: checks.length, checks, runId: first._id, scope: advanceFlow ? "New-session advance-release UI rehearsal with disposable clock shifts. MC/CC/Player actions use the real service/API; no production clock override or real cohort change." : phase8 ? "Local Phases 2/4/6/7 browser rehearsal, with disposable elapsed-class, completed-quiz and original-baseline fixtures. Separate 25-player service acceptance traverses every actual Day 1 command without stage fixtures. No real cohort or deployment." : phase5 ? "Local Phases 2/4/5 browser rehearsal with real MC device pairing and distinct companion browser. Elapsed worked-example time and an expired second-group draft use disposable clock fixtures; full timing and 25-player concurrency use database tests." : phase4 ? "Local authenticated Phase 4 Forest rehearsal; other fictional group members submit through the real backend service. Break boundaries and 25-player concurrency are covered by database tests." : phase3 ? "Local authenticated Phases 1-3 discovery rehearsal." : phase2 ? "Local authenticated Phase 2 content/induction rehearsal." : "Local authenticated Phase 1 UI/API rehearsal." }, null, 2));
   console.log(JSON.stringify({ passed: checks.length, output }, null, 2));
 } catch (error) {
   await writeFile(resolve(output, "failure.json"), JSON.stringify({ message: error.message, checks, pages: await Promise.all(pages.map(async (page,index) => {

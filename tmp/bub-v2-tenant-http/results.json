@@ -1,5 +1,5 @@
 {
-  "passed": 26,
+  "passed": 61,
   "checks": [
     {
       "label": "CC signs into the real CMS password endpoint",
@@ -32,6 +32,78 @@
     {
       "label": "Duplicate preparation is idempotent with real authentication",
       "status": 200
+    },
+    {
+      "label": "CC opens the single session roster editor",
+      "status": 200
+    },
+    {
+      "label": "MC cannot open the CC roster editor",
+      "status": 403
+    },
+    {
+      "label": "Another college cannot load the session roster",
+      "status": 404
+    },
+    {
+      "label": "Player cannot edit group membership or MCs",
+      "status": 403
+    },
+    {
+      "label": "CC updates the session MC",
+      "status": 200
+    },
+    {
+      "label": "Former MC immediately loses the reassigned session",
+      "status": 404
+    },
+    {
+      "label": "CC reloads the updated session roster",
+      "status": 200
+    },
+    {
+      "label": "CC can restore the first MC before day opening",
+      "status": 200
+    },
+    {
+      "label": "Global CC reads existing team roster",
+      "status": 200
+    },
+    {
+      "label": "Team names preview is denied to MC",
+      "status": 403
+    },
+    {
+      "label": "Another college cannot preview this run",
+      "status": 404
+    },
+    {
+      "label": "CC reviews exact saved team match",
+      "status": 200
+    },
+    {
+      "label": "Player cannot correct a group name",
+      "status": 403
+    },
+    {
+      "label": "CC confirms team name without recreating accounts",
+      "status": 200
+    },
+    {
+      "label": "Repeated team name confirmation is idempotent",
+      "status": 200
+    },
+    {
+      "label": "Player sees CC's corrected team name",
+      "status": 200
+    },
+    {
+      "label": "Global CC prepares from the verified saved team roster",
+      "status": 200
+    },
+    {
+      "label": "Changed saved team roster rejects stale preparation",
+      "status": 409
     },
     {
       "label": "An enrolled Player signs straight into V2",
@@ -82,6 +154,22 @@
       "status": 409
     },
     {
+      "label": "Player cannot authorise advance releases with a real login",
+      "status": 403
+    },
+    {
+      "label": "Assigned MC authorises opening and SOD before the future class",
+      "status": 200
+    },
+    {
+      "label": "Authenticated advance-release replay is idempotent",
+      "status": 200
+    },
+    {
+      "label": "Early authorisation does not open Player access",
+      "status": 200
+    },
+    {
       "label": "MC college V2 page renders through the production server",
       "status": 200
     },
@@ -90,7 +178,59 @@
       "status": 200
     },
     {
+      "label": "Player lobby receives its own validated avatar without V1 reward migration",
+      "status": 200
+    },
+    {
       "label": "Global CC V2 page renders in its selected college/cohort context",
+      "status": 200
+    },
+    {
+      "label": "Duplicate session labels are rejected with real authentication",
+      "status": 409
+    },
+    {
+      "label": "mc cannot delete a session",
+      "status": 403
+    },
+    {
+      "label": "g0 cannot delete a session",
+      "status": 403
+    },
+    {
+      "label": "CC cannot delete a session from another college",
+      "status": 404
+    },
+    {
+      "label": "Deletion requires a meaningful reason",
+      "status": 400
+    },
+    {
+      "label": "CC deletes the selected session",
+      "status": 200
+    },
+    {
+      "label": "Deletion replay returns its original receipt",
+      "status": 200
+    },
+    {
+      "label": "Player cannot read a deleted session by its saved URL",
+      "status": 404
+    },
+    {
+      "label": "CC cannot edit deleted session content",
+      "status": 404
+    },
+    {
+      "label": "Deleted session is absent from Player selection",
+      "status": 200
+    },
+    {
+      "label": "A new session can reuse a deleted name",
+      "status": 200
+    },
+    {
+      "label": "MC sees the replacement session",
       "status": 200
     },
     {
@@ -106,9 +246,5 @@
       "status": "PASS"
     }
   ],
-  "scope": "Local production build with TENANCY_ENABLED=true, DEMO_MODE=false, real CMS/college password logins and disposable databases. This is not hosted or human classroom UAT.",
-  "navigation": {
-    "passed": 139,
-    "directory": "D:\\Projects\\Jungle\\tmp\\bub-v2-ui-phase1"
-  }
+  "scope": "Local production build with TENANCY_ENABLED=true, DEMO_MODE=false, real CMS/college password logins and disposable databases. This is not hosted or human classroom UAT."
 }

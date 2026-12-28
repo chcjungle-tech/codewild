@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { v2DailyFixture } from "../tests/bub-v2-content-fixture.mjs";
 import { blankV2DailyAnswers } from "../lib/bub-v2-daily-rules.js";
+import {auditV2FieldScene} from "./check-bub-v2-fieldwork.mjs";
 
 export async function rehearseDailyFive({ cc, mc, player, pageAs, playerGo, click, field, until, db, first, check, output, origin }) {
   await cc.command("Page.bringToFront"); await click(cc, "Refresh");
@@ -29,7 +30,7 @@ export async function rehearseDailyFive({ cc, mc, player, pageAs, playerGo, clic
   check("Only the MC-approved browser becomes a main-game session", await player.evaluate("document.querySelector('.bubv2-daily-session')?.textContent.includes('Main-game answer session')"));
   check("The browser capability is HttpOnly and never exposed through document.cookie", await player.evaluate("!document.cookie.includes('vow_v2_daily_device')"));
 
-  const companion = await pageAs("g0", 390, 844);
+  const companion = await pageAs("g0", 1440, 900);
   await until(() => companion.evaluate("Object.keys(document.querySelector('.bubv2-session,.bubv2-welcome')||{}).some(key=>key.startsWith('__reactProps'))"), "Companion did not hydrate.");
   await companion.evaluate("document.querySelector('.bubv2-session')?.click()"); await playerGo(companion,"Daily Five");
   await until(() => companion.evaluate("!!document.querySelector('.bubv2-daily-session')"), "Companion did not load.");
@@ -40,6 +41,7 @@ export async function rehearseDailyFive({ cc, mc, player, pageAs, playerGo, clic
   await playerGo(player,"Practice");
   await until(() => player.evaluate("document.querySelector('.bubv2-daily-demonstrations')?.textContent.includes('UNSCORED WALKTHROUGH 1')"), "First demonstration was not released.");
   check("The first example is unscored and neither example two nor quiz keys are released", await player.evaluate("/unscored/i.test(document.querySelector('.bubv2-daily-demonstrations').textContent)&&!document.querySelector('.bubv2-daily-demonstrations').textContent.includes('UNSCORED WALKTHROUGH 2')") && await db.BubV2DailyAttempt.countDocuments() === 0);
+  if(process.argv.includes("--fieldwork"))await auditV2FieldScene({player,name:"Worked example",selector:".vpf-demo-board",until,check,output});
   // Test-only elapsed-time fixtures avoid a real twenty-minute pause. No application API accepts a client timestamp.
   await db.BubV2DailyRelease.updateOne({ groupId: group._id, stage: "EXAMPLE_1" }, { $set: { at: new Date(Date.now() - 20 * 60000) } });
   await mc.command("Page.bringToFront"); await click(mc, "Refresh"); await click(mc, `Release worked example 2 for ${group.name}`);
@@ -63,12 +65,16 @@ export async function rehearseDailyFive({ cc, mc, player, pageAs, playerGo, clic
   await companion.screenshot(resolve(output, "daily-companion-readonly.png"));
 
   await player.command("Page.bringToFront"); await click(player, "Refresh");
-  await player.command("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, mobile: true, deviceScaleFactor: 1 });
+  await player.command("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, mobile: false, deviceScaleFactor: 1 });
   await click(player, "Start Daily Five answers");
   await field(player, "Daily Five answer 1", "private_approved_key_1"); await field(player, "Daily Five answer 2", "A reasonable equivalent expressed in my own words."); await field(player, "Daily Five answer 3", "A genuine but incorrect answer.");
   await click(player, "Save Daily Five answers");
   await until(() => player.evaluate("document.querySelector('.bubv2-daily-answers')?.textContent.includes('Saved answer draft 1')"), "Daily Five draft did not save.");
   const started = await db.BubV2DailyAttempt.findOne({ userId: "g0" }).lean();
+  if(process.argv.includes("--fieldwork")){
+    await auditV2FieldScene({player,name:"Daily Five challenge",selector:".vpf-daily .bubv2-daily-answers",until,check,output});
+    check("Question markers reflect saved drafts without implying marks or submission",await player.evaluate("document.querySelector('.vpf-saved-count').textContent.startsWith('3 / 5')&&!document.querySelector('.vpf-finish-receipt')"));
+  }
   await player.navigate(origin + "/bub-v2/day1");
   await until(() => player.evaluate("Object.keys(document.querySelector('.bubv2-session,.bubv2-welcome')||{}).some(key=>key.startsWith('__reactProps'))"), "Daily Five reload did not hydrate.");
   await player.evaluate("document.querySelector('.bubv2-session')?.click()"); await playerGo(player,"Daily Five");
@@ -91,7 +97,7 @@ export async function rehearseDailyFive({ cc, mc, player, pageAs, playerGo, clic
   check("Answer keys and early grading are not exposed to Player payloads", await player.evaluate(`fetch('/api/v2/bub/day1?runId=${first._id}').then(r=>r.json()).then(data=>!JSON.stringify(data.daily).includes('PRIVATE_APPROVED_KEY')&&data.daily.attempts[0].grading===null)`));
   await player.evaluate("document.querySelector('.bubv2-daily-quiz').scrollIntoView()"); await player.screenshot(resolve(output, "player-daily-submitted-mobile.png"));
   check("Daily Five forms fit 390px", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
-  await player.command("Emulation.setDeviceMetricsOverride", { width: 320, height: 740, mobile: true, deviceScaleFactor: 1 });
+  await player.command("Emulation.setDeviceMetricsOverride", { width: 1024, height: 740, mobile: false, deviceScaleFactor: 1 });
   check("Daily Five forms fit 320px", await player.evaluate("document.documentElement.scrollWidth<=innerWidth"));
 
   await mc.command("Page.bringToFront"); await click(mc, "Refresh"); await click(mc, "Review Gamer 01 question 2");

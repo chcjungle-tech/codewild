@@ -102,7 +102,7 @@ export function BubV2ContentEditor({ day, busy, onAction, onDirty }) {
     setTimeout(() => { const field = Array.from(editor.current?.querySelectorAll("input,textarea,button") || []).find(node => node.getAttribute("aria-label") === pendingFocus.current); field?.focus(); field?.scrollIntoView({ block: "center", behavior: "instant" }); },0);
   }
   return <div ref={editor} className="bubv2-content-editor">
-    <BubV2Info label="Content approval guidance"><p className="bubv2-muted">{day.canConfigure === false ? "You have read-only access to this content." : frozen ? "This approved content is frozen because Day 1 is open." : "Review the handbook, SOD and chosen discovery source, then approve the saved revision for MC opening. Custom scenarios are optional."}</p></BubV2Info>
+    <BubV2Info label="Content approval guidance"><p className="bubv2-muted">{day.contentFrozen ? "MC has scheduled approved tasks. This content and schedule are frozen." : day.canConfigure === false ? "You have read-only access to this content." : frozen ? "This approved content is frozen because Day 1 is open." : "Review the handbook, SOD and chosen discovery source, then approve the saved revision for MC opening. Custom scenarios are optional."}</p></BubV2Info>
     {day.canConfigure === false && <p className="bubv2-muted">You have read-only access to this content.</p>}
     {["OPEN","CLOSED"].includes(day.state) && <p className="bubv2-message" role="status">Schedule and content are locked because MC has opened Day 1. Saved deadlines and learner receipts must keep their original schedule.</p>}
     <div className="bubv2-editor-summary"><span><BookOpen size={16} /> Revision {day.contentVersion || "not saved"}</span><span>{predefined ? "Predefined bank · seven random genres per player" : `${complete}/12 scenarios complete`}</span>{dirty && <span>Unsaved changes</span>}</div>
@@ -112,7 +112,7 @@ export function BubV2ContentEditor({ day, busy, onAction, onDirty }) {
       {tab === "schedule" && <div className="bubv2-form-fields bubv2-schedule-fields"><BubV2ScheduleField label="Class date" type="date" readOnly={frozen} busy={busy} value={content.schedule.date} onChange={value => field("schedule", "date", value)} />
         <BubV2ScheduleField label="Class start time" type="time" readOnly={frozen} busy={busy} value={content.schedule.startTime} onChange={value => field("schedule", "startTime", value)} />
         <BubV2TimeZonePicker value={content.schedule.timeZone} readOnly={frozen} busy={busy} onChange={value=>field("schedule","timeZone",value)}/>
-        <p className="bubv2-muted">Day 1 lasts 240 minutes. SOD can be released after induction, from minute 35. MC must open the day inside this approved schedule.</p></div>}
+        <p className="bubv2-muted">{day.advanceReleaseEnabled?"Day 1 lasts 240 minutes. MC can schedule approved tasks in advance. Players keep their scheduled openings; SOD opens from minute 35.":"Day 1 lasts 240 minutes. SOD can be released after induction, from minute 35. MC must open the day inside this approved schedule."}</p></div>}
       {tab === "handbook" && <div className="bubv2-handbook-fields"><label>Handbook version label<input aria-label="Handbook version label" readOnly={frozen} value={content.handbook.versionLabel} maxLength={100} onChange={e => field("handbook", "versionLabel", e.target.value)} /></label>
         <BubV2GamerCodeEditor value={content.handbook.gamerCode} readOnly={frozen} busy={busy} editing={rulesEditing} onEditingChange={setRulesEditing} onChange={value=>field("handbook","gamerCode",value)}/>
         <label>Day 1 BUB chapter<textarea aria-label="Day 1 BUB chapter" readOnly={frozen} value={content.handbook.bubChapter} maxLength={8000} onChange={e => field("handbook", "bubChapter", e.target.value)} placeholder="Explain the Day 1 journey, independent discovery, SOD, EOD and how to ask for help." /></label>
@@ -139,8 +139,9 @@ export function BubV2ContentEditor({ day, busy, onAction, onDirty }) {
   </div>;
 }
 
-export function BubV2McOpening({ day, busy, onAction }) {
+export function BubV2McOpening({ day, busy, onAction,hideReleaseControls=false }) {
   const zone = day.schedule?.timeZone;
+  if(hideReleaseControls)return day.briefing?<BubV2McBriefing briefing={day.briefing} contentVersion={day.contentVersion}/>:null;
   return <div className="bubv2-mc-opening">
     {day.briefing && <BubV2McBriefing briefing={day.briefing} contentVersion={day.contentVersion} />}
     {day.schedule && <p><Clock3 size={16} /> {v2DayTime(day.schedule.startAt, zone)} to {v2DayTime(day.schedule.endAt, zone)} ({zone})</p>}

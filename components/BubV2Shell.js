@@ -14,7 +14,7 @@ const icons = { Award, Bell, BookOpen, CalendarDays, Columns3, Compass, FileBarC
 const roles = { CENTRE_COMMAND: "Centre Command", MISSION_COMMANDER: "Mission Commander", GAMER: "Player" };
 
 // Presentation only: never mount Arena/CmsCollegeWorkspace or fetch V1 game state.
-export default function BubV2Shell({ user, workspace = {}, children }) {
+export default function BubV2Shell({ user, workspace = {}, children, inboxControl, unreadCount=0 }) {
   const [open, setOpen] = useState(false), [narrow, setNarrow] = useState(false), [ended, setEnded] = useState(false), [loggingOut, setLoggingOut] = useState(false), [error, setError] = useState("");
   const navigation = useRef(null), trigger = useRef(null);
   const global = workspace.globalCC;
@@ -71,7 +71,7 @@ export default function BubV2Shell({ user, workspace = {}, children }) {
       if (event.target.closest?.(".cms-sidebar a")) event.currentTarget.querySelector(".cms-nav-close")?.click();
     }}>
       <CmsShell admin={{ name: global.adminName || user.name, email: global.adminEmail || "" }} college={workspace.college} scope={global} screen="bub-v2-day1" title="VOW 2.0 · Day 1"
-        onCollegeChange={switchCollege} onCohortChange={id => window.location.assign(v2GlobalDayHref(global.collegeId, id))}>
+        actions={inboxControl} v2UnreadCount={unreadCount} onCollegeChange={switchCollege} onCohortChange={id => window.location.assign(v2GlobalDayHref(global.collegeId, id))}>
         {children}
       </CmsShell>
     </div></GlobalWorkspaceContext.Provider>;
@@ -86,12 +86,12 @@ export default function BubV2Shell({ user, workspace = {}, children }) {
       <div className="sidebar-scroll-area" tabIndex={0} role="region" aria-label="Workspace menu">
       <div className="sidebar-season"><span className="eyebrow">{workspace.college?.name || "VOW workspace"}</span><strong>{workspace.cohort?.name || "Your cohort"}</strong><span className="bubv2-scope-version">Before You Board · Version 2</span></div>
       <span className="nav-label">{user.role === "GAMER" ? "YOUR EXPEDITION" : user.role === "MISSION_COMMANDER" ? "GUIDE’S LOOKOUT" : "EXPEDITION COUNCIL"}</span>
-      <nav aria-label="Workspace">{links.map(row => { const Icon = icons[row.icon] || Compass; return <a key={row.code} href={row.href} className={`nav-item ${row.active ? "active" : ""}`} aria-current={row.active ? "page" : undefined} onClick={() => setOpen(false)}><Icon size={18} /><span>{row.label}</span><small>{row.code}</small></a>; })}</nav>
+      <nav aria-label="Workspace">{links.map(row => { const Icon = icons[row.icon] || Compass; return <a key={row.code} href={row.href} className={`nav-item ${row.active ? "active" : ""}`} aria-current={row.active ? "page" : undefined} onClick={() => setOpen(false)}><Icon size={18} /><span>{row.label}</span>{row.active&&unreadCount>0&&<i className="v2-unread-dot" role="img" aria-label="Unread V2 updates"/>}<small>{row.code}</small></a>; })}</nav>
       </div>
       <div className="bubv2-nav-account"><strong>{user.name}</strong><small>{roles[user.role]}</small><NavLogoutButton onClick={logout} busy={loggingOut} />{error && <p role="alert">{error}</p>}</div>
     </aside>
     <div className="workspace" inert={narrow && open ? true : undefined}>
-      <header className="topbar"><div className="breadcrumbs"><button ref={trigger} className="icon-btn bubv2-menu-toggle" aria-label="Open navigation" aria-expanded={open} aria-controls="bubv2-navigation" onClick={() => setOpen(true)}><Menu size={20} /></button><Compass size={18} /><span>Before You Board</span><strong>Day 1</strong></div><div className="bubv2-shell-identity"><strong>{user.name}</strong><span>{roles[user.role]}</span></div></header>
+      <header className="topbar"><div className="breadcrumbs"><button ref={trigger} className="icon-btn bubv2-menu-toggle" aria-label="Open navigation" aria-expanded={open} aria-controls="bubv2-navigation" onClick={() => setOpen(true)}><Menu size={20} /></button><Compass size={18} /><span>Before You Board</span><strong>Day 1</strong></div><div className="bubv2-shell-identity"><div><strong>{user.name}</strong><span>{roles[user.role]}</span></div>{inboxControl}</div></header>
       <div className="bubv2-scope-bar" aria-label="College and cohort"><span>{workspace.college?.name || "VOW workspace"}</span><span>{workspace.cohort?.name || "Your cohort"}</span><strong>VOW 2.0</strong></div>
       <main id="main-content" className="main-content">{children}</main>
     </div>

@@ -1,3 +1,5 @@
+import './inbox.css';
+import './stage-progress.css';
 import { cookies } from "next/headers";
 import { collegePage } from "@/lib/college-request.js";
 import { collegeContext, runWithCollege } from "@/lib/college-context.js";
@@ -9,13 +11,29 @@ import { bubV2Snapshot } from "@/lib/bub-v2-foundation.js";
 import { permitted } from "@/lib/access-scope.js";
 import { prefix } from "@/lib/catalog.js";
 import BubV2Workspace from "@/components/BubV2Workspace";
+import BubV2PcGate from "@/components/BubV2PcGate";
 import { models } from "@/lib/db.js";
+import { avatarFor, avatarImage } from "@/lib/avatar.js";
 import "@/app/platform/platform.css";
 import "./workspace.css";
 import "../player-prototype/prototype.css";
 import "./player-journey.css";
 import "./player-activities.css";
 import "./player-polish.css";
+import "./player-game.css";
+import "./player-boarding.css";
+import "./player-fieldwork.css";
+import "./advance-release.css";
+import "../forest-prototype/forest.css";
+import "./player-forest.css";
+import "./player-forest-chapters.css";
+import "./player-forest-polish.css";
+import "./player-forest-lobby.css";
+import "./player-forest-map.css";
+import "./player-game-dialogs.css";
+import "./player-team-camp.css";
+import './mc-demo.css';
+import './player-eod.css';
 
 export const dynamic = "force-dynamic";
 
@@ -31,13 +49,15 @@ async function renderDayOne() {
   }
   catch (error) { initialError = error.status ? error.message : "Unable to load Version 2. Please refresh."; }
   const global = context?.globalCC;
-  return <BubV2Workspace user={{ _id: user._id, name: user.name, role: user.role, cohortId: user.cohortId }}
+  const content = <BubV2Workspace user={{ _id: user._id, name: user.name, role: user.role, cohortId: user.cohortId,
+    ...(user.role==="GAMER"&&user.avatar?{avatarPortrait:avatarImage(avatarFor(user))}:{}) }}
     workspace={{ college: context?.college ? { id: context.college._id, name: context.college.name, slug: context.college.slug, status: context.college.status } : null,
       cohort: { id: user.cohortId || "alpha", name: cohortName || "Your cohort" }, portal, globalCC: context?.globalCC || null }}
     initialList={initialList} initialError={initialError} collegeId={context?.college?._id}
     endpoint={global ? `/api/cc-workspace/${encodeURIComponent(global.collegeId)}/${encodeURIComponent(global.cohortId)}/v2/bub/day1` : "/api/v2/bub/day1"}
     canPrepare={user.role === "CENTRE_COMMAND" && permitted(user, "game:write") && !initialError}
     returnHref={global ? globalCCPath(global.collegeId, global.cohortId) : collegePortalHref(`/${prefix(user.role)}/dashboard${user.role==='GAMER'?'?journey=v1':''}`, portal)} />;
+  return user.role === "GAMER" ? <BubV2PcGate>{content}</BubV2PcGate> : content;
 }
 
 export default async function Page({ searchParams }) {

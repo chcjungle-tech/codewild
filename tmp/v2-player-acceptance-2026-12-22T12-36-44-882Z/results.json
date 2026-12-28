@@ -1,0 +1,92 @@
+{
+  "startedAt": "2026-12-22T12:36:44.898Z",
+  "status": "PASSED",
+  "scope": "Local automated acceptance only; disposable data. No deployment or real-batch approval.",
+  "build": "Previously built .next-check reused",
+  "stages": [
+    {
+      "name": "v2-regression",
+      "status": "PASSED",
+      "startedAt": "2026-12-22T12:36:44.901Z",
+      "log": "D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\v2-regression.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-22T12:38:49.103Z"
+    },
+    {
+      "name": "v1-day1-regression",
+      "status": "PASSED",
+      "startedAt": "2026-12-22T12:38:49.110Z",
+      "log": "D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\v1-day1-regression.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-22T12:39:15.693Z"
+    },
+    {
+      "name": "arrival-discovery-break",
+      "status": "PASSED",
+      "startedAt": "2026-12-22T12:39:15.694Z",
+      "log": "D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\arrival-discovery-break.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-22T12:39:46.500Z"
+    },
+    {
+      "name": "forest-practice-daily",
+      "status": "PASSED",
+      "startedAt": "2026-12-22T12:39:46.502Z",
+      "log": "D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\forest-practice-daily.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-22T12:40:44.312Z"
+    },
+    {
+      "name": "quest-eod-rewards",
+      "status": "PASSED",
+      "startedAt": "2026-12-22T12:40:44.314Z",
+      "log": "D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\quest-eod-rewards.log",
+      "exitCode": 0,
+      "finishedAt": "2026-12-22T12:41:34.558Z"
+    },
+    {
+      "name": "tenant-password-navigation",
+      "status": "PASSED",
+      "startedAt": "2026-12-22T12:46:00.480Z",
+      "log": "D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\tenant-password-navigation-retry-2.log",
+      "previousAttempts": [
+        {
+          "name": "tenant-password-navigation",
+          "status": "FAILED",
+          "startedAt": "2026-12-22T12:41:34.561Z",
+          "log": "D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\tenant-password-navigation.log",
+          "exitCode": 1,
+          "finishedAt": "2026-12-22T12:42:14.288Z"
+        },
+        {
+          "name": "tenant-password-navigation",
+          "status": "FAILED",
+          "startedAt": "2026-12-22T12:44:45.178Z",
+          "log": "D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\tenant-password-navigation-retry-1.log",
+          "exitCode": 1,
+          "finishedAt": "2026-12-22T12:45:23.725Z"
+        }
+      ],
+      "exitCode": 0,
+      "finishedAt": "2026-12-22T12:46:42.425Z"
+    }
+  ],
+  "manualChecks": [
+    "Hosted sign-in and environment configuration",
+    "Physical PC and human screen-reader review",
+    "CC-approved batch content, schedule, roster and reward policy"
+  ],
+  "previousRuns": [
+    {
+      "status": "FAILED",
+      "finishedAt": "2026-12-22T12:42:14.293Z",
+      "error": "tenant-password-navigation failed. See D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\tenant-password-navigation.log"
+    },
+    {
+      "status": "FAILED",
+      "finishedAt": "2026-12-22T12:45:23.727Z",
+      "error": "tenant-password-navigation failed. See D:\\Projects\\Jungle\\tmp\\v2-player-acceptance-2026-12-22T12-36-44-882Z\\tenant-password-navigation-retry-1.log"
+    }
+  ],
+  "finishedAt": "2026-12-22T12:46:42.430Z"
+}

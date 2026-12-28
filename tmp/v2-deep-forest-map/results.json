@@ -1,0 +1,13 @@
+{
+  "passed": 8,
+  "checks": [
+    "New deep-forest terrain is loaded",
+    "Top-view map stays aligned and fits 1920×1080",
+    "Top-view map stays aligned and fits 1440×900",
+    "Top-view map stays aligned and fits 1280×720",
+    "Top-view map stays aligned and fits 1024×600",
+    "Research preview still opens",
+    "No client runtime exceptions",
+    "No game API calls or mutations"
+  ]
+}

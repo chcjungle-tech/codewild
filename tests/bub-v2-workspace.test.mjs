@@ -48,13 +48,15 @@ const detail = {
   accounts: [{ id: "energy", asset: "ENERGY", subjectType: "LEARNER", subjectId: "g0", balance: 5 }, { id: "credits", asset: "QUESTION_CREDITS", subjectType: "GROUP", subjectId: "group-a", balance: 500 }],
   ledger: [{ id: "receipt-energy", accountId: "energy", asset: "ENERGY", amount: 5 }, { id: "receipt-credits", accountId: "credits", asset: "QUESTION_CREDITS", amount: 500 }],
 };
-test("Player enters VOW Day 1 directly with separately owned balances", () => {
+test("Player enters the V2 expedition with Week/Day navigation and separately owned balances", () => {
   const rendered = html(BubV2WorkspaceView, { user: { _id: "g0", name: "Aarav", role: "GAMER" }, detail,
     list: [{ id: "saved-run", name: "December Day 1" }] });
-  for (const phrase of ["Your energy", "Your group credits", "Your flight path", "Meet your group", "Waiting for MC", "Day 2 and Day 3 remain locked", "500"])
+  for (const phrase of ["Your energy", "Your group credits", "Find your own path", "Meet your group", "Waiting for MC", "Voyage of Wilderness", "Play", "500"])
     assert.ok(rendered.includes(phrase), phrase);
   assert.doesNotMatch(rendered, /<details|<summary|<select|Prepare a new session|accountId|saved-run/);
-  assert.match(rendered,/data-scene="day"/);
+  assert.match(rendered,/data-scene="journey"/);
+  assert.doesNotMatch(rendered,/helicopter-right|aerial-clouds|BOARDING PASS|Your flight path/);
+  for(const label of ["Show Expedition","Show Week 1","Show Day 1","Enter full screen"])assert.ok(rendered.includes(`aria-label="${label}"`));
   assert.equal(BUB_V2_TIMELINE.length, 7);
   assert.equal(BUB_V2_TIMELINE.at(-1)[0], "230-240");
 });
@@ -70,7 +72,8 @@ test("CC preparation and MC waiting screens do not expose Player-only assumption
   const readOnlyCC=html(BubV2WorkspaceView,{user:{name:"CC",role:"CENTRE_COMMAND"},detail,canPrepare:false});
   assert.doesNotMatch(readOnlyCC,/Delete session/);
   const empty = html(BubV2WorkspaceView, { user: { name: "Gamer", role: "GAMER" }, error: "Access unavailable" });
-  assert.match(empty, /Your session is being prepared/);
+  assert.match(empty, /VOW title screen/);
+  assert.doesNotMatch(empty, /Your Week 1 expedition|vpp-select-session/);
   assert.match(empty, /role="alert"/);
   const paused = html(BubV2WorkspaceView, { user: { name: "Gamer", role: "GAMER" }, detail, fresh: false });
   assert.match(paused, /class="live-private-region" hidden/);

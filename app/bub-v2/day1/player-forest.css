@@ -1,0 +1,73 @@
+/* Connected V2 Player presentation only. Existing actions and V1 are unchanged. */
+.vff.vpp-game-shell{--vf-ink:#f1efdb;--vf-muted:#b4c4b0;--vf-lime:#d3e7a8;--vf-edge:#b5cf952e;--vf-gold:#e5c98b;background:linear-gradient(#061810e8,#061810dc),url('/brand/vow-deep-wild-fog-v1.webp') center/cover}
+.vff .vpp-world,.vff.vpp-game-shell .vpp-world[data-scene=day]{background:#0c2018!important}
+.vff .vfl-overview{height:100%;min-height:0}.vff .vfl-overview[hidden]{display:none!important}
+.vff .vfl-region,.vff .vfl-week{height:100%;width:100%;position:relative}
+.vff .vfl-region,.vff .vfl-week{background:linear-gradient(90deg,#06190fe6 0%,#06190f99 35%,#06190f0d 70%),linear-gradient(0deg,#06190f88,transparent 40%),url('/images/vow-v2/deep-forest-welcome-v2.webp') center/cover}
+.vff .vfl-entry-world{position:relative;margin-bottom:20px}
+.vff .vfl-title-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;padding:24px;overflow:auto;font-family:"Geist Variable","Segoe UI",sans-serif;color:#fff0ad}
+.vff .vfl-title-logo{width:clamp(180px,30vh,300px);height:auto;flex-shrink:0;margin-bottom:14px;filter:drop-shadow(0 8px 20px #00150980)}
+.vff .vfl-title-screen .vfp-eyebrow{font-size:10px;letter-spacing:2.5px;margin:0 0 12px;color:#f9e8a0}
+.vff .vfl-title-screen h1{font:850 clamp(60px,7vw,96px)/1 "Geist Variable","Segoe UI",sans-serif;letter-spacing:.09em;margin:0;color:#fff2b5;text-shadow:0 3px 20px #00150980}
+.vff .vfl-title-screen h1 span{display:block;font:500 clamp(15px,1.5vw,20px)/1.5 "Geist Variable","Segoe UI",sans-serif;letter-spacing:3px;text-transform:uppercase;margin-top:12px;color:#fff0ad}
+.vff .vfl-title-note{font-size:14px;line-height:1.7;color:#f0df9b;margin:20px 0 24px}
+.vff .vfl-play-button{min-width:180px;min-height:54px;justify-content:center;gap:12px;font:600 16px/1.4 "Geist Variable","Segoe UI",sans-serif;background:#f5e6a6;color:#263b21;box-shadow:0 8px 30px #02180c60}
+.vff .vfl-play-button:hover:not(:disabled){background:#fff2bd;color:#1b2c18}
+.vff .vfl-title-path{font-size:11px;letter-spacing:1px;color:#e8d997;margin-top:20px}
+.vff.vff-title-open{padding:0;background:linear-gradient(180deg,#03170ed9 0%,#03170e26 26%,#03170e66 100%),url('/images/vow-v2/deep-forest-title-v3.webp') center/cover}
+.vff.vff-title-open>.live-private-region{position:relative}
+.vff.vff-title-open .vpp-topbar{position:absolute;top:0;left:26px;width:calc(100% - 52px);border-bottom:0;z-index:4}
+.vff.vff-title-open .vpp-live-scope{position:absolute;top:74px;left:26px;width:calc(100% - 52px);z-index:3}
+.vff.vff-title-open .vpp-world{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent!important}
+.vff.vff-title-open .vfl-title-screen{background:transparent;padding:112px 24px 44px}
+.vff.vff-title-open .vpp-bottom{display:none}
+.vff.vff-title-open>.live-private-region>:is(.vpp-error,.vpp-live-status,.vpp-fullscreen-note){position:absolute;top:108px;left:26px;right:26px;z-index:5;max-height:80px;overflow:auto;margin:0}
+@media(max-height:700px){.vff .vfl-title-logo{width:160px;margin-bottom:10px}.vff .vfl-title-screen .vfp-eyebrow{margin-bottom:10px}.vff .vfl-title-screen h1{font-size:54px}.vff .vfl-title-screen h1 span{margin-top:8px}.vff .vfl-title-note{font-size:13px;margin:10px 0 14px}.vff .vfl-title-path{margin-top:12px}}
+.vff .vfl-region .vfp-welcome{padding:0;max-width:52%;background:transparent;border:0}
+.vff .vfl-region .vfp-welcome h1{font-size:clamp(46px,4.5vw,72px);line-height:1.05;margin:22px 0;color:#f1efdb}
+.vff .vfl-region .vfp-welcome .vpp-primary{margin-top:27px}
+.vff .vfp-region-marker,.vff .vfp-day,.vff .vfp-node{color:var(--vf-ink);font-family:inherit}
+.vff .vfl-week .vpp-destination{position:relative;inset:auto;transform:none;display:flex;width:auto;height:auto}
+.vff .vfl-week .vpp-destination::before,.vff .vfl-week .vpp-destination::after{display:none}
+.vff .vfl-week .bubv2-welcome{background:transparent;border:0;padding:0;box-shadow:none}
+.vff .vfl-week .bubv2-welcome h1{font-size:clamp(30px,3vw,46px);margin:10px 0}
+.vff .vfl-week .vfp-day-1{border-color:#c8dfa2}.vff .vfl-week .vfp-days{gap:22px}
+.vff.vpp-game-shell .vpp-world[data-scene=day] .vpp-day-scene{grid-template-columns:210px minmax(0,1fr);background:#10271e}
+.vff.vpp-game-shell.vff-map-open .vpp-world[data-scene=day] .vpp-day-scene{grid-template-columns:minmax(0,1fr)}
+.vff-map-open .vpp-day-scene>.vpp-activity{display:none!important}
+.vff .vfl-trail{height:100%;min-height:0;overflow:hidden}
+.vff .vfl-trail-expanded{display:grid;grid-template-columns:minmax(0,1fr) 285px}
+.vff .vfl-trail-expanded>.vfl-compact-rail{display:none}
+.vff .vfl-trail-compact>.vfp-map-area,.vff .vfl-trail-compact>.vfp-location{display:none}
+.vff .vfl-compact-rail{display:flex;flex-direction:column;min-height:0;height:100%;padding:24px 18px;background:linear-gradient(#071b13b5,#071b13e0),url('/brand/vow-deep-wild-fog-v1.webp') left center/cover;border-right:1px solid var(--vf-edge)}
+.vff .vfl-map-button{display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:0;color:var(--vf-lime);font-size:11px;flex-shrink:0}
+.vff .vfl-list-button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #9cb67d55;border-radius:6px;background:#143324;color:#d4e4b5;padding:9px;font-size:10px;flex-shrink:0;margin-top:13px}
+.vff .vfl-location-emblem{display:grid;place-items:center;width:60px;height:60px;flex-shrink:0;border-radius:50%;border:1px solid #adc98c70;background:#2a442870;color:var(--vf-gold);margin:30px 0 22px}
+.vff .vfl-compact-rail h2{font:600 28px/1.1 var(--display);margin:10px 0 15px;color:var(--vf-ink)}
+.vff .vfl-compact-rail>p:not(.vfp-eyebrow){font-size:11px;line-height:1.8;color:var(--vf-muted);margin:0 0 19px}
+.vff .vfl-compact-rail .vfl-stage-rail{display:flex;flex-direction:column;gap:5px;padding:0;overflow:auto;flex:1;min-height:0}
+.vff .vfl-stage-rail>button{min-height:41px;border-radius:7px;padding:9px 10px;gap:9px;font-size:11px;flex-shrink:0}
+.vff .vfl-stage-rail>button>span{display:block;flex:1}.vff .vfl-stage-rail>button>svg{flex-shrink:0}
+.vff .vfl-rail-note{display:flex;gap:11px;align-items:center;font-size:10px;line-height:1.6;color:#c0cfa9;flex-shrink:0;padding-top:19px}
+.vff .vfl-trail-expanded .vfp-map-area{min-height:0;height:100%}
+.vff .vfl-trail-expanded .vfp-location{min-height:0}.vff .vfp-location-actions .vpp-primary{width:100%;font-size:12px}
+.vff .vfp-map .vfp-node.is-locked>span{background:#14271bdc;border-color:#809174;color:#b3bca1}.vff .vfp-map .vfp-node:focus-visible{outline:2px solid #e5c98b;outline-offset:5px}
+.vff.vpp-game-shell .vpb-boarding-world .vpp-activity{background:#10271e;border-left:0}
+.vff.vpp-game-shell .vpb-boarding-world .vpp-activity-scroll{padding:24px 34px}
+.vff .vpb-boarding-pass{border-style:solid;border-radius:12px;background:linear-gradient(125deg,#213e29,#112c20)}
+.vff .vpb-pass-stub{border-left-style:solid;background:#1c3825}.vff .vpb-pass-stub::before,.vff .vpb-pass-stub::after{display:none}
+.vff .vpb-radio{border-color:#9cb67d66;background:#163122}.vff .vpb-radio>header{background:#243d29;color:#e4d7ad}.vff .vpb-radio-signal{display:none}
+.vff .vpb-discovery-scene{display:block!important}.vff .vpb-discovery-scene[hidden]{display:none!important}
+.vff .vpb-discovery-scene>.bubv2-pinned-scenario{margin-bottom:22px!important;max-height:none!important;overflow:visible!important}
+.vff .vpb-discovery-scene>.bubv2-pinned-scenario>p{max-height:none!important;overflow:visible!important}
+.vff .vpb-discovery-scene .bubv2-discovery-evidence{padding:0;background:transparent;border:0}
+.vff .vpb-discovery-scene .bubv2-discovery-evidence textarea{min-height:170px}
+.vff .vpb-journal-page .bubv2-handbook-copy{max-height:none!important;overflow:visible!important}
+.vff .vpp-activity-footer{background:#112b20;border-top:1px solid var(--vf-edge);min-height:59px}
+.vff .vff-mist{position:absolute;inset:0;z-index:12;pointer-events:none;opacity:0;background:linear-gradient(#071b10c0,#071b10ed),url('/brand/vow-deep-wild-fog-v1.webp') center/cover;transition:opacity .2s ease-in-out;display:grid;place-items:center}
+.vff .vff-mist.is-closing{opacity:1}.vff .vff-mist.is-opening{opacity:0}.vff .vff-mist>span{font:600 25px var(--display);color:#e3ebc8}
+.vff.vpp-still .vff-mist,.vff.vpp-still .vfp-explorer{transition:none!important;animation:none!important}
+.vff h1[tabindex]:focus-visible{outline:none}
+@media(max-width:1200px){.vff.vpp-game-shell .vpp-world[data-scene=day] .vpp-day-scene{grid-template-columns:180px minmax(0,1fr)}.vff .vfl-trail-expanded{grid-template-columns:minmax(0,1fr) 245px}.vff .vfl-compact-rail{padding:21px 15px}.vff .vfl-compact-rail h2{font-size:25px}.vff.vpp-game-shell .vpb-boarding-world .vpp-activity-scroll{padding:23px}.vff .vfl-week .vfp-days{gap:15px}.vff .vfl-week .vfp-day{min-height:160px;padding:20px 16px}}
+@media(max-height:760px){.vff .vfl-location-emblem{width:47px;height:47px;margin:19px 0 16px}.vff .vfl-compact-rail>p:not(.vfp-eyebrow){margin-bottom:12px;font-size:10px}.vff .vfl-stage-rail>button{min-height:35px;padding:7px;font-size:10px}.vff .vfl-compact-rail h2{font-size:24px;margin-bottom:11px}.vff .vfl-rail-note{padding-top:12px;font-size:9px}.vff .vfl-region .vfp-welcome h1{font-size:48px;margin:15px 0}.vff .vfl-region .vfp-small-note{font-size:9px}.vff .vfl-week{padding-top:25px}.vff .vfl-week .vfp-day{min-height:145px}.vff .vpp-activity-footer{min-height:50px}}
+@media(prefers-reduced-motion:reduce){.vff .vff-mist,.vff .vfp-explorer{transition:none;animation:none}}

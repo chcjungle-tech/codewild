@@ -1,4 +1,5 @@
 "use client";
+import BubV2Inbox from './BubV2Inbox';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Clock3, RefreshCw, ShieldCheck, Users, Wallet, Zap } from "lucide-react";
 import fetch from "@/lib/college-fetch.js";
@@ -30,18 +31,21 @@ export function BubV2WorkspaceView({ user, workspace, list = [], detail, busy = 
   onRefreshTeams = noop, onGroupNamePreview = noop, onRosterLoad = noop, onCancelSetup = noop, canPrepare = false, onDayAction = noop, returnHref = "/gamer/dashboard" }) {
   const player = user.role === "GAMER";
   const [rosterEditing,setRosterEditing]=useState(false);
-  if(player)return <BubV2PlayerJourney key={detail?.programme.id||"choose-session"} user={user} workspace={workspace} list={list} detail={detail} busy={busy} error={error} status={status} fresh={fresh} onSelect={onSelect} onRefresh={onRefresh} onAction={onDayAction} returnHref={returnHref}/>;
-  return <BubV2Shell user={user} workspace={workspace}><div className="bubv2" data-role={user.role}>
+  const playerEntry=useRef("journey"),inboxNavigation=useRef(null);
+  const inboxControl=detail?<BubV2Inbox key={detail.programme.id} inbox={detail.inbox} user={user} sessionName={detail.programme.name} zone={detail.day?.schedule?.timeZone} ready={fresh} onRead={body=>onDayAction("inbox-read",body)} onNavigate={(target,message)=>inboxNavigation.current?.navigate(target,message)??false}/>:null;
+  if(player)return <BubV2PlayerJourney forest initialScene={detail?playerEntry.current:"journey"} onSceneChange={next=>{playerEntry.current=next;}} key={detail?.programme.id||"choose-session"} user={user} workspace={workspace} list={list} detail={detail} busy={busy} error={error} status={status} fresh={fresh} onSelect={id=>{playerEntry.current="day";onSelect(id);}} onRefresh={onRefresh} onAction={onDayAction} returnHref={returnHref}/>;
+  return <BubV2Shell user={user} workspace={workspace} inboxControl={inboxControl} unreadCount={detail?.inbox?.unread||0}><div className="bubv2" data-role={user.role}>
     <div id="bubv2-main" className="bubv2-main" data-roster-editing={rosterEditing}>
       <div className="page-heading bubv2-heading"><div><p className="bubv2-eyebrow">BEFORE YOU BOARD / DAY 1</p>
         <h1>VOW 2.0 · Day 1</h1>
         <p>{player ? "Follow your released activities and keep track of your work." : "Prepare, release and review your classroom day."}</p></div>
-        <button className="btn bubv2-button bubv2-secondary" onClick={onRefresh} disabled={busy}><RefreshCw size={16} /> Refresh</button></div>
+        <div className="v2-inbox-heading-actions"><button className="btn bubv2-button bubv2-secondary" onClick={onRefresh} disabled={busy}><RefreshCw size={16} /> Refresh</button></div></div>
       {error && <div className="bubv2-message bubv2-error" role="alert">{error}</div>}
       {status && <p className="bubv2-status" role="status">{status}</p>}
+      {detail?.testingTime?.active&&<p className="bubv2-message" role="status">Temporary testing mode: clock waits and time limits are paused for this session. Required work and approvals still apply.</p>}
       {!fresh && <p className="bubv2-message" role="status">Checking your current access. Saved session details will return after verification.</p>}
       <PrivateLiveRegion ready={fresh} hideOnBackground={false}>
-        {!player && detail && !preparing ? <BubV2StaffWorkspace key={detail.programme.id} user={user} detail={detail} list={list} busy={busy} canPrepare={canPrepare} onAction={onDayAction} onGroupNamePreview={onGroupNamePreview} onRosterLoad={onRosterLoad} onSelect={onSelect} onOpenSetup={onOpenSetup} onRosterOpenChange={setRosterEditing} /> : <>
+        {!player && detail && !preparing ? <BubV2StaffWorkspace inboxNavigationRef={inboxNavigation} key={detail.programme.id} user={user} detail={detail} list={list} busy={busy} canPrepare={canPrepare} onAction={onDayAction} onGroupNamePreview={onGroupNamePreview} onRosterLoad={onRosterLoad} onSelect={onSelect} onOpenSetup={onOpenSetup} onRosterOpenChange={setRosterEditing} /> : <>
         <section className="bubv2-section bubv2-session-picker" aria-label="Version 2 sessions"><div className="bubv2-section-head"><div><h2>Choose your Day 1 session</h2></div>
           {canPrepare && <button className="btn primary bubv2-button" onClick={onOpenSetup} disabled={busy || preparing}>Prepare a new session <ArrowRight size={16} /></button>}</div>
           {canPrepare && list.length>0 && <p className="bubv2-session-help">Open a session to review it, or use Delete session beside the session you want to remove.</p>}
@@ -134,6 +138,8 @@ export default function BubV2Workspace({ user, workspace, initialList, initialEr
   const dismissNotice=useCallback(()=>setNotice(null),[]);
   const [list, setList] = useState(initialList || []), [detail, setDetail] = useState(null), [options, setOptions] = useState(null),
     [error, setError] = useState(initialError), [status, setStatus] = useState(""), [busy, setBusy] = useState(false), [fresh, setFresh] = useState(true);
+  const inboxReads=useRef(new Map());
+  const mergeInbox=useCallback(inbox=>{if(!inbox?.messages)return inbox;const messages=inbox.messages.map(row=>!row.readAt&&inboxReads.current.has(row.id)?{...row,readAt:inboxReads.current.get(row.id)}:row);return {...inbox,messages,unread:messages.filter(row=>!row.readAt).length};},[]);
   const selected = useRef(user.role==='GAMER'&&initialList?.length===1?initialList[0].id:""), generation = useRef(0), pending = useRef(false), live = useRef(null), ended = useRef(false);
   const request = useCallback(async (suffix = "", body, signal) => {
     const headers = { ...(collegeId ? { "x-codewild-college": collegeId } : {}), ...(body ? { "Content-Type": "application/json" } : {}) };
@@ -145,10 +151,16 @@ export default function BubV2Workspace({ user, workspace, initialList, initialEr
     const token = ++generation.current; const runId = selected.current;
     const result = await request("", null, signal);
     const available=runId&&result.programmes.some(run=>run.id===runId);
-    const current = available ? await request(`?runId=${encodeURIComponent(runId)}`, null, signal) : null;
+    let current=null;
+    if(available){
+      const [snapshot,inbox]=await Promise.allSettled([request(`?runId=${encodeURIComponent(runId)}`,null,signal),request(`?view=inbox&runId=${encodeURIComponent(runId)}`,null,signal)]);
+      if(snapshot.status==='rejected')throw snapshot.reason;
+      if(inbox.status==='rejected'&&[401,403,404].includes(inbox.reason.status))throw inbox.reason;
+      current={...snapshot.value,inbox:inbox.status==='fulfilled'?inbox.value:{messages:[],unread:0,error:'Inbox is temporarily unavailable. Use Refresh to retry.'}};
+    }
     if (ended.current || !alive() || token !== generation.current) return;
     if(runId&&!available){selected.current="";setOptions(null);setStatus("The selected session is no longer available. Choose another session or ask CC to prepare one.");}
-    setList(result.programmes); setDetail(current); setFresh(true); setError("");
+    setList(result.programmes); setDetail(current?{...current,inbox:mergeInbox(current.inbox)}:null); setFresh(true); setError("");
   }, [request]);
   useEffect(() => {
     const updates = createForegroundUpdates({ read: load, interval: 15000, watch: watchBubV2SessionEnd, blocked: () => pending.current,
@@ -179,6 +191,17 @@ export default function BubV2Workspace({ user, workspace, initialList, initialEr
     finally { pending.current = false; setBusy(false); }
   }
   async function dayAction(action, body = {}) {
+    if(action==='inbox-read'){
+      const runId=detail?.programme.id;if(!runId||ended.current)throw new Error('Choose an active session first.');
+      try{
+        const result=await request('',{action,...body,runId});
+        for(const id of body.all?(detail.inbox?.messages||[]).map(row=>row.id):(body.ids||[]))inboxReads.current.set(id,result.readAt||new Date().toISOString());
+        const inbox=await request(`?view=inbox&runId=${encodeURIComponent(runId)}`);
+        for(const row of inbox.messages||[])if(row.readAt)inboxReads.current.set(row.id,row.readAt);
+        if(!ended.current&&selected.current===runId)setDetail(current=>current?.programme.id===runId?{...current,inbox:mergeInbox(inbox)}:current);
+        return result;
+      }catch(failure){if([401,403,404].includes(failure.status))setFresh(false);throw failure;}
+    }
     const deleting=action==="session-delete",runId=deleting?(body.runId||detail?.programme.id):detail?.programme.id;
     if (pending.current || ended.current || !runId || (!detail&&!deleting)) return false;
     // Session selection can delete a specific run without opening its activity
@@ -194,7 +217,11 @@ export default function BubV2Workspace({ user, workspace, initialList, initialEr
         const message="Session deleted. You can prepare a new session; saved work and account history are retained for audit.";
         setStatus(message);notify(message);await reloadAfterSave();return result;
       }
-      const messages = { "roster-update":"Session teams and MCs saved. Energy and credit accounts are unchanged.", "group-name-update": "Team name updated. Saved progress and balances are preserved.", "content-save": "Content draft saved.", "content-approve": "Current content approved for MC opening.",
+      const messages = { "advance-release":"Approved tasks scheduled. Players keep their opening times, deadlines and prerequisites.", "roster-update":"Session teams and MCs saved. Energy and credit accounts are unchanged.", "group-name-update": "Team name updated. Saved progress and balances are preserved.", "content-save": "Content draft saved.", "content-approve": "Current content approved for MC opening.",
+        'daily-demo-save':'Demonstration draft saved privately.','daily-demo-start':'Demonstration started.','daily-demo-share':'Demonstration shared with players.','daily-demo-finish':'MC demonstration finished. Player attendance and balances are unchanged.',
+        'daily-teaching-save':'Demonstration draft saved privately for your teams.','daily-teaching-start':'Demonstration started for your teams.','daily-teaching-share':'Demonstration shared with your assigned teams. Teams keep their release requirements.','daily-teaching-finish':'Demonstration finished for your teams. Player attendance and balances are unchanged.',
+        'daily-teaching-publish':'Demonstration published to your assigned teams.',
+        'stage-discussion-confirm':'Discussion participation confirmed.','practice-review-submit':'Your takeaway is submitted. Practice completes after both takeaways.',
         "day-open": "Day 1 opened.", "sod-release": "SOD released.", "check-in": "Your check-in receipt is saved.",
         "handbook-view": "Current handbook opened.", "handbook-ack": "Your handbook acknowledgement is saved.",
         "sod-view": "Released SOD opened.", "sod-ack": "Your SOD acknowledgement is saved.",

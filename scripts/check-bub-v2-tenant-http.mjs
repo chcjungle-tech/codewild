@@ -11,6 +11,8 @@ import { contextForCollege, closeCollegeConnections } from "../lib/college-regis
 import { hashPassword } from "../lib/password.js";
 import { portInUse } from "./dev-runtime.mjs";
 import { v2ContentFixture } from "../tests/bub-v2-content-fixture.mjs";
+import {createBubV2Models} from '../lib/bub-v2-models.js';
+import {defaultAvatar,avatarImage} from '../lib/avatar.js';
 
 const port = 3196, origin = `http://127.0.0.1:${port}`, checks = [], directory = "tmp/bub-v2-tenant-http";
 const password = "Disposable-VOW-classroom-only-2026!";
@@ -30,7 +32,7 @@ try {
   const second = await platformCreateCollege("v2-owner", { name: "V2 HTTP College B", slug: "v2-http-college-b", startDate: "2026-12-17" });
   const context = await contextForCollege({ _id: first.id });
   for (const [id, role] of [["mc", "MISSION_COMMANDER"], ["mc2", "MISSION_COMMANDER"], ["g0", "GAMER"], ["g1", "GAMER"]]) {
-    await context.models.User.create({ _id: id, name: id, username: id, role, ...(role === "GAMER" ? {teamId:"viper"} : {}), cohortId: "alpha", email: `${id}@v2-qa.invalid` });
+    await context.models.User.create({ _id: id, name: id, username: id, role, ...(role === "GAMER" ? {teamId:"viper"} : {}), ...(id==="g0"?{avatar:defaultAvatar()}:{}), cohortId: "alpha", email: `${id}@v2-qa.invalid` });
     await context.models.Credential.create({ _id: id, passwordHash, mustChangePassword: false });
   }
   await context.models.Team.create({_id:"viper",name:"Viper Syndicate",code:"VPR",cohortId:"alpha",commanderId:"mc"});
@@ -110,10 +112,23 @@ try {
   await request("MC cannot approve curriculum", localApi, { cookie: signed.mc, body: { action: "content-approve", runId, contentVersion: 1, reviewed: true, reason: "MC is not allowed to approve curriculum." }, status: 403 });
   await request("Global CC explicitly approves the saved V2 revision", globalApi(first.id), { cookie: ccCookie, body: { action: "content-approve", runId, contentVersion: 1, reviewed: true, reason: "Approve the synthetic future classroom pack for this isolated HTTP check." } });
   await request("MC cannot open before the configured future class window", localApi, { cookie: signed.mc, body: { action: "day-open", runId, contentVersion: 1 }, status: 409 });
+  if(process.argv.includes('--advance')){
+    const advance={action:'advance-release',runId,contentVersion:1,requestId:randomUUID(),stages:['DAY_OPEN','SOD'],groupIds:[afterName.groups[0].id]};
+    await request('Player cannot authorise advance releases with a real login',localApi,{cookie:signed.g0,body:advance,status:403});
+    await request('Assigned MC authorises opening and SOD before the future class',localApi,{cookie:signed.mc,body:advance});
+    await request('Authenticated advance-release replay is idempotent',localApi,{cookie:signed.mc,body:advance});
+    const waiting=(await request('Early authorisation does not open Player access',localApi+'?runId='+runId,{cookie:signed.g0})).json();
+    assert.equal(waiting.day.state,'APPROVED');assert.equal(waiting.day.canParticipate,false);assert.equal(waiting.day.handbook,null);assert.equal(waiting.day.sod,null);
+    assert.equal(waiting.scheduledReleases.length,2);
+  }
   for (const [role, cookie] of [["MC", signed.mc], ["Player", signed.g0]]) {
     const page = await request(`${role} college V2 page renders through the production server`, "/c/v2-http-college-a/bub-v2/day1", { cookie });
     await writeFile(`${directory}/${role.toLowerCase()}-page.html`,page.text);
     assert.ok(page.text.includes("VOW")&&page.text.includes("Day 1"),`${role} V2 shell retains VOW and Day 1 identification`);
+    if(role==="Player"){
+      assert.ok(page.text.includes(avatarImage(defaultAvatar())),"Player receives the validated rendering of their own saved avatar");
+      checks.push({label:"Player lobby receives its own validated avatar without V1 reward migration",status:200});
+    }
   }
   await request("Global CC V2 page renders in its selected college/cohort context", `/bub-v2/day1?collegeId=${first.id}&cohortId=alpha`, { cookie: ccCookie });
   await request("Duplicate session labels are rejected with real authentication",globalApi(first.id),{cookie:ccCookie,body:{...preparation,runKey:"duplicate-label",name:`  ${preparation.name.toUpperCase()}  `},status:409});
@@ -139,8 +154,13 @@ try {
   checks.push({ label: "V2 actions preserve existing V1 balances and Day 1 evidence", status: "PASS" });
   let navigation;
   if (process.argv.includes("--ui-phase1")) {
+    // This legacy-navigation rehearsal retains the original session controls.
+    await createBubV2Models(context.connection).BubV2Run.updateOne({_id:replacement.id},{$unset:{timingPolicy:1}});
     // Restore only the deliberately revoked disposable MC before the navigation check.
     await context.models.User.updateOne({ _id: "mc" }, { $set: { active: true } });
+    // Navigation exercises the optional custom-scenario editor. The replacement
+    // is a new session and otherwise defaults to the predefined genre bank.
+    await request("CC prepares the replacement navigation fixture without approving or opening it",globalApi(first.id),{cookie:ccCookie,body:{action:"content-save",runId:replacement.id,contentVersion:0,content}});
     const { rehearseV2Navigation } = await import("./check-bub-v2-navigation-browser.mjs");
     navigation = await rehearseV2Navigation({ origin, ccCookie, signed, first, second, context, runId:replacement.id });
   }

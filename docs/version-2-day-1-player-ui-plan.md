@@ -61,6 +61,9 @@ Use the same HUD component for map and activity scenes. Keep energy and group cr
 | P2 — connect arrival and discovery | Connect the approved prototype shell to existing V2 snapshots/actions for check-in, handbook, SOD, offers, genre/question confirmation, explicit Start, draft saving and submission. | Real browser rehearsal follows CC approval → MC open/release → Player discovery, with correct locks, persistence and full timer. |
 | P3 — connect the rest of Day 1 | Connect break, Forest, worked examples, Daily Five, Quest/help and EOD. Wire real account HUD and approved rewards. | A disposable batch completes the full flow, including companion restrictions, late-start break protection, pending marking and operational closure. |
 | P4 — polish and regression | Keyboard/reduced-motion support, responsive tuning, slow network/reconnect handling, transition cleanup, focus and contrast checks. | Unit/component/integration/browser checks pass; V1 behaviour and CC/MC navigation remain intact. |
+| P5 — combined PC acceptance and handover | One repeatable command for V2 and V1 regressions, connected browser journeys and real-password tenant navigation; quick role testing guide. | All automated stages pass with disposable data. Hosted and human acceptance remain explicit separate checks. See [P5 testing guide](version-2-day-1-player-acceptance-p5.md). |
+
+Current device requirement supersedes the original mobile prototype target: connected Player gameplay is PC-only, with a minimum 1024 × 600 window. Phones and tablets are blocked. Staff pages retain responsive layouts.
 
 Build P1 first for the fastest review. Do not make a complete backend rewrite or final artwork production a prerequisite for the prototype. P1 is a demonstrator; it is not proof that the connected workflow is ready for a real batch. Estimate later phases after measuring asset reuse and checking the first prototype on the target devices.
 

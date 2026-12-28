@@ -1,0 +1,98 @@
+{
+  "rows": [
+    {
+      "_id": "ab3840cf29aa243bfcf921f67c194936177a05206eaf8d6f2bf78bb9c7734f6e",
+      "cohortId": "ui-cohort",
+      "programmeId": "codewild-bub-v2",
+      "programmeVersion": 2,
+      "runId": "89aae9f621d0a008f23a72092223db0e9d1eddbb4601159d28d1ff1be29681d8",
+      "userId": "g0",
+      "groupId": "1b4391d5cff310d3285fed9003fbcb7b7a5233277eb8d6536929c2bd5456e0d4",
+      "stage": "DISCUSSION",
+      "contentVersion": 1,
+      "packVersion": 1,
+      "actorId": "mc",
+      "requestId": "72a23ec5-b15e-40c7-bff0-3a71f9abdcf6",
+      "text": "Gamer 01 shared a written comparison and answered a follow-up question.",
+      "evidenceIds": [
+        "6d88f0ecca0cea59663f91cabfff22e602c75da47600039b36668d7c1b741508",
+        "0a3e6cbc811cff20efa1b15c663471809acb2eac731926556de57af37518e9ba",
+        "1391c38a5789d592216b2eb683f213525a077a9afbde9ce1f6ac9c82fc15d9b5"
+      ],
+      "completedAt": "2026-12-26T14:01:36.092Z"
+    },
+    {
+      "_id": "6b35120949fc3c1687c4c847e92678517eb4bad95b3bd7771a67d45a6909e4b0",
+      "cohortId": "ui-cohort",
+      "programmeId": "codewild-bub-v2",
+      "programmeVersion": 2,
+      "runId": "89aae9f621d0a008f23a72092223db0e9d1eddbb4601159d28d1ff1be29681d8",
+      "userId": "g0",
+      "groupId": "1b4391d5cff310d3285fed9003fbcb7b7a5233277eb8d6536929c2bd5456e0d4",
+      "stage": "PRACTICE_1",
+      "contentVersion": 1,
+      "packVersion": 1,
+      "actorId": "g0",
+      "requestId": "d0645f36-9733-48e7-b027-3ab63a1ef779",
+      "text": "I learned to verify a Discovery finding against evidence and describe what remains uncertain.",
+      "exampleId": "example-1",
+      "publicationKey": "df8652958a2bab3a9c495da2e79bc325a9b2d73183292b873895268d72da80bb",
+      "publication": {
+        "prompt": "",
+        "notes": "",
+        "understanding": "Shared demo understanding 1",
+        "chatLink": "https://chatgpt.com/share/demo-example-1",
+        "at": "2026-12-26T14:01:34.235Z",
+        "by": "mc",
+        "mcName": "Maya",
+        "mode": "PUBLISH"
+      },
+      "evidenceIds": [],
+      "completedAt": "2026-12-26T14:01:36.894Z"
+    }
+  ],
+  "client": {
+    "requests": [
+      {
+        "body": {
+          "action": "practice-review-submit",
+          "contentVersion": 1,
+          "packVersion": 1,
+          "exampleId": "example-1",
+          "publicationKey": "df8652958a2bab3a9c495da2e79bc325a9b2d73183292b873895268d72da80bb",
+          "text": "I learned to verify a Discovery finding against evidence and describe what remains uncertain.",
+          "requestId": "d0645f36-9733-48e7-b027-3ab63a1ef779",
+          "runId": "89aae9f621d0a008f23a72092223db0e9d1eddbb4601159d28d1ff1be29681d8"
+        },
+        "response": {
+          "success": true,
+          "stage": "PRACTICE_1",
+          "completionId": "6b35120949fc3c1687c4c847e92678517eb4bad95b3bd7771a67d45a6909e4b0",
+          "completedAt": "2026-12-26T14:01:36.894Z"
+        }
+      },
+      {
+        "body": {
+          "action": "practice-review-submit",
+          "contentVersion": 1,
+          "packVersion": 1,
+          "exampleId": "example-2",
+          "publicationKey": "5156b96f05737048d47b42630b46a89c47c428eaba3e77cb16f87bb2b8502159",
+          "text": "I learned to explain the Network and Cache connection in my own words using a checked example.",
+          "requestId": "5d1ae2b6-c830-4232-b8cd-429cd5e4095b",
+          "runId": "89aae9f621d0a008f23a72092223db0e9d1eddbb4601159d28d1ff1be29681d8"
+        },
+        "response": {
+          "error": "Wait for your released worked example."
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "label": "Submit takeaway 2",
+        "disabled": false,
+        "hidden": false
+      }
+    ]
+  }
+}

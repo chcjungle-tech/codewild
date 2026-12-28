@@ -10,7 +10,7 @@ import GlobalCCScopeBar from "./GlobalCCScopeBar";
 import { platformApi } from "@/lib/platform-client.js";
 const icons = {Radar, Radio, Network, ShieldCheck, Zap, FileBarChart, SquareTerminal, BookOpen, CalendarDays, Bell, Columns3};
 const globalPages = [["colleges",Building2,"All colleges"],["administrators",ShieldCheck,"CC accounts"],["recovery",Mail,"Recovery"],["activity",Activity,"Activity"],["account",KeyRound,"Account"]];
-export default function CmsShell({admin, scope, college, screen, view = "colleges", onGlobalNavigate, onCollegeChange, onCohortChange, onLogout, signingOut, title, actions, children, dialogs}) {
+export default function CmsShell({admin, scope, college, screen, view = "colleges", onGlobalNavigate, onCollegeChange, onCohortChange, onLogout, signingOut, title, actions, children, dialogs, v2UnreadCount=0}) {
   const [mobile,setMobile]=useState(false);
   const [loggingOut,setLoggingOut]=useState(false),[logoutError,setLogoutError]=useState("");
   async function logout(){if(onLogout)return onLogout();if(loggingOut)return;setLoggingOut(true);try{await platformApi("auth/logout",{body:{}});window.location.assign("/platform");}catch(error){setLogoutError(error.message);setLoggingOut(false);}}
@@ -30,7 +30,7 @@ export default function CmsShell({admin, scope, college, screen, view = "college
         {scope?.collegeId && <>
         <div className="pa-sidebar-caption">COLLEGE TOOLS</div><p className="cms-nav-context">{college?.name || "Choose a college to get started"}</p>
         <nav aria-label="College tools">{cmsCollegeNavigation.map(([code,path,label,icon])=>{const Icon=icons[icon] || ShieldCheck,active=screen===path;return collegeReady&&!forced?<Link prefetch={false} key={code} href={globalCCPath(scope.collegeId,scope.cohortId,path)} className={`cms-nav-link ${active?"is-active":""}`} aria-current={active?"page":undefined} onClick={()=>setMobile(false)}><Icon size={17}/><span>{label}</span></Link>:<span key={code} className="cms-nav-link is-disabled" aria-disabled="true"><Icon size={17}/><span>{label}</span></span>;})}</nav>
-        {collegeReady&&!forced&&<Link prefetch={false} className="cms-nav-link" href={`/bub-v2/day1?collegeId=${encodeURIComponent(scope.collegeId)}&cohortId=${encodeURIComponent(scope.cohortId)}`}><BookOpen size={17}/><span>Version 2 · Day 1</span></Link>}
+        {collegeReady&&!forced&&<Link prefetch={false} className="cms-nav-link" href={`/bub-v2/day1?collegeId=${encodeURIComponent(scope.collegeId)}&cohortId=${encodeURIComponent(scope.cohortId)}`}><BookOpen size={17}/><span>Version 2 · Day 1</span>{screen==="bub-v2-day1"&&v2UnreadCount>0&&<i className="v2-unread-dot" role="img" aria-label="Unread V2 updates"/>}</Link>}
         </>}
       </div>
       <div className="pa-sidebar-foot"><div className="pa-admin-identity"><span className="pa-avatar">{admin.name?.[0]||"C"}</span><div><strong>{admin.name}</strong><small title={admin.email}>CC · {admin.email}</small></div></div><NavLogoutButton busy={signingOut||loggingOut} onClick={logout}/>{logoutError&&<p role="alert">{logoutError}</p>}</div>

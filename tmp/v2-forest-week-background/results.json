@@ -1,0 +1,11 @@
+{
+  "matchingWelcomeAndWeek": true,
+  "layouts": [
+    1920,
+    1440,
+    1024
+  ],
+  "dayOneMapUnchanged": true,
+  "runtimeErrors": [],
+  "scope": "Asset-only isolated preview with connected CSS; no workflow regression rerun."
+}

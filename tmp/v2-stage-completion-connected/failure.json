@@ -1,0 +1,93 @@
+{
+  "message": "Second takeaway did not save",
+  "checks": [
+    "Workspace uses VOW branding and the existing expedition theme",
+    "CC sees five existing teams and assigned MC for 25 learners",
+    "Refreshing saved teams preserves CC's preparation note",
+    "Preparation reuses assigned MCs without new group or move controls",
+    "CC preparation saves and opens the actual saved account view",
+    "UI preparation created exactly 25 energy and five credit accounts",
+    "One UI save created one prepared run",
+    "No dropdowns or disclosure controls",
+    "CC desktop has no horizontal overflow",
+    "Predefined bank replaces mandatory CC scenario authoring",
+    "CC reviews the bank one question at a time",
+    "Predefined bank review fits a phone",
+    "CC approves induction and the predefined bank without twelve scenarios",
+    "CC content editor fits a 768px tablet",
+    "CC approves all required packs before advance releases",
+    "New session uses advance controls rather than disabled clock-gated release buttons",
+    "MC can still open the approved Forest discussion guide",
+    "MC teaching briefing retains both demonstrations and private answer equivalents",
+    "Advance controls fit 1440px",
+    "Advance controls fit 768px",
+    "Advance controls fit 390px",
+    "Advance controls fit 320px",
+    "One individual release schedules the day without opening it early",
+    "Bulk confirmation names all assigned groups and the scheduled tasks",
+    "Cancelling bulk confirmation schedules no additional task",
+    "Bulk scheduling creates two session releases and eight releases for each of five groups",
+    "Successful scheduling shows a positive save notice",
+    "CC schedule is frozen after advance authorization",
+    "Player sees a temporary testing notice before the scheduled class opening",
+    "Check-in, handbook and SOD complete without the 35-minute wait",
+    "Discovery has no visible countdown and keeps its independent submission form",
+    "Testing break is explicitly skipped rather than pretending ten minutes elapsed",
+    "Three originals keep the explorer at Forest while Discussion, Practice and Daily Five are locked",
+    "Forest explains the group wait and hides exploration when no cards are configured",
+    "Early browser approval leaves Daily Five locked and creates no quiz attempt",
+    "Simultaneous later releases keep the explorer and Continue button at Discussion",
+    "MC sees all assigned teams together without a team-by-team demonstration selector",
+    "MC has Save and Publish without Start or Finish demonstration controls",
+    "MC question is prominent and full width at 1440px",
+    "MC question is prominent and full width at 1280px",
+    "MC question is prominent and full width at 1024px",
+    "Pausing while typing an incomplete link does not auto-save, disable inputs or show an error",
+    "Example 1 has only the player-matching fields",
+    "Example 1 saves privately before publishing",
+    "Example 1 is published to every assigned team with the MC name",
+    "Example 1 presentation shows the shared question and notes",
+    "Example 1 explains its Published state and leaves both example tabs enabled",
+    "Switching examples preserves the Discovery draft and the previous published copy",
+    "Switching back also preserves the unsaved Forest draft",
+    "Saving one example keeps navigation protection for unsaved work in the other",
+    "MC can switch examples while an explicit save is still returning",
+    "Saved changes can be published again without locking example navigation",
+    "Example 2 has only the player-matching fields",
+    "Example 2 saves privately before publishing",
+    "Example 2 is published to every assigned team with the MC name",
+    "Example 2 presentation shows the shared question and notes",
+    "Example 2 explains its Published state and leaves both example tabs enabled",
+    "Both examples publish without creating teaching Start or Finish records",
+    "Publishing both examples earns no Discussion or Practice ticks",
+    "Player sees that Discussion needs an observed contribution",
+    "MC confirmation creates the Discussion tick and recommends Practice",
+    "Player sees published Discovery work with the MC name and publication time",
+    "One takeaway leaves Practice incomplete and keeps its modal open",
+    "Player sees the completed Forest example with only the independent explanation",
+    "Both worked examples are readable without demonstration timers"
+  ],
+  "pages": [
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nEXPEDITION COUNCIL\nDashboard\nCC02\nManage college\nCM\nExpedition setup\nCC01\nExpedition code\nCC03\nJungle events\nCC04\nExpedition records\nCC05\nProject reviews\nCC06\nPlayer monitor\nCC07\nTeam messages\nCC08\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nLeena\nCentre Command\nLog out\nDay 1\nLeena\nCentre Command\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nDaily Five pack approved for MC release.\n\nTemporary testing mode: clock waits and time limits are paused for this session. Required work and approvals still apply.\n\nCURRENT SESSION\nVOW Day 1\n\n26 Dec, 14:30 – 26 Dec, 18:30\n\nOpen\nChange session\nManage teams and MCs\nDelete\nSession and balance rules\nOverview\nContent\nGroups\nReviews\nRewards\nDay 1 basics\nForest\nDaily Five\nDay 1 basics\nContent approval guidance\n\nYou have read-only access to this content.\n\nSchedule and content are locked because MC has opened Day 1. Saved deadlines and learner receipts must keep their original schedule.\n\nRevision 1\nPredefined bank · seven random genres per player\nClass schedule\nHandbook and SOD\nDiscovery questions\nConfigure Day 1 content\nClass date\nChoose date\nClass start time\nChoose time\nClassroom time zone\nCoordinated Universal Time — UTC (UTC)\nSaved classroom time zone. The schedule is read-only.\n\nDay 1 lasts 240 minutes. MC can schedule approved tasks in advance. Players keep their scheduled openings; SOD opens from minute 35.\n\nSaved history: revision 1. Earlier revisions are retained.\n\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nGUIDE’S LOOKOUT\nDashboard\nMC01\nManage players\nCM\nTrail objectives\nMC02\nRescue camp\nMC03\nHonour nominations\nMC04\nProject reviews\nMC05\nPlayer monitor\nMC06\nTeam messages\nMC07\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nMaya\nMission Commander\nLog out\nBefore You Board\nDay 1\nMaya\nMission Commander\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nDiscussion participation confirmed.\n\nTemporary testing mode: clock waits and time limits are paused for this session. Required work and approvals still apply.\n\nCURRENT SESSION\nVOW Day 1\n\n26 Dec, 14:30 – 26 Dec, 18:30\n\nOpen\nChange session\nSession and balance rules\nToday\nLearners\nReleases\nDemonstrations\nQuestions\nClose day\nGroup in view\nGroup 3\nGroup 4\nGroup 1\nGroup 2\nGroup 5\nChoose a learner\nFind learner\nGamer 01\nGroup 1\nGamer 02\nGroup 1\nGamer 03\nGroup 1\nGamer 04\nGroup 1\nGamer 05\nGroup 1\nCompletion\nInduction\nDiscovery\nForest\nDaily Five\nBrowser access\nDiscussion and Practice · Gamer 01\nDiscussion · Completed\n\nParticipation confirmed by MC · 26 Dec, 14:01\n\nGamer 01 shared a written comparison and answered a follow-up question.\n\nPractice · In progress\n\nPlayers submit their own takeaway for each of the two published examples. Publishing or opening an example does not mark Practice complete.\n\nExample 1 · Takeaway submitted\n\nI learned to verify a Discovery finding against evidence and describe what remains uncertain.\n\nExample 2 · Not submitted\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to activity\n\nTemporary testing mode · no clock waits or time limits · ends 26 Dec, 15:01\n\nG0\nGamer 01\nGroup 1\nExpedition\nWeek 1\nDay 1\n\nYour takeaway is submitted. Practice completes after both takeaways.\n\nYour energy\n5 / 5\nGroup credits\n500\nTrophies\nPending\n\nWEEK 1 · DAY 1\n\nDiscover & connect\nUnsaved work kept on this page\nWeek 1\nHelp\nAll checkpoints\nOpen Practice\n\nDAY 01 · DISCOVER & CONNECT\n\nFind your own path.\n\nChoose a location. Your real task progress is shown below.\n\n01 · Check-in\n02 · Handbook\n03 · SOD\n04 · Your route\n05 · Mission\n06 · Discovery\n07 · Break\n08 · Forest · 3/3 originals\n09 · Discussion\n10 · Practice\n11 · Daily Five\n12 · EOD\nYOU\nWEEK 1 · DAY 1 / 10 / 12\nSee the thinking\nVOW 2.0\nSee the thinking\nTesting mode · no time limits\nClock waits are paused. Required work and MC approvals still apply.\n\nDAY 1 · GUIDE’S CLEARING\n\nWatch the thinking take shape.\nTwo MC-led demonstrations. Guided practice, without a score.\n2 / 2 examples released\nWorked example 1\nWorked example 2\nEXAMPLE 2 · NOT A QUIZ QUESTION\nTHE QUESTION\nSynthetic worked example 2\n\nUNSCORED DEMO 2: investigate a distinct fictional teaching example.\n\nMC WALKTHROUGH\nWalk through the thinking\nUNSCORED WALKTHROUGH 2: demonstrate a reasoned approach, checks and limitations. This is not a Daily Five answer key.\n\nLearning demonstration · your takeaway is unscored\n\nFOREST DEMONSTRATION\n\nPublished demonstration\nPublished by Maya\nMission Commander\nPublished 26 Dec, 14:01 UTC\nYour independent explanation\n\nShared demo understanding 2\n\nPublished work is read-only. It does not submit your work or award rewards.\n\nYour takeaway · example 2\n\nAfter watching MC and reading the published example, explain one thing you learned in your own words. Both takeaways complete Practice. This is unscored.\n\nWhat did you learn?\nSubmit takeaway 2\nAt least 20 characters · your submitted takeaway is kept as evidence.\nContinue to Daily Five\n\nUnsaved work · save or copy before leaving this page\n\nHelp & Question Quest",
+        "alerts": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "message": "Approved early browser status did not update",
+  "checks": [
+    "Workspace uses VOW branding and the existing expedition theme",
+    "CC sees five existing teams and assigned MC for 25 learners",
+    "Refreshing saved teams preserves CC's preparation note",
+    "Preparation reuses assigned MCs without new group or move controls",
+    "CC preparation saves and opens the actual saved account view",
+    "UI preparation created exactly 25 energy and five credit accounts",
+    "One UI save created one prepared run",
+    "No dropdowns or disclosure controls",
+    "CC desktop has no horizontal overflow",
+    "Predefined bank replaces mandatory CC scenario authoring",
+    "CC reviews the bank one question at a time",
+    "Predefined bank review fits a phone",
+    "CC approves induction and the predefined bank without twelve scenarios",
+    "CC content editor fits a 768px tablet",
+    "CC approves all required packs before advance releases",
+    "New session uses advance controls rather than disabled clock-gated release buttons",
+    "MC can still open the approved Forest discussion guide",
+    "MC teaching briefing retains both demonstrations and private answer equivalents",
+    "Advance controls fit 1440px",
+    "Advance controls fit 768px",
+    "Advance controls fit 390px",
+    "Advance controls fit 320px",
+    "One individual release schedules the day without opening it early",
+    "Bulk confirmation names all assigned groups and the scheduled tasks",
+    "Cancelling bulk confirmation schedules no additional task",
+    "Bulk scheduling creates two session releases and eight releases for each of five groups",
+    "Successful scheduling shows a positive save notice",
+    "CC schedule is frozen after advance authorization",
+    "Player sees a temporary testing notice before the scheduled class opening",
+    "Check-in, handbook and SOD complete without the 35-minute wait",
+    "Discovery has no visible countdown and keeps its independent submission form",
+    "Testing break is explicitly skipped rather than pretending ten minutes elapsed",
+    "Three originals keep the explorer at Forest while Discussion, Practice and Daily Five are locked",
+    "Forest explains the group wait and identifies optional exploration"
+  ],
+  "pages": [
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nEXPEDITION COUNCIL\nDashboard\nCC02\nManage college\nCM\nExpedition setup\nCC01\nExpedition code\nCC03\nJungle events\nCC04\nExpedition records\nCC05\nProject reviews\nCC06\nPlayer monitor\nCC07\nTeam messages\nCC08\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nLeena\nCentre Command\nLog out\nDay 1\nLeena\nCentre Command\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nDaily Five pack approved for MC release.\n\nTemporary testing mode: clock waits and time limits are paused for this session. Required work and approvals still apply.\n\nCURRENT SESSION\nVOW Day 1\n\n26 Dec, 07:56 – 26 Dec, 11:56\n\nOpen\nChange session\nManage teams and MCs\nDelete\nSession and balance rules\nOverview\nContent\nGroups\nReviews\nRewards\nDay 1 basics\nForest\nDaily Five\nDay 1 basics\nContent approval guidance\n\nYou have read-only access to this content.\n\nSchedule and content are locked because MC has opened Day 1. Saved deadlines and learner receipts must keep their original schedule.\n\nRevision 1\nPredefined bank · seven random genres per player\nClass schedule\nHandbook and SOD\nDiscovery questions\nConfigure Day 1 content\nClass date\nChoose date\nClass start time\nChoose time\nClassroom time zone\nCoordinated Universal Time — UTC (UTC)\nSaved classroom time zone. The schedule is read-only.\n\nDay 1 lasts 240 minutes. MC can schedule approved tasks in advance. Players keep their scheduled openings; SOD opens from minute 35.\n\nSaved history: revision 1. Earlier revisions are retained.\n\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nGUIDE’S LOOKOUT\nDashboard\nMC01\nManage players\nCM\nTrail objectives\nMC02\nRescue camp\nMC03\nHonour nominations\nMC04\nProject reviews\nMC05\nPlayer monitor\nMC06\nTeam messages\nMC07\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nMaya\nMission Commander\nLog out\nBefore You Board\nDay 1\nMaya\nMission Commander\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nApproved tasks scheduled. Players keep their opening times, deadlines and prerequisites.\n\nTemporary testing mode: clock waits and time limits are paused for this session. Required work and approvals still apply.\n\nCURRENT SESSION\nVOW Day 1\n\n26 Dec, 07:56 – 26 Dec, 11:56\n\nOpen\nChange session\nSession and balance rules\nToday\nLearners\nReleases\nQuestions\nClose day\nGroup in view\nGroup 3\nGroup 4\nGroup 1\nGroup 2\nGroup 5\nSchedule classroom releases\n\nRelease approved tasks now. Players enter each task at its scheduled time, after its prerequisites. Their deadlines and protected breaks stay in place.\n\nApply releases to\nSelected group\nAll my groups\n\nGroup 3, Group 4, Group 1, Group 2, Group 5\n\nRelease all approved tasks\nInduction and SOD\nForest stages\nExamples and quiz\nQuestions and EOD\n\nStage status below is for Group 3. Opening and SOD apply to the whole session. Other tasks apply to the groups selected above.\n\nDay 1 opening\nAvailable\n\nPlayers keep their scheduled opening and prerequisites.\n\nOpens 26 Dec, 07:26\nRelease for remaining groups\nSOD\nAvailable\n\nPlayers keep their scheduled opening and prerequisites.\n\nOpens 26 Dec, 07:26\nRelease for remaining groups\n\nCC approvals are required for each pack. Scheduling freezes the approved content. Browser approval, marking, rewards and closing the day remain separate actions.\n\nApproved MC briefing · revision 1\n\nReview the approved handbook and announcement before welcoming learners. Players see SOD only after you release it.\n\nGamer Code\nBUB Day 1\nApproved SOD\n\nSynthetic Gamer Code: use your own account, respect others and ask for clarification when a rule is unclear.\n\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to activity\n\nTemporary testing mode · no clock waits or time limits · ends 26 Dec, 08:26\n\nG0\nGamer 01\nGroup 1\nExpedition\nWeek 1\nDay 1\n\nMain-game browser request saved. Show your code to MC.\n\nYour energy\n5 / 5\nGroup credits\n500\nTrophies\nPending\n\nWEEK 1 · DAY 1\n\nDiscover & connect\nYour saved forest journey\nWeek 1\nHelp\nAll checkpoints\nReview Forest\n\nDAY 01 · DISCOVER & CONNECT\n\nFind your own path.\n\nChoose a location. Your real task progress is shown below.\n\n01 · Check-in\n02 · Handbook\n03 · SOD\n04 · Your route\n05 · Mission\n06 · Discovery\n07 · Break\n08 · Forest · 3/3 originals\n09 · Discussion\n10 · Practice\n11 · Daily Five\n12 · EOD\nYOU",
+        "alerts": []
+      }
+    }
+  ]
+}

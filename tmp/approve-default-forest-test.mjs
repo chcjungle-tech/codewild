@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {MongoClient,BSON} from 'mongodb';
+import {createHash,randomUUID} from 'node:crypto';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {mongoNetworkOptions} from '../lib/mongo-network.js';
+import {inCollege,closeCollegeConnections} from '../lib/college-registry.js';
+import {models} from '../lib/db.js';
+import {bubV2Identity} from '../lib/bub-v2-access.js';
+import {bubV2Action} from '../lib/bub-v2-foundation.js';
+import {blankV2Forest,v2ForestReadiness} from '../lib/bub-v2-forest-rules.js';
+const runId='1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c',scope={runId,cohortId:'alpha'};
+const hash=value=>createHash('sha256').update(BSON.serialize({value})).digest('hex');
+const client=new MongoClient(process.env.MASTER_MONGODB_URI||process.env.MONGODB_URI,{...mongoNetworkOptions(),serverSelectionTimeoutMS:10000});
+try{
+ await client.connect();
+ const registry=client.db(process.env.MASTER_DB_NAME||'jungle_platform').collection('colleges');
+ const college=await registry.findOne({_id:'980544aa-d457-4358-a2b4-288eedf00ef3',slug:'college-for-test',status:'ACTIVE'});
+ assert.equal(college?.dbName,'codewild');assert.equal(college.connectionProfile,'LEGACY');assert.equal(await registry.countDocuments({dbName:college.dbName}),1);
+ const db=client.db(college.dbName),c=n=>db.collection('cwBubV2'+n);
+ const run=await c('Run').findOne({...scope,_id:runId});
+ // Run documents carry their identity in _id, not runId.
+ const actualRun=run||await c('Run').findOne({_id:runId,cohortId:'alpha',state:{$ne:'DELETED'}});
+ assert.equal(actualRun?.name,'VOW Day 1');assert.equal(actualRun.timingPolicy,'scheduled-player-openings-v1');
+ const day=await c('Day').findOne(scope),revision=await c('ContentRevision').findOne({...scope,contentVersion:day?.contentVersion});
+ assert.equal(day?.state,'OPEN');assert.equal(day.contentVersion,2);assert.equal(day.approval?.contentVersion,2);
+ assert.equal(revision.content.schedule.date,'2026-12-24');assert.equal(revision.content.schedule.startTime,'16:00');
+ assert.equal(await c('ForestPack').countDocuments(scope),0,'Existing Forest pack found; do not overwrite it');assert.equal(await c('ForestContent').countDocuments(scope),0);
+ const groups=await c('Group').find(scope).toArray();assert.equal(groups.length,6);assert.ok(groups.every(g=>g.commanderId==='usr_mc01'));
+ const protectedNames=['Account','Ledger','Enrollment','Group','LearnerDay','DiscoveryAttempt','GenreChoices','ForestResponse','ForestEvidence','ForestDiscovery','DailyAttempt','DailyRevision','DailySession','QuestEntry','Eod','Mastery','RewardState'];
+ const protectedData=Object.fromEntries(await Promise.all(protectedNames.map(async n=>[n,await c(n).find(scope).sort({_id:1}).toArray()])));
+ const users=await db.collection('users').find().sort({_id:1}).toArray(),content=blankV2Forest();assert.deepEqual(v2ForestReadiness(content),[]);
+ const operationId=randomUUID(),backup=resolve('.data/operations/college-for-test-default-forest',operationId);await mkdir(backup,{recursive:true});
+ await writeFile(join(backup,'before.bson'),BSON.serialize({day,revision,groups,protectedData,userRecordsHash:hash(users)}),{flag:'wx',mode:0o600});
+ await inCollege('college-for-test',async()=>{
+  const cc=await models.User.findById(day.approval.by).lean(),mc=await models.User.findById('usr_mc01').lean();
+  assert.equal(cc?.role,'CENTRE_COMMAND');assert.equal(mc?.role,'MISSION_COMMANDER');await bubV2Identity(cc,null,true);await bubV2Identity(mc);
+  const base={runId,contentVersion:day.contentVersion};
+  const saved=await bubV2Action(cc,'forest-content-save',{...base,packVersion:0,requestId:randomUUID(),content});
+  await bubV2Action(cc,'forest-content-approve',{...base,packVersion:saved.packVersion,requestId:randomUUID(),reviewed:true,reason:'User requested CC approval of the predefined Network, Cache, Connection prompts and discussion guide for college-for-test unit testing. Players find their own examples; optional exploration cards remain empty.'});
+  const released=await bubV2Action(mc,'advance-release',{...base,forestVersion:saved.packVersion,requestId:randomUUID(),stages:['FOREST','CONNECTION','DISCUSSION'],groupIds:groups.map(g=>g._id)});
+  const pack=await c('ForestPack').findOne(scope),stored=await c('ForestContent').findOne({...scope,packVersion:saved.packVersion});
+  assert.equal(pack.state,'RELEASED');assert.deepEqual(stored.content,content);assert.equal(pack.approval.actorId,cc._id);
+  const auth=await c('AdvanceRelease').find({...scope,stage:{$in:['FOREST','CONNECTION','DISCUSSION']}}).toArray();assert.equal(auth.length,18);assert.ok(auth.every(a=>a.actorId===mc._id&&a.packVersion===saved.packVersion));
+  assert.equal(hash(await db.collection('users').find().sort({_id:1}).toArray()),hash(users),'V1 users changed');
+  for(const n of protectedNames)assert.equal(hash(await c(n).find(scope).sort({_id:1}).toArray()),hash(protectedData[n]),`${n} changed during operation; inspect concurrent activity`);
+  const result={college:'college-for-test',session:actualRun.name,cc:cc.name,mc:mc.name,packVersion:pack.packVersion,state:pack.state,stages:released.stages,groups:groups.length,authorizations:auth.length,optionalCards:content.fruits.length,playerProgressAndBalancesUnchanged:true,version1UsersUnchanged:true,backup};
+  await writeFile(join(backup,'result.json'),JSON.stringify(result,null,2),{flag:'wx',mode:0o600});console.log(JSON.stringify(result,null,2));
+ });
+}catch(e){console.error('Forest operation stopped: '+(e.message||e.name));process.exitCode=1;}finally{await closeCollegeConnections();await client.close();}

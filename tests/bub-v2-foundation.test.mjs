@@ -5,7 +5,7 @@ import { connect, models, createModels } from "../lib/db.js";
 import { runWithCollege } from "../lib/college-context.js";
 import { createBubV2Models, bubV2Models } from "../lib/bub-v2-models.js";
 import { prepareBubV2, bubV2Snapshot, bubV2Action, bubV2PreparationOptions } from "../lib/bub-v2-foundation.js";
-import { programmeVersion, BUB_V2_GENRES } from "../lib/bub-v2-policy.js";
+import { programmeVersion, BUB_V2_GENRES, BUB_V2_PROGRAMME } from "../lib/bub-v2-policy.js";
 import { bubV2SessionUser } from "../lib/bub-v2-session.js";
 import { signToken } from "../lib/session-token.js";
 import { createBubV2Handler } from "../lib/bub-v2-http.js";
@@ -143,6 +143,28 @@ test("Version 2 preparation, account isolation, permissions and API boundary", {
       await assert.rejects(bubV2Snapshot(g0, { runId: "v1-original" }), error => error.status === 404);
       for (const action of ["spend-energy", "spend-credits", "refund", "award", "release"])
         await assert.rejects(bubV2Action(cc, action, { runId, amount: 1 }), /unavailable/);
+    });
+
+    await t.test("Team Camp shares only own-team energy and safe progress without broadening account access", async () => {
+      const group=await db.BubV2Group.findOne({runId,members:'g0'}).lean();
+      const scope={runId,cohortId:cc.cohortId,programmeId:BUB_V2_PROGRAMME,programmeVersion:2};
+      const peerEnergy=await db.BubV2Account.findOne({runId,subjectId:'g1',asset:'ENERGY'}).lean();
+      const ledgerBefore=JSON.stringify(await db.BubV2Ledger.find({runId}).sort({_id:1}).lean());
+      await db.BubV2Account.updateOne({_id:peerEnergy._id},{$set:{balance:3}});
+      await db.BubV2ForestResponse.create({...scope,_id:'private-peer-original',packVersion:1,userId:'g1',groupId:group._id,activity:'NETWORK',draftVersion:1,draft:'SECRET PEER DRAFT',originalId:'peer-evidence',originalText:'SECRET PEER ANSWER',originalAt:new Date()});
+      try{
+        const view=await bubV2Snapshot(g0,{runId}),team=view.teamCamp;
+        assert.deepEqual(team.members.map(row=>row.id).sort(),['g0','g1']);
+        assert.equal(team.members.find(row=>row.id==='g1').energy,3);
+        assert.equal(team.members.find(row=>row.id==='g1').checkpoint,'Forest · 1/3 originals');
+        assert.deepEqual(Object.keys(team.members[0]).sort(),['checkpoint','energy','id','name']);
+        assert.equal(team.credits.balance,500);assert.equal(team.commanderName,'mc');
+        assert.ok(!JSON.stringify(team).includes('SECRET'));assert.ok(!JSON.stringify(team).includes('g2'));
+        assert.deepEqual(view.accounts.filter(row=>row.subjectType==='LEARNER').map(row=>row.subjectId),['g0']);
+        assert.ok(!view.ledger.some(row=>row.accountId===peerEnergy._id));
+        assert.equal((await bubV2Snapshot(mc,{runId})).teamCamp,undefined);
+        assert.equal(JSON.stringify(await db.BubV2Ledger.find({runId}).sort({_id:1}).lean()),ledgerBefore);
+      }finally{await db.BubV2Account.updateOne({_id:peerEnergy._id},{$set:{balance:5}});await db.BubV2ForestResponse.deleteOne({_id:'private-peer-original'});}
     });
 
     await t.test("second V2 run does not reset or duplicate first-run balances", async () => {

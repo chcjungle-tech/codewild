@@ -1,0 +1,48 @@
+/* F4: connected V2 forest only; no V1 selectors or device-policy changes. */
+.vff .vfl-explorer-track{position:absolute;inset:0;z-index:3;pointer-events:none;transition-property:transform;transition-timing-function:linear}
+.vff .vfl-explorer-track.is-walking{will-change:transform}
+.vff.vpp-motion-full .vfl-explorer-track{transition:transform var(--vfl-hop,180ms) linear!important}
+.vff.vpp-motion-full .vff-mist{transition:opacity .2s ease-in-out!important}
+.vff .vfl-explorer-track>.vfp-explorer{left:0;top:0;transition:none}
+.vff.vpp-still .vfl-explorer-track{transition:none!important;animation:none!important;will-change:auto}
+.vff :is(button,a,input,textarea,[tabindex]):focus-visible{outline:3px solid #ebd79c;outline-offset:3px}
+.vff h1[tabindex]:focus-visible{outline:none}
+.vff .vfl-stage-rail{scroll-padding:10px;overscroll-behavior:contain}
+.vff .vpp-activity-scroll,.vff .vpp-dialog-content{overscroll-behavior:contain;scroll-padding-block:18px}
+.vff .vpp-dialog header{position:sticky;top:0;z-index:2;background:#122e21}
+.vff .vpp-dialog header>button{min-width:40px;min-height:40px;flex-shrink:0}
+.vff .vpp-dialog-content{overflow-wrap:anywhere}
+.vff .vpp-activity-footer{gap:12px;align-items:center;flex-wrap:wrap}
+.vff .vpp-activity-footer>p{min-width:0;overflow-wrap:anywhere}
+.vff .vpp-activity-footer .vpp-text-button{min-height:34px}
+.vff .vfc-chapter-copy,.vff .vpf-device-pass>div{min-width:0}
+.vff .vfc-chapter-copy>span{font-size:12px}
+.vff .vfp-node small{font-size:8px;line-height:1.4;letter-spacing:.1px}
+.vff .vfp-node>span{min-width:34px;min-height:34px}
+.vff .vpa-question-tabs button{min-height:40px}
+.vff .vpa-answer-review{scroll-margin-top:18px}
+.vff .bubv2-daily-answers textarea{scroll-margin-block:18px}
+.vff .vpp-live-status{max-height:60px;overflow:auto;overscroll-behavior:contain;flex-shrink:0}
+.vff.vpp-paused .vfl-explorer-track{transition:none;will-change:auto}
+@media(max-height:700px){
+ .vff .vfc-chapter{min-height:0;padding:12px 16px;gap:14px;margin-bottom:12px}
+ .vff .vfc-chapter h2{font-size:22px;line-height:1.15;margin-bottom:4px}
+ .vff .vfc-chapter-copy>p{font-size:8px;margin-bottom:5px}
+ .vff .vfc-chapter-copy>span{display:none}
+ .vff .vfc-chapter-status{margin-top:6px;padding:3px 7px}
+ .vff .vfc-location-icon{width:40px;height:40px}.vff .vfc-location-icon svg{width:24px;height:24px}
+ .vff .vfl-location-emblem{width:39px;height:39px;margin:13px 0}
+ .vff .vfl-compact-rail{padding-top:16px;padding-bottom:15px}
+ .vff .vfl-compact-rail h2{font-size:23px;margin-bottom:9px}
+ .vff .vfl-compact-rail>p:not(.vfp-eyebrow){font-size:10px;margin-bottom:9px}
+ .vff .vfl-rail-note{display:none}.vff .vfl-list-button{margin-top:10px;min-height:34px}
+ .vff .vfl-stage-rail>button{min-height:35px;padding:7px}
+ .vff .vpp-activity-footer{padding:9px 18px;min-height:46px}
+ .vff .vpp-activity-footer>p{font-size:9px}.vff .vpp-activity-footer .vpp-text-button{font-size:10px}
+ .vff .vfp-node small{font-size:7px}.vff .vfp-node>span{min-width:30px;min-height:30px}
+}
+@media(forced-colors:active){
+ .vff button,.vff input,.vff textarea,.vff .vfp-node>span{border:1px solid ButtonText}
+ .vff .vfp-node.is-current>span,.vff button[aria-current=step],.vff button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:2px}
+ .vff .vfp-terrain{opacity:.5}
+}

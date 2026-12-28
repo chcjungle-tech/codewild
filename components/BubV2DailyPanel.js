@@ -39,7 +39,7 @@ export function BubV2DailyEditor({ daily, busy, act, initialItem = "example-0" }
 }
 
 export function BubV2DailyPlayer({ daily, busy, act, zone }) {
-  const attempt = daily.attempts[0], remaining = useDiscoveryRemaining(daily.quiz?.deadline, daily.serverTime);
+  const attempt = daily.attempts[0], clockRemaining = useDiscoveryRemaining(daily.quiz?.deadline, daily.serverTime, !daily.timingDisabled), remaining=daily.timingDisabled?Number.MAX_SAFE_INTEGER:clockRemaining;
   return <div className="bubv2-daily-player">
     <section className="bubv2-daily-session"><h3>{daily.mainGame ? "Your main-game answer session" : "Read-only companion"}</h3><p>{daily.mainGame ? "MC enabled this browser for answer entry. Resuming elsewhere needs a new MC approval and keeps the original group deadline." : "Released examples and questions are available to read. MC must enable this specific browser before you can start, save or submit answers; screen size does not grant access."}</p>
       {daily.browserSession && <p className="bubv2-receipt">Browser code {daily.browserSession.code} · {daily.browserSession.state.toLowerCase()}</p>}
@@ -49,7 +49,7 @@ export function BubV2DailyPlayer({ daily, busy, act, zone }) {
     <section className="bubv2-daily-demonstrations"><h3>Worked examples · unscored</h3>{!daily.examples.length && <p className="bubv2-message">Waiting for MC to release the first worked example after Forest discussion.</p>}{daily.examples.map((example, index) => <article key={example.id}><Badge>Unscored · example {index + 1}</Badge><h4>{example.title}</h4><p>{example.prompt}</p><div className="bubv2-handbook-copy">{example.walkthrough}</div></article>)}</section>
     <section className="bubv2-daily-quiz"><h3>Daily Five</h3>{!daily.quiz ? <p className="bubv2-message">Waiting for both ten-minute examples and MC's Daily Five release.</p> : <>
       <p className="bubv2-muted">One group window: released {v2DayTime(daily.quiz.releasedAt, zone)}, deadline {v2DayTime(daily.quiz.deadline, zone)}. Joining late or changing browser does not restart the 15 minutes. AI is permitted.</p>
-      {!attempt?.submittedAt && <p className="bubv2-discovery-clock" role="timer" aria-label="Daily Five time remaining">{v2DiscoveryClock(remaining)} remaining</p>}
+      {!daily.timingDisabled && !attempt?.submittedAt && <p className="bubv2-discovery-clock" role="timer" aria-label="Daily Five time remaining">{v2DiscoveryClock(remaining)} remaining</p>}
       {(!daily.mainGame || !attempt) && <div className="bubv2-daily-readonly-questions">{daily.questions.map((row, index) => <article key={row.id}><h4>Question {index + 1}</h4><p>{row.prompt}</p></article>)}</div>}
       {daily.mainGame && !attempt && <button type="button" className="btn primary bubv2-button" disabled={busy || !daily.canStart || remaining === 0} onClick={() => act("daily-start")}>Start Daily Five answers</button>}
       {daily.mainGame && attempt && <BubV2DailyAnswers key={attempt.userId} daily={daily} attempt={attempt} expired={remaining === 0} busy={busy} act={act} zone={zone} />}

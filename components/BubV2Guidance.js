@@ -1,4 +1,5 @@
 "use client";
+import {V2UnreadDot} from './BubV2Inbox';
 import { useId, useRef, useState } from "react";
 import { Info, AlertCircle } from "lucide-react";
 import { Modal, Panel } from "./ui";
@@ -40,7 +41,7 @@ export function BubV2Readiness({ issues = [], label = "items need attention", gr
       </div></BubV2Dialog>}</div>;
 }
 
-export function BubV2Tabs({ label, items, value, onChange, disabled = false }) {
+export function BubV2Tabs({ label, items, value, onChange, disabled = false, unread={} }) {
   const id = useId(), root = useRef(null);
   function keyDown(event) {
     if (disabled) return;
@@ -50,7 +51,7 @@ export function BubV2Tabs({ label, items, value, onChange, disabled = false }) {
     const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (current + (event.key === "ArrowRight" ? 1 : -1) + items.length) % items.length;
     onChange(items[next][0]); root.current.querySelectorAll("button")[next]?.focus();
   }
-  return <nav ref={root} className="bubv2-workspace-tabs" aria-label={label} onKeyDown={keyDown}>{items.map(([key, text]) => <button type="button" key={key} id={`${id}-${key}`} disabled={disabled} aria-pressed={value === key} aria-current={value === key ? "true" : undefined} onClick={() => onChange(key)}>{text}</button>)}</nav>;
+  return <nav ref={root} className="bubv2-workspace-tabs" aria-label={label} onKeyDown={keyDown}>{items.map(([key, text]) => <button type="button" key={key} id={`${id}-${key}`} disabled={disabled} aria-pressed={value === key} aria-current={value === key ? "true" : undefined} onClick={() => onChange(key)}>{text}<V2UnreadDot count={unread[key]||0}/></button>)}</nav>;
 }
 
 // Mount a section on first visit, then park it hidden/inert to retain in-memory

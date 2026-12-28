@@ -20,8 +20,8 @@ export async function rehearseV2Navigation({ origin, ccCookie, signed, first, se
   async function ready(page) { await until(() => page.evaluate("!!document.querySelector('.bubv2-heading button')&&Object.keys(document.querySelector('.bubv2-heading button')).some(key=>key.startsWith('__reactProps'))"), "V2 workspace did not hydrate."); }
   async function select(page) { await until(() => page.evaluate("!!document.querySelector('.bubv2-session,.bubv2-welcome,.bubv2-session-context')"), "Saved session missing."); await page.evaluate("document.querySelector('.bubv2-session')?.click()"); await until(() => page.evaluate("!!document.querySelector('.bubv2-welcome,.bubv2-session-context')"), "Session details missing."); }
   async function press(page,text) {
-    await until(()=>page.evaluate(`!!Array.from(document.querySelectorAll('button')).find(b=>b.getClientRects().length&&!b.closest('[hidden]')&&b.textContent.trim()===${JSON.stringify(text)})`),"Visible button missing: "+text);
-    await page.evaluate(`Array.from(document.querySelectorAll('button')).find(b=>b.getClientRects().length&&!b.closest('[hidden]')&&b.textContent.trim()===${JSON.stringify(text)}).click()`);
+    await until(()=>page.evaluate(`!!Array.from(document.querySelectorAll('button')).find(b=>b.getClientRects().length&&!b.closest('[hidden]')&&(b.textContent.trim()===${JSON.stringify(text)}||b.getAttribute("aria-label")===${JSON.stringify(text)}))`),"Visible button missing: "+text);
+    await page.evaluate(`Array.from(document.querySelectorAll('button')).find(b=>b.getClientRects().length&&!b.closest('[hidden]')&&(b.textContent.trim()===${JSON.stringify(text)}||b.getAttribute("aria-label")===${JSON.stringify(text)})).click()`);
     await new Promise(resolve=>setTimeout(resolve,100));
   }
   async function ccRequirements(page){
@@ -34,9 +34,18 @@ export async function rehearseV2Navigation({ origin, ccCookie, signed, first, se
     await new Promise(r=>setTimeout(r,100));
     check('CC can type normal text without the value being reset',await value('Gamer Code of Conduct')===typedBefore+' Native typing probe.');
     await fill('Gamer Code of Conduct',typedBefore);await press(page,'Class schedule');
-    const original={date:await value('Class date'),startTime:await value('Class start time')};
+    // The replacement session is intentionally unconfigured. Seed complete values
+    // before testing segment increments; an incomplete native date has value ''.
+    const original={date:await value('Class date')||'2026-12-18',startTime:await value('Class start time')||'09:00'};
+    await fill('Class date',original.date);await fill('Class start time',original.startTime);
     for(const label of ['Class date','Class start time']){
-      const before=await value(label);await page.evaluate(`document.querySelector('[aria-label="${label}"]').focus()`);
+      const before=await value(label);
+      await page.command('Page.bringToFront');
+      // Native segmented date/time controls need a selected segment, not just
+      // element focus. Click the first segment as a real keyboard user would.
+      const point=await page.evaluate(`(()=>{const e=document.querySelector('[aria-label="${label}"]');e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.left+24,y:r.top+r.height/2};})()`);
+      await page.command('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
+      await page.command('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
       for(const type of ['keyDown','keyUp'])await page.command('Input.dispatchKeyEvent',{type,key:'ArrowUp',code:'ArrowUp',windowsVirtualKeyCode:38});
       await until(async()=>await value(label)!==before,'Native keyboard editing failed: '+label);
       check(label+' can be edited with the keyboard',await page.evaluate(`!document.querySelector('[aria-label="${label}"]').readOnly`));
@@ -174,20 +183,24 @@ export async function rehearseV2Navigation({ origin, ccCookie, signed, first, se
     await cc.screenshot(resolve(directory,"cc-mobile.png"));
 
     for (const [label,id,prefix] of [["MC","mc","commander"],["Player","g0","gamer"]]) {
-      const page = await open(signed[id], label==='Player'?"/c/v2-http-college-a/gamer/dashboard":"/c/v2-http-college-a/bub-v2/day1"); await select(page);
+      const page = await open(signed[id], "/c/v2-http-college-a/bub-v2/day1"); await select(page);
       if(label==="Player"){
         check("Player gets the VOW game frame and college context",await page.evaluate("!!document.querySelector('.vpp-live')&&document.querySelectorAll('.vpp-topbar').length===1&&document.querySelector('.vpp-live-scope').textContent.includes('V2 HTTP College A')"));
-        check("Player default dashboard enters V2 Day 1",await page.evaluate("location.pathname==='/c/v2-http-college-a/bub-v2/day1'"));
+        check("Player college-scoped link opens V2 Day 1",await page.evaluate("location.pathname==='/c/v2-http-college-a/bub-v2/day1'"));
         check("Player return link retains explicit access to the original workspace",await page.evaluate("document.querySelector('.vpp-brand').getAttribute('href')==='/c/v2-http-college-a/gamer/dashboard?journey=v1'"));
         check("Player game does not load V1 state or reward HUDs",!page.requests.some(p=>/\/api\/(?:state|attendance|week-one)(?:\/|$)/.test(p))&&await page.evaluate("!document.querySelector('.hp-pips,.player-energy,.player-header-rewards')"));
-        check("Player enters the Day 1 scene without a session picker or week-map detour",await page.evaluate("document.querySelector('.vpp-world')?.dataset.scene==='day'"));
+        check("Player opens the expedition with Week and Day navigation",await page.evaluate("document.querySelector('.vpp-world')?.dataset.scene==='journey'&&document.querySelectorAll('.vpp-game-navigation button').length===3"));
+        await press(page,"Show Day 1");
+        await until(()=>page.evaluate("!document.querySelector('.vpp-cloud-curtain.is-closing,.vpp-cloud-curtain.is-opening')"),"Day 1 did not open");
         await page.evaluate("document.querySelector('[aria-label=\"Back to Week 1\"]').click()");
         await until(()=>page.evaluate("!document.querySelector('.vpp-cloud-curtain.is-closing,.vpp-cloud-curtain.is-opening')"),"Week map did not open");
         await press(page,"Board Day 1");
         await until(()=>page.evaluate("!document.querySelector('.vpp-cloud-curtain.is-closing,.vpp-cloud-curtain.is-opening')"),"Player clouds did not finish");
         check("Player keeps an honest unopened-day state",await page.evaluate("document.body.innerText.includes('Waiting for MC to open the approved day')"));
-        for(const width of [1440,768,390,320]){await page.command("Emulation.setDeviceMetricsOverride",{width,height:844,mobile:width<600,deviceScaleFactor:1});check(`Player game fits ${width}px`,await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));}
-        await page.screenshot(resolve(directory,"player-mobile.png"));
+        for(const width of [1440,1024,768,390,320]){await page.command("Emulation.setDeviceMetricsOverride",{width,height:844,mobile:width<600,deviceScaleFactor:1});await until(()=>page.evaluate(`document.querySelector('.vpg-root').dataset.deviceState==='${width>=1024?"ready":"small-window"}'`),"PC size gate did not settle");check(`Player ${width>=1024?"game":"PC-only size message"} fits ${width}px`,await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));}
+        await page.screenshot(resolve(directory,"player-small-window.png"));
+        await page.command("Emulation.setDeviceMetricsOverride",{width:1440,height:900,mobile:false,deviceScaleFactor:1});
+        await until(()=>page.evaluate("document.querySelector('.vpg-root').dataset.deviceState==='ready'"),"PC game did not resume");
         await page.evaluate("document.querySelector('[aria-label=\"Journey settings\"]').click()");
         check("Player settings expose explicit motion controls and logout",await page.evaluate("document.querySelector('.vpp-dialog[open]').textContent.includes('Use device setting')&&!!document.querySelector('.vpp-dialog[open] .nav-logout')"));
         await page.evaluate("document.querySelector('.vpp-dialog[open] .nav-logout').click()");

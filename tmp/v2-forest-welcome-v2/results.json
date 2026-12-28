@@ -1,0 +1,13 @@
+{
+  "asset": {
+    "width": 1672,
+    "height": 941
+  },
+  "layouts": [
+    1920,
+    1440,
+    1024
+  ],
+  "runtimeErrors": [],
+  "scope": "Asset-only welcome composition preview with connected stylesheet; no workflow regression rerun."
+}

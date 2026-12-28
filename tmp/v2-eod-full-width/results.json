@@ -1,0 +1,50 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "modal": 1888,
+    "available": 1827,
+    "journal": 1827,
+    "leftGap": 0,
+    "rightGap": 0,
+    "header": 1827,
+    "form": 1827,
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "modal": 1408,
+    "available": 1347,
+    "journal": 1347,
+    "leftGap": 0,
+    "rightGap": 0,
+    "header": 1347,
+    "form": 1347,
+    "overflow": false
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "modal": 1248,
+    "available": 1199,
+    "journal": 1199,
+    "leftGap": 0,
+    "rightGap": 0,
+    "header": 1199,
+    "form": 1199,
+    "overflow": false
+  },
+  {
+    "width": 1024,
+    "height": 600,
+    "modal": 992,
+    "available": 943,
+    "journal": 943,
+    "leftGap": 0,
+    "rightGap": 0,
+    "header": 943,
+    "form": 943,
+    "overflow": false
+  }
+]

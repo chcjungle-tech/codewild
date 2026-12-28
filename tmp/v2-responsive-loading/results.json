@@ -1,0 +1,15 @@
+{
+  "passed": 9,
+  "checks": [
+    "Loading first paint fits 320×568 without external CSS",
+    "Loading first paint fits 568×320 without external CSS",
+    "Loading first paint fits 1024×600 without external CSS",
+    "Loading first paint fits 1280×800 without external CSS",
+    "Loading first paint fits 1280×1024 without external CSS",
+    "Loading first paint fits 1024×1366 without external CSS",
+    "Loading first paint fits 1920×1080 without external CSS",
+    "Loading first paint fits 3440×1440 without external CSS",
+    "Loading respects reduced motion"
+  ],
+  "scope": "Static browser verification of the real V2 streamed fallback; gameplay device gate is unchanged."
+}

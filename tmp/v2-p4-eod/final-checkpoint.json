@@ -1,0 +1,67 @@
+{
+  "body": "Skip to activity\nVOW\nVOYAGE OF WILDERNESS\nExpedition\nWeek 1\nDay 1\nGA\nGamer 01\nPlayer · VOW 2.0\nVOW · Version 2 classroom rehearsal\nVOW Day 1\n\nExploration visit saved. No rewards were awarded.\n\nYOUR EXPEDITION\nWeek 1 / Day 1\nYour energy\n5 / 5\nYour group credits\n500\n0:00\nDaily Five\nRewards\nPending\nDAY 01 · DISCOVER & CONNECT\nYour flight path\n\n8 saved milestones\n\nShow flight map\n07\nBreak\n08\nForest\n09\nPractice\n10\nDaily Five\n11\nEOD\nAll checkpoints\nCHECKPOINT 08 / 11\nSaved\nKnowledge Forest\nYour original responses\n3 / 3 submitted\nNetwork\nCache\nConnect the Dots\nDiscussion\nExploration\nFOREST RESEARCH\nNetwork\nYOUR RESEARCH PROMPT\n\nPRIVATE FOREST NETWORK: independently explain how a network connects devices, using your own example and an uncertainty.\n\nFind and explain your own example.\nOriginal Network response\n\nMy independent original Network explanation before discussion.\n\nSubmitted 22 Dec, 12:33\nSupported Network revision\n\nMy supported Network revision after discussion; the original stays saved.\n\nSaved separately 22 Dec, 12:33\nStaff feedback\n\nFactual staff feedback linked to the supported evidence, separate from the original.\n\n22 Dec, 12:33\nYour supported revision\n\nDraft version 3 · This revision will not replace your original.\n\nSave Network draft\nSubmit Network revision\n\nSaved progress · separate Version 2 accounts\n\nContinue your journey\nHelp & Question Quest\nBase camp is with you.\nForest · your saved journey\nMeet your group\nSuccess\n\nForest response submitted with its original evidence preserved.",
+  "ready": false,
+  "day": {
+    "state": "OPEN",
+    "contentVersion": 1,
+    "serverTime": "2026-12-22T12:33:53.188Z",
+    "schedule": {
+      "date": "2026-12-22",
+      "startTime": "08:42",
+      "timeZone": "UTC",
+      "startAt": "2026-12-22T08:42:00.000Z",
+      "endAt": "2026-12-22T12:42:00.000Z",
+      "sodAvailableAt": "2026-12-22T09:17:00.000Z"
+    },
+    "approvedAt": "2026-12-22T12:33:17.331Z",
+    "openedAt": "2026-12-22T12:33:30.697Z",
+    "canOpen": false,
+    "canReleaseSod": false,
+    "canParticipate": true,
+    "canConfigure": false,
+    "canManageIssues": false,
+    "inductionIssues": [],
+    "briefing": null,
+    "discoverySource": "CUSTOM_12",
+    "handbook": {
+      "versionLabel": "VOW Day 1 - 2.0",
+      "gamerCode": "Synthetic Gamer Code: use your own account, respect others and ask for clarification when a rule is unclear.",
+      "bubChapter": "Synthetic BUB chapter: complete induction, work independently during discovery and submit your own findings. No baseline coaching.",
+      "contentVersion": 1
+    },
+    "sod": {
+      "id": "b054284d65918888a89a87a700fa75c739dc90822bdf7718b39f8aae889524b8",
+      "at": "2026-12-22T12:33:35.827Z",
+      "by": "mc",
+      "contentVersion": 1,
+      "text": "Synthetic SOD: acknowledge this announcement, then return to My Missions. Discovery opens at class minute 45 after mission readiness."
+    },
+    "learners": [
+      {
+        "userId": "g0",
+        "contentVersion": 1,
+        "clockAt": "2026-12-22T12:33:33.702Z",
+        "handbookViewedAt": "2026-12-22T12:33:33.926Z",
+        "handbookAckAt": "2026-12-22T12:33:34.235Z",
+        "sodViewedAt": "2026-12-22T12:33:36.440Z",
+        "sodAckAt": "2026-12-22T12:33:36.679Z",
+        "sodReleaseId": "b054284d65918888a89a87a700fa75c739dc90822bdf7718b39f8aae889524b8"
+      }
+    ]
+  },
+  "quest": {
+    "stake": 30,
+    "goodAward": 50,
+    "canHelp": true,
+    "canCompete": true,
+    "creditDebt": 0,
+    "canJudge": false,
+    "canCorrect": false,
+    "canReply": false,
+    "canPublish": false,
+    "groups": [],
+    "entries": [],
+    "publicQuestions": []
+  },
+  "fields": []
+}

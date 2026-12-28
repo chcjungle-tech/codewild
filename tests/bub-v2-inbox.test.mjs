@@ -1,0 +1,82 @@
+import {bubV2InboxSnapshot} from '../lib/bub-v2-inbox.js';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import mongoose from 'mongoose';
+import {randomUUID} from 'node:crypto';
+import {models,createModels} from '../lib/db.js';
+import {runWithCollege} from '../lib/college-context.js';
+import {bubV2Models} from '../lib/bub-v2-models.js';
+import {prepareBubV2,bubV2Action,bubV2Inbox,bubV2Snapshot} from '../lib/bub-v2-foundation.js';
+import {createBubV2Handler} from '../lib/bub-v2-http.js';
+import {v2ContentFixture,v2ForestFixture,v2DailyFixture} from './bub-v2-content-fixture.mjs';
+import {blankV2Demo} from '../lib/bub-v2-demo.js';
+import {v2InboxDestination,v2InboxIndicators,v2CheckpointUnread} from '../lib/bub-v2-inbox-ui.js';
+
+test('V2 mail uses committed records, independent read receipts, current permissions and release gates without changing game data',{skip:!process.env.TEST_MONGODB_URI,timeout:120000},async()=>{
+ const connection=await mongoose.createConnection(process.env.TEST_MONGODB_URI,{dbName:`v2_inbox_${Date.now()}`}).asPromise();
+ try{await runWithCollege({college:{_id:'inbox-fixture'},connection,models:createModels(connection)},async()=>{
+  const db=await bubV2Models();await Promise.all([models.User,models.Cohort,models.DayOneRecord,...Object.values(db)].map(model=>model.init()));
+  const make=(id,role,name=id)=>({_id:id,name,email:`${id}@inbox.invalid`,role,cohortId:'class',rewardVersion:2});
+  const cc=make('cc','CENTRE_COMMAND','Leena'),mc=make('mc','MISSION_COMMANDER','Maya'),other=make('other','MISSION_COMMANDER'),a=make('a','GAMER','Aarav'),b=make('b','GAMER','Priya');
+  await models.User.insertMany([cc,mc,other,a,b]);await models.Cohort.create({_id:'class',name:'Inbox fixture',college:'Fixture',startDate:'2026-12-17'});
+  await models.DayOneRecord.create({_id:'v1',cohortId:'class',userId:'a',data:{keep:'V1 remains unchanged'}});
+  const at=n=>new Date(Date.parse('2026-12-17T03:30:00Z')+n*60000);
+  const runId=(await prepareBubV2(cc,{runKey:'mail',name:'Inbox session',reason:'Test private V2 event notifications.',groups:[{id:'a',name:'Vipers',members:['a'],commanderId:'mc'},{id:'b',name:'Falcons',members:['b'],commanderId:'other'}]},at(-30))).programme.id;
+  const scope={cohortId:'class',runId,programmeId:'codewild-bub-v2',programmeVersion:2},context={dailySessionToken:'a'.repeat(64)};
+  const call=(actor,action,body={},minute=2,ctx=context)=>bubV2Action(actor,action,{runId,contentVersion:1,...(!['check-in','content-save','content-approve','day-open'].includes(action)&&action!=='inbox-read'?{packVersion:1,requestId:randomUUID()}:{}),...body},at(minute),ctx);
+  const inbox=(actor=a,minute=3)=>bubV2Inbox(actor,runId,at(minute),context);
+  await call(cc,'content-save',{contentVersion:0,content:v2ContentFixture()},-20);await call(cc,'content-approve',{reviewed:true,reason:'Approve this saved classroom day.'},-10);
+  for(const [prefix,content]of [['forest',v2ForestFixture()],['daily',v2DailyFixture()]]){await call(cc,`${prefix}-content-save`,{packVersion:0,content},-5);await call(cc,`${prefix}-content-approve`,{reviewed:true,reason:'Review and approve the saved content.'},-5);}
+  assert.equal((await inbox(a,-1)).messages.length,0);assert.ok((await inbox(mc,-1)).messages.some(row=>row.status==='Approved'));
+  await call(mc,'day-open',{},0);await call(a,'check-in',{},1);await call(a,'check-in',{},2);
+  const own=await inbox(),received=(await inbox(mc)).messages.filter(row=>row.userId==='a'&&row.title==='Check-in completed');assert.equal(received.length,1);
+  const receipt=own.messages.find(row=>row.title==='Check-in completed');assert.ok(receipt);assert.equal(receipt.sender,'Aarav');assert.equal(receipt.status,'Completed');assert.equal(receipt.target.step,0);
+  assert.ok((await inbox(cc)).messages.some(row=>row.id===receipt.id));assert.ok(!(await inbox(other)).messages.some(row=>row.userId==='a'));assert.ok(!(await inbox(b)).messages.some(row=>row.id===receipt.id));
+  await assert.rejects(call(b,'inbox-read',{ids:[receipt.id]}),e=>e.status===404);
+  const detail=await bubV2Snapshot(a,{runId},at(3),context);
+  const projected=async minute=>bubV2InboxSnapshot(db,a,{...detail,day:{...detail.day,openedAt:at(minute)}},at(3));
+  assert.equal((await projected(1)).messages.find(row=>row.title==='Day 1 is open').id,(await projected(2)).messages.find(row=>row.title==='Day 1 is open').id,'Projected timing must not create new mail IDs for the same release');
+  const protect=async()=>JSON.stringify(await Promise.all([models.User.find().sort({_id:1}).lean(),models.DayOneRecord.find().lean(),db.BubV2Account.find().sort({_id:1}).lean(),db.BubV2Ledger.find().sort({_id:1}).lean(),db.BubV2LearnerDay.find().lean(),db.BubV2DailySession.find().lean(),db.BubV2Day.find().lean()]));
+  let before=await protect();await Promise.all([call(a,'inbox-read',{ids:[receipt.id]}),call(a,'inbox-read',{ids:[receipt.id]})]);const saved=await db.BubV2InboxRead.findOne({userId:'a',messageId:receipt.id}).lean();
+  await call(a,'inbox-read',{ids:[receipt.id]},3);assert.equal(+new Date((await db.BubV2InboxRead.findById(saved._id).lean()).readAt),+new Date(saved.readAt));
+  assert.ok((await inbox()).messages.find(row=>row.id===receipt.id).readAt);assert.equal((await inbox(mc)).messages.find(row=>row.id===receipt.id).readAt,null);assert.equal(await protect(),before);
+  await call(a,'daily-session-request');let request=await db.BubV2DailySession.findOne({userId:'a'}).lean();assert.ok(request);
+  let pending=(await inbox(mc)).messages.find(row=>row.title==='Browser answer access requested');assert.equal(pending.needsAction,true);
+  await call(mc,'inbox-read',{all:true});pending=(await inbox(mc)).messages.find(row=>row.id===pending.id);assert.ok(pending.readAt);assert.equal(pending.needsAction,true);
+  assert.equal((await db.BubV2DailySession.findById(request._id).lean()).state,'REQUESTED');
+  await call(mc,'daily-session-approve',{sessionId:request._id,reason:'Enable this fictional browser for answering.'});assert.ok((await inbox()).messages.some(row=>row.title==='Browser answer access approved'));
+  assert.equal((await inbox(mc)).messages.find(row=>row.id===pending.id).needsAction,false);
+  await db.BubV2DiscoveryReview.create({...scope,_id:'clarify',userId:'a',submissionId:'original',requestId:'review',revision:1,actorId:'cc',verdict:'NEEDS_CLARIFICATION',reason:'Please provide an accessible full conversation link.',at:at(2)});
+  assert.equal((await inbox()).messages.find(row=>row.title==='Discovery needs attention').needsAction,true);
+  assert.ok(!JSON.stringify(await inbox()).includes('Please provide an accessible full conversation link.'));assert.ok(JSON.stringify(await inbox(cc)).includes('Please provide an accessible full conversation link.'));
+  await db.BubV2DiscoveryReview.create({...scope,_id:'usable',userId:'a',submissionId:'original',requestId:'review2',revision:2,actorId:'cc',verdict:'USABLE',reason:'The supplied conversation is now accessible.',at:at(3)});
+  assert.equal((await inbox()).messages.find(row=>row.title==='Discovery needs attention').needsAction,false);
+  const group=await db.BubV2Group.findOne({runId,members:'a'}).lean();
+  await db.BubV2StageProgress.insertMany(['DISCUSSION','PRACTICE_1','PRACTICE_2'].map((stage,index)=>({...scope,_id:stage,userId:'a',groupId:group._id,stage,contentVersion:1,packVersion:1,actorId:stage==='DISCUSSION'?'mc':'a',requestId:`stage-${index}`,text:'Private saved explanation must stay in the task view.',completedAt:at(2+index/10)})));
+  await db.BubV2Assessment.create({...scope,_id:'private-assessment',userId:'a',groupId:group._id,assessmentVersion:1,policyVersion:1,state:'APPROVED',submissionId:'original',approvedAt:at(2),approvedBy:'cc'});
+  assert.ok(!(await inbox(mc)).messages.some(row=>row.title==='Private baseline assessment approved'));assert.ok((await inbox(cc)).messages.some(row=>row.title==='Private baseline assessment approved'));
+  const complete=await inbox();assert.equal(complete.messages.filter(row=>row.title==='Practice completed').length,1);assert.ok(complete.messages.some(row=>row.title==='Discussion confirmed'&&row.status==='Approved'));
+  assert.ok(!JSON.stringify(complete).includes('Private saved explanation'));assert.ok(!JSON.stringify(await inbox(b)).includes('Discussion confirmed'));
+  const exampleId=v2DailyFixture().examples[0].id;
+  await call(mc,'daily-teaching-save',{exampleId,revision:0,draft:{...blankV2Demo(),understanding:'A private demonstration before publication.',chatLink:'https://chatgpt.com/share/inbox-demo'}});await call(mc,'daily-teaching-publish',{exampleId,revision:1});
+  assert.ok(!(await inbox()).messages.some(row=>row.title==='MC demonstration published'));
+  await db.BubV2DailyRelease.create({...scope,_id:'example1',groupId:group._id,packVersion:1,stage:'EXAMPLE_1',actorId:'mc',at:at(185)});
+  assert.ok(!(await inbox(a,184)).messages.some(row=>row.title==='MC demonstration published'));assert.ok((await inbox(a,186)).messages.some(row=>row.title==='MC demonstration published'));
+  assert.ok(!JSON.stringify(await inbox(a,186)).includes('PRIVATE_APPROVED_KEY'));assert.ok(!JSON.stringify(await inbox(a,186)).includes('A private demonstration'));
+  await db.BubV2Group.updateOne({_id:group._id},{$set:{commanderId:'other'}});await assert.rejects(inbox(mc),e=>e.status===404);assert.ok((await inbox(other)).messages.some(row=>row.userId==='a'));
+  before=await protect();await call(a,'inbox-read',{all:true});await inbox(cc);await inbox(other);await inbox(a);assert.equal(await protect(),before);
+  const http=createBubV2Handler(async()=>a),response=await http(new Request(`http://localhost/api/v2/bub/day1?view=inbox&runId=${runId}`));assert.equal(response.status,200);assert.match(response.headers.get('Cache-Control'),/private, no-store/);
+  assert.equal((await http(new Request(`http://localhost/api/v2/bub/day1?view=inbox&runId=${runId}&other=1`))).status,400);
+  await assert.rejects(bubV2Inbox({...a,role:'CENTRE_COMMAND'},runId,at(3)),e=>e.status===401);
+ });}finally{await connection.dropDatabase();await connection.close();}
+});
+
+test('unread indicators route to the exact role view, and never imply completion',()=>{
+ const row={id:'one',readAt:null,target:{area:'stages',step:7,topic:'DISCUSSION',userId:'a',groupId:'g'}};
+ assert.equal(v2CheckpointUnread({messages:[row]},7,'DISCUSSION'),true);assert.equal(v2CheckpointUnread({messages:[row]},7,'NETWORK'),false);
+ assert.deepEqual(v2InboxDestination('MISSION_COMMANDER',row.target),{...row.target,section:'learners',tab:'stages'});
+ assert.equal(v2InboxDestination('CENTRE_COMMAND',row.target).section,'reviews');
+ assert.equal(v2InboxIndicators({messages:[row]},'MISSION_COMMANDER').users.a,1);
+ row.readAt='read';assert.equal(v2CheckpointUnread({messages:[row]},7,'DISCUSSION'),false);assert.deepEqual(v2InboxIndicators({messages:[row]},'MISSION_COMMANDER').sections,{});
+ assert.equal(v2InboxDestination('GAMER',{area:'daily'}).step,9);
+});

@@ -1,0 +1,83 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "height": 800,
+      "profileHeight": 54,
+      "counterHeights": [
+        57.1875,
+        56,
+        56
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 1024,
+      "profileHeight": 54,
+      "counterHeights": [
+        57.1875,
+        56,
+        56
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "profileHeight": 54,
+      "counterHeights": [
+        57.1875,
+        56,
+        56
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    },
+    {
+      "width": 2560,
+      "height": 1080,
+      "profileHeight": 54,
+      "counterHeights": [
+        57.1875,
+        56,
+        56
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    },
+    {
+      "width": 3440,
+      "height": 1440,
+      "profileHeight": 54,
+      "counterHeights": [
+        57.1875,
+        56,
+        56
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "profileHeight": 52,
+      "counterHeights": [
+        56.09375,
+        54,
+        54
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    }
+  ],
+  "scope": "CSS-only static layout check; no workflow/build rerun."
+}

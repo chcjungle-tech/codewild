@@ -1,0 +1,57 @@
+{
+  "results": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "profileHeight": 54,
+      "counterHeights": [
+        57.1875,
+        56,
+        56
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "profileHeight": 54,
+      "counterHeights": [
+        57.1875,
+        56,
+        56
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "profileHeight": 52,
+      "counterHeights": [
+        56.09375,
+        54,
+        54
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "profileHeight": 52,
+      "counterHeights": [
+        56.09375,
+        54,
+        54
+      ],
+      "fit": true,
+      "separated": true,
+      "overflow": false
+    }
+  ],
+  "scope": "CSS-only static layout check; no workflow/build rerun."
+}

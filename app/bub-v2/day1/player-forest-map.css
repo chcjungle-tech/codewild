@@ -1,0 +1,70 @@
+/* V2 Player map and native task overlays. No account or timing policy changes. */
+.vff.vff-day-open{padding:0;background:#0a2118}
+.vff.vff-day-open>.live-private-region{position:relative}
+.vff.vff-day-open .vpp-topbar{position:absolute;top:0;left:32px;width:calc(100% - 64px);border:0;z-index:8}
+.vff.vff-day-open .vpp-topbar .vpp-account>span{display:none}
+.vff.vff-day-open .vpp-live-scope,.vff.vff-day-open .vpp-cockpit,.vff.vff-day-open .vpp-bottom{display:none!important}
+.vff.vff-day-open .vpp-world{margin:0;border:0;border-radius:0;box-shadow:none;background:#0a2118!important;position:relative}
+.vff.vff-day-open .vpp-day-scene{height:100%;display:block;position:relative;grid-template-columns:none!important;background:transparent!important}
+.vff.vff-day-open .vfl-trail-expanded{display:block;height:100%;position:relative;border:0}
+.vff.vff-day-open .vpb-boarding-world[data-scene=day] .vpp-route-world{border-right:0}
+.vff.vff-day-open .vfl-trail>.vfl-compact-rail,.vff.vff-day-open .vfl-trail>.vfp-location,.vff.vff-day-open .vfp-map-legend{display:none!important}
+.vff.vff-day-open .vfp-map-area{position:relative;width:100%;height:100%;padding:0;border:0;background:linear-gradient(#031a1440,#031a1440),url('/images/vow-v2/deep-forest-overhead-v1.webp') center/cover}
+.vff.vff-day-open .vfp-map{position:absolute;inset:auto;left:50%;top:50%;width:max(100cqw,150cqh);height:max(100cqh,66.666667cqw);max-width:none;aspect-ratio:3/2;margin:0;transform:translate(-50%,-50%);border:0;border-radius:0;background:#0a2118}
+.vff.vff-day-open .vfp-terrain{width:100%;height:100%;object-fit:cover;object-position:center}
+.vff.vff-day-open .vfp-map-shade{background:linear-gradient(180deg,#03170ecb 0%,#03170e24 26%,#03170e0d 65%,#03170ea6 100%)}
+.vff.vff-day-open .vfp-map-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;z-index:1}
+.vff.vff-day-open .vfp-trail-line{position:absolute;inset:0;width:100%;height:100%;transform:none}
+.vff.vff-day-open .vfp-trail-line :is(.vfp-ground-edge,.vfp-ground-path){display:none}
+.vff.vff-day-open .vfp-trail-line .vfp-route-dashes{stroke:#f3dda681;stroke-width:1.5;stroke-dasharray:4 7}
+.vff.vff-day-open .vfp-node{transform:translate(-50%,-22px);z-index:3}
+.vff.vff-day-open .vfp-node>span{width:44px;height:44px;min-width:44px;min-height:44px;border-width:2px;box-shadow:0 0 0 4px #102b1d88,0 5px 17px #03170e99}
+.vff.vff-day-open .vfp-node small{font:600 10px/1.4 "Geist Variable","Segoe UI",sans-serif;padding:5px 8px;border:1px solid #d9d19540;background:#0b281ef0;color:#f6ecc0;letter-spacing:0;max-width:155px;white-space:nowrap}
+.vff.vff-day-open .vfp-node.is-current>span{background:#f2e4a1;color:#20391f;border-color:#fff2bb;box-shadow:0 0 0 5px #d8d48f32,0 0 25px #e9d88b40}
+.vff.vff-day-open .vfp-node.is-explored:not(.is-current)>span{background:#365e36;color:#ecedbb}
+.vff.vff-day-open .vfl-explorer-track{inset:0;z-index:4}
+.vff.vff-day-open .vfp-north,.vff.vff-day-open .vfp-map-label{display:none}
+.vfm-controls{position:absolute;inset:0;z-index:7;pointer-events:none}
+.vfm-controls button{pointer-events:auto}
+.vfm-map-caption{position:absolute;top:166px;left:32px;color:#f5eac0;text-shadow:0 2px 10px #03170e;pointer-events:none}
+.vfm-map-caption>p{font:600 9px "Geist Variable","Segoe UI",sans-serif;letter-spacing:2px;margin:0 0 6px}.vfm-map-caption>h2{font:750 23px/1.1 "Geist Variable","Segoe UI",sans-serif;margin:0 0 8px;color:#fff0ad}.vfm-map-caption>span{display:flex;align-items:center;gap:5px;font:10px "Geist Variable","Segoe UI",sans-serif;color:#d2dbc0}
+.vfm-map-footer{position:absolute;inset:auto 32px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.vfm-map-footer>div{display:flex;align-items:center;gap:8px}
+.vfm-map-footer button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 13px;border:1px solid #d1c48455;border-radius:24px;background:#0b281ef2;color:#f3e7b8;font:500 11px "Geist Variable","Segoe UI",sans-serif}
+.vfm-map-footer .vfm-continue{background:#f2e3a0;color:#24371f;border-color:#f2e3a0;font-weight:700;min-width:145px}
+.vfm-clock{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 14px;border:1px solid #dcc77c77;border-radius:22px;background:#102b20f5;color:#f8e7a5;font-variant-numeric:tabular-nums}
+.vfm-clock>span{display:grid;gap:1px}.vfm-clock small{font:9px "Geist Variable","Segoe UI",sans-serif;color:#d8ddbd}.vfm-clock strong{font:700 21px/1.1 "Geist Variable","Segoe UI",sans-serif}
+.vff.vff-day-open>.live-private-region>:is(.vpp-error,.vpp-live-status,.vpp-fullscreen-note){position:absolute;bottom:76px;right:32px;left:auto;max-width:min(420px,50vw);max-height:90px;overflow:auto;z-index:9;margin:0;background:#102d21f5;border:1px solid #cbbd7c66;border-radius:12px;padding:12px 16px;font-size:11px}
+.vfm-task-dialog:not([open]){display:none!important}
+.vff.vff-day-open .vpp-day-scene>dialog.vfm-task-dialog[open]{display:flex!important;position:fixed;inset:0;margin:auto;width:min(1240px,calc(100vw - 64px));height:min(850px,calc(100dvh - 80px));max-width:none;max-height:calc(100dvh - 80px);min-height:0;flex-direction:column;overflow:hidden;padding:0;border:1px solid #aebd7b88;border-radius:18px;background:#102c21;color:#f4edce;box-shadow:0 30px 100px #00110db3;z-index:1000}
+.vff.vff-day-open .vpp-day-scene>dialog.vfm-task-size-medium[open]{width:min(850px,calc(100vw - 64px));height:min(760px,calc(100dvh - 80px))}
+.vfm-task-dialog::backdrop{background:#02130db3}
+.vfm-task-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;border-bottom:1px solid #aec28835;background:#143323;flex-shrink:0}
+.vfm-task-toolbar>span{display:flex;align-items:center;gap:8px;font:600 9px "Geist Variable","Segoe UI",sans-serif;letter-spacing:1.5px;color:#d2d7ae}.vfm-task-dot{width:7px;height:7px;border-radius:50%;background:#f0df99}
+.vfm-task-toolbar .vfm-task-clock{padding:6px 12px;border:1px solid #d8c77f66;border-radius:18px;background:#10281e;color:#f7e6a6;letter-spacing:0;font-size:10px}.vfm-task-clock strong{font-size:18px;font-variant-numeric:tabular-nums}
+.vfm-task-toolbar>div{display:flex;align-items:center;gap:8px}.vfm-task-toolbar button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:38px;min-height:38px;padding:8px 10px;border:1px solid #c7cb8950;border-radius:20px;background:#1c412b;color:#eee6b2;font:600 11px "Geist Variable","Segoe UI",sans-serif}
+.vfm-task-error{padding:12px 20px;margin:0;background:#573324;color:#ffdfbb;border-bottom:1px solid #e2b08055;font-size:12px;max-height:90px;overflow:auto;flex-shrink:0}
+.vfm-task-dialog .vpp-activity-top{padding:10px 24px;min-height:34px;flex-shrink:0}.vfm-task-dialog .vpp-activity-scroll{flex:1;min-height:0;padding:24px 30px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#6f8157 #102c21;scroll-padding:18px}
+.vfm-task-dialog .vpp-activity-scroll>h1{font-size:32px;margin:0 0 20px}.vfm-task-dialog .vpp-activity-footer{flex-shrink:0;min-height:52px;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#123021;border-top:1px solid #bdc88b35}.vfm-task-dialog .vpp-activity-footer p{font-size:10px}.vfm-task-dialog .vpp-activity-footer button{min-height:34px}
+@media(max-height:760px){.vff.vff-day-open .vpp-day-scene>dialog.vfm-task-dialog[open]{height:calc(100dvh - 32px);max-height:calc(100dvh - 32px);width:calc(100vw - 40px)}.vfm-task-dialog .vpp-activity-scroll{padding:18px 24px}.vfm-task-dialog .vpp-activity-scroll>h1{font-size:26px;margin-bottom:14px}.vfm-task-toolbar{padding:8px 14px}.vfm-task-dialog .vpp-activity-top{padding:8px 20px}.vfm-map-caption>h2{font-size:19px}.vfm-map-footer{bottom:14px}.vfm-clock{bottom:14px}.vff.vff-day-open .vfp-node small{font-size:9px;padding:4px 6px}}
+@media(max-width:1100px){.vfm-map-footer button{padding:9px 10px;font-size:10px}.vfm-map-footer>div{gap:6px}.vfm-map-footer .vfm-continue{min-width:130px}.vfm-clock{padding:7px 11px}.vfm-map-caption{max-width:260px}}
+@media(forced-colors:active){.vff.vff-day-open .vfp-node>span,.vfm-task-dialog,.vfm-map-footer button{border:2px solid ButtonText}.vfm-task-dialog::backdrop{background:Canvas;opacity:.6}}
+@media(max-height:760px){.vfm-map-caption>p{display:none}.vfm-map-caption>h2{font-size:16px;margin-bottom:5px}.vfm-map-caption>span{font-size:9px}}
+@media(max-height:760px){.vff.vff-day-open .vfl-explorer-track>.vfp-explorer{transform:translate(28px,-50%);margin-top:0}}
+@media(max-width:1100px){.vfm-map-caption{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* Extreme aspect ratios need the full landmark canvas, with forest scenery
+   filling the surrounding viewport. The image and all markers stay together. */
+@media(min-aspect-ratio:11/5),(max-aspect-ratio:4/3){.vff.vff-day-open .vfp-map{width:min(100cqw,150cqh);height:min(100cqh,66.666667cqw);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
+@media(max-aspect-ratio:4/3){.vff.vff-day-open .vfp-map{mask-image:linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent)}}
+
+/* The explorer's profile occupies the former brand slot, once per screen. */
+.vff .vpp-topbar>.vwl-profile-trigger{max-width:240px;flex-shrink:0;font-family:'Geist Variable','Segoe UI',sans-serif}
+.vff .vpp-topbar .vpp-account>span{display:none}
+.vwl-hud-counters-only{justify-content:flex-end}
+.vff.vff-day-open .vfm-map-caption{top:106px}
+.vff.vff-day-open .vfp-node::before{content:'';position:absolute;left:50%;top:-5px;width:94px;height:55px;transform:translateX(-50%);z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#eadc9770 0%,#d4c87832 38%,#d4c8780a 64%,transparent 74%);box-shadow:none}
+.vff.vff-day-open .vfp-node.is-current::before{background:radial-gradient(ellipse,#f4df8d9c 0%,#e1c56955 36%,#d4c87814 63%,transparent 75%)}
+.vff.vff-day-open .vfp-node.is-explored:not(.is-current)::before{background:radial-gradient(ellipse,#c3d38c6b 0%,#9fb77430 38%,transparent 74%)}
+.vff.vff-day-open .vfl-explorer-track[data-stop="3"]>.vfp-explorer{transform:translate(32px,-50%);margin-top:0}
+@media(max-width:1100px){.vff .vpp-topbar>.vwl-profile-trigger{max-width:210px}.vff .vpp-topbar>.vwl-profile-trigger .vwl-profile-copy strong{font-size:12px}}
+@media(forced-colors:active){.vff.vff-day-open .vfp-node::before{display:none}}

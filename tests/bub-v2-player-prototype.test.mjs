@@ -17,6 +17,6 @@ test("demo timer resumes from its saved start instead of restarting on navigatio
 });
 
 test("portrait prototype exception preserves the existing V1 landscape boundary",()=>{
-  for(const path of ["/bub-v2/player-prototype","/c/test/bub-v2/player-prototype/","/bub-v2/day1"])assert.equal(isBubV2PortraitPage(path),true);
-  for(const path of ["/gamer/dashboard","/gamer/week-one-games","/bub-v2/player-prototype-other","/centre-command/setup"])assert.equal(isBubV2PortraitPage(path),false);
+  for(const path of ["/bub-v2/player-prototype","/c/test/bub-v2/player-prototype/","/bub-v2/day1","/bub-v2/forest-prototype","/c/test/bub-v2/forest-prototype/"])assert.equal(isBubV2PortraitPage(path),true);
+  for(const path of ["/gamer/dashboard","/gamer/week-one-games","/bub-v2/player-prototype-other","/bub-v2/forest-prototype-other","/centre-command/setup"])assert.equal(isBubV2PortraitPage(path),false);
 });

@@ -1,0 +1,53 @@
+/* PC Week 1 lobby only. Counters reflect existing V2 accounts. */
+.vff.vff-week-open{padding:0;background:linear-gradient(180deg,#03170ee8 0%,#03170e60 25%,#03170e12 50%,#03170eaa 100%),url('/images/vow-v2/deep-forest-welcome-v2.webp') center/cover}
+.vff.vff-week-open>.live-private-region{position:relative}
+.vff.vff-week-open .vpp-topbar{position:absolute;top:0;left:32px;width:calc(100% - 64px);border:0;z-index:5}
+.vff.vff-week-open .vpp-topbar .vpp-account>span{display:none}
+.vff.vff-week-open .vpp-game-navigation{background:#0b231bd9;border-color:#ddcf7c38;border-radius:24px;padding:4px}
+.vff.vff-week-open .vpp-game-navigation>button{border-radius:20px;font-family:"Geist Variable","Segoe UI",sans-serif}
+.vff.vff-week-open .vpp-game-navigation>button[aria-current=page]{background:#f1e2a1;color:#213120}
+.vff.vff-week-open .vpp-live-scope,.vff.vff-week-open .vpp-cockpit,.vff.vff-week-open .vpp-bottom{display:none!important}
+.vff.vff-week-open .vpp-world{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent!important}
+.vff.vff-week-open>.live-private-region>:is(.vpp-error,.vpp-live-status,.vpp-fullscreen-note){position:absolute;top:182px;left:32px;right:32px;z-index:6;max-height:60px;overflow:auto;margin:0}
+.vff .vwl-lobby{height:100%;padding:0;position:relative;background:transparent;color:#fff0ad;font-family:"Geist Variable","Segoe UI",sans-serif;overflow:hidden}
+.vwl-floating-hud{position:absolute;inset:96px 32px auto;display:flex;align-items:center;justify-content:space-between;gap:20px;z-index:3}
+.vwl-profile-trigger{display:flex;align-items:center;gap:10px;text-align:left;max-width:270px;min-width:0;padding:4px 12px 4px 5px;border:1px solid #ccbf7d50;border-radius:32px;background:#0c241ddf;color:#fff0ad;box-shadow:0 4px 16px #03170e50}
+.vwl-portrait{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;border:2px solid #bbaa69;border-radius:50%;background:radial-gradient(circle at 30% 20%,#537654,#102c21 80%);box-shadow:0 0 0 2px #10291e,inset 0 0 0 2px #10291e;overflow:hidden}
+.vwl-portrait>span{font:700 17px "Geist Variable","Segoe UI",sans-serif;color:#fff0ad}.vwl-portrait img{width:100%;height:100%;object-fit:cover}
+.vwl-profile-copy{display:grid;gap:4px;min-width:0}.vwl-profile-copy small{display:none}.vwl-profile-copy strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vwl-profile-copy>span{font-size:10px;color:#d2d4b2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vwl-profile-trigger>svg{margin-left:4px;flex-shrink:0;color:#d8cb88}
+.vwl-counters{display:flex;align-items:center;gap:10px}
+.vwl-counter{position:relative;display:flex;align-items:center;gap:5px;min-width:120px;min-height:56px;padding:5px 12px 5px 3px;border:1px solid #d9bf6c59;border-radius:30px;background:linear-gradient(135deg,#203a27f5,#0a211af0);color:#fff0ad;box-shadow:inset 0 1px #f8e9af22,0 4px 16px #03170e60;text-align:left}
+.vwl-badge-art{display:block;flex-shrink:0;width:44px;height:44px;filter:drop-shadow(0 2px 2px #051b12)}.vwl-badge-art img{display:block;width:100%;height:100%;object-fit:contain}
+.vwl-counter-copy{display:grid;gap:2px}.vwl-counter-copy>small{font-size:10px;line-height:1.2;color:#eee2b2;white-space:nowrap}.vwl-counter-copy>strong{font-size:22px;line-height:1.1;letter-spacing:.3px;color:#fff0ad;font-variant-numeric:tabular-nums}.vwl-counter-copy>strong.vwl-counter-word{font-size:14px}.vwl-counter-copy>span:not(.vwl-energy-pips){display:none}
+.vwl-energy-pips{display:flex;gap:3px;margin:1px 0}.vwl-energy-pips i{width:8px;height:3px;border-radius:2px;background:#65715170}.vwl-energy-pips i.is-filled{background:#f6db7c;box-shadow:0 0 4px #f7d97950}
+.vwl-counter:disabled{opacity:1;cursor:default}.vwl-counter:disabled .vwl-badge-art{opacity:.55}
+.vwl-week-heading{position:absolute;left:6%;top:25%;max-width:460px;z-index:2;text-shadow:0 3px 14px #03190e}
+.vwl-eyebrow{font-size:10px;letter-spacing:3px;color:#efdb91;margin:0 0 12px}
+.vwl-week-heading h1{font:800 clamp(42px,4.4vw,72px)/1.05 "Geist Variable","Segoe UI",sans-serif;letter-spacing:-1.7px;margin:0 0 14px;color:#fff1b0}
+.vwl-week-heading>p:last-child{font-size:13px;line-height:1.8;color:#e0e2be;max-width:350px;margin:0}
+.vwl-destinations{position:absolute;inset:0;z-index:1;pointer-events:none}
+.vwl-walking-trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 4px #09271a)}
+.vwl-walking-trail polyline{fill:none;stroke:#e9d18c80;stroke-width:2;stroke-dasharray:5 7;vector-effect:non-scaling-stroke}
+.vwl-destination{position:absolute;display:flex;align-items:center;flex-direction:column;gap:16px;transform:translateX(-50%);pointer-events:auto;padding:0;border:0;background:transparent;color:#fff0ad;width:210px;text-align:center;transition:filter .18s ease}
+.vwl-destination-1{left:29%;top:55%}.vwl-destination-2{left:59%;top:66%}.vwl-destination-3{left:81%;top:52%}
+.vwl-day-medallion{position:relative;display:grid;place-items:center;width:106px;height:106px;border-radius:50%;border:3px solid #a58b4f;background:radial-gradient(circle at 40% 20%,#526d3b,#183c2a 65%,#0a281c);box-shadow:0 0 0 5px #0f281bcc,0 0 0 7px #d4bd7166,inset 0 1px 8px #f8e6a533,0 14px 32px #021b18a0;color:#f6e5a0;transition:transform .18s ease}
+.vwl-day-number{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);display:grid;place-items:center;min-width:38px;height:26px;border-radius:8px;border:1px solid #d7bd76;background:#173c29;color:#fff0ad;font-size:12px;font-weight:700}
+.vwl-destination.is-available .vwl-day-medallion{width:124px;height:124px;border-color:#f0d68a;box-shadow:0 0 0 5px #143b23,0 0 0 7px #f2d99380,inset 0 2px 12px #fceab448,0 0 35px #d5d37b30,0 12px 30px #021b18a0}
+.vwl-destination.is-locked .vwl-day-medallion{border-color:#75866a;color:#b9c4a4;background:radial-gradient(circle at 40% 20%,#344d34,#102c22 75%)}
+.vwl-day-label{display:grid;justify-items:center;gap:6px;min-width:180px;padding:10px 17px 12px;border-radius:15px;background:#0a231be8;border:1px solid #d3c17d30;box-shadow:0 8px 20px #03170e50}
+.vwl-day-label>strong{font-size:26px;line-height:1.1;font-weight:750;color:#fff0ad}.vwl-day-label>span:not(.vwl-day-action){font-size:10px;color:#d7ddbc;white-space:nowrap}
+.vwl-day-action{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;line-height:1.4;margin-top:4px;color:#d1d8b7}
+.vwl-destination.is-available .vwl-day-action{padding:8px 20px;border-radius:20px;background:#f2e2a0;color:#24371f;font-weight:700}
+.vwl-destination:hover:not(:disabled) .vwl-day-medallion{transform:translateY(-4px)}.vwl-destination:active:not(:disabled) .vwl-day-medallion{transform:scale(.97)}
+.vwl-lobby-footer{position:absolute;inset:auto 32px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;z-index:3;color:#d4dcc1;font-size:10px}
+.vwl-lobby-footer button{display:flex;align-items:center;gap:8px;min-height:36px;max-width:34%;padding:8px 12px;border:1px solid #d0c17d38;border-radius:20px;background:#0a231bd9;color:#f3e5b2;font:500 11px "Geist Variable","Segoe UI",sans-serif;overflow-wrap:anywhere}
+.vwl-lobby-footer>span{display:flex;align-items:center;gap:7px}
+.vwl-profile-detail{text-align:center;color:#f5e7b2}.vwl-profile-detail>.vwl-portrait{width:104px;height:104px;margin:0 auto 20px}.vwl-profile-detail h3{font:700 27px "Geist Variable","Segoe UI",sans-serif;margin:0 0 22px;color:#fff0ad}.vwl-profile-detail dl{display:grid;gap:12px;text-align:left}.vwl-profile-detail dl>div{padding:12px 15px;border:1px solid #bdc68738;border-radius:10px;background:#183526}.vwl-profile-detail dt{font-size:10px;color:#bfccab;margin-bottom:6px}.vwl-profile-detail dd{font-size:13px;margin:0;overflow-wrap:anywhere}
+.vwl-profile-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:1280px){.vwl-counters{gap:8px}.vwl-counter{min-width:120px;padding-right:10px}.vwl-badge-art{width:40px;height:40px}.vwl-profile-trigger{max-width:240px}.vwl-profile-copy strong{font-size:13px}.vwl-profile-copy>span{font-size:10px}}
+@media(max-height:760px){.vwl-floating-hud{top:85px}.vwl-profile-trigger .vwl-portrait{width:42px;height:42px}.vwl-counter{min-height:54px}.vwl-badge-art{width:40px;height:40px}.vwl-counter-copy>strong{font-size:21px}.vwl-week-heading{top:29%;max-width:400px}.vwl-week-heading h1{font-size:42px;margin-bottom:9px}.vwl-week-heading>p:last-child{font-size:11px;max-width:330px}.vwl-week-heading .vwl-eyebrow{margin-bottom:9px}.vwl-destination-1{top:54%}.vwl-destination-2{top:58%}.vwl-destination-3{top:49%}.vwl-day-medallion{width:72px;height:72px}.vwl-destination.is-available .vwl-day-medallion{width:86px;height:86px}.vwl-day-medallion>svg{width:30px;height:30px}.vwl-destination{gap:13px;width:180px}.vwl-day-label{padding:9px 14px;gap:4px;min-width:160px}.vwl-day-label>strong{font-size:21px}.vwl-day-action{margin-top:2px}.vwl-lobby-footer{bottom:14px}.vwl-walking-trail{display:none}}
+@media(prefers-reduced-transparency:reduce){.vwl-profile-trigger,.vwl-counter,.vwl-day-label,.vwl-lobby-footer button{background:#0b291d}}
+@media(forced-colors:active){.vwl-counter,.vwl-profile-trigger,.vwl-day-medallion,.vwl-day-label{border:2px solid ButtonText}.vwl-counter-copy>strong,.vwl-day-label>strong{color:ButtonText}.vwl-badge-art{forced-color-adjust:none}.vwl-destination.is-available .vwl-day-action{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}}
+
+.vwl-profile-detail .vwl-portrait>span{font-size:30px}

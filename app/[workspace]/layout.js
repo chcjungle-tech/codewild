@@ -9,6 +9,7 @@ import { publicPlayer } from "@/lib/player-stage.js";
 import { headers } from "next/headers";
 import { collegePathHeader,collegeRequestPathHeader } from "@/lib/college-routing.js";
 import {v2PlayerHome} from '@/lib/player-entry.js';
+import VowWelcome from '@/components/VowWelcome';
 
 export const dynamic = "force-dynamic";
 async function renderWorkspaceLayout({ children, params }, college) {
@@ -27,6 +28,7 @@ async function renderWorkspaceLayout({ children, params }, college) {
     await collegeRedirect(`/${prefix(user.role)}/dashboard`);
   const v2Entry=await v2PlayerHome(user);
   const incoming=await headers(),requested=incoming.get(collegeRequestPathHeader);
+  if(role==='GAMER'&&tenancyEnabled()&&!college&&!user&&requested?.split('?')[0]==='/gamer/dashboard')return <VowWelcome/>;
   if(v2Entry&&requested){const target=new URL(requested,'http://vow.local');if(target.pathname.endsWith('/gamer/dashboard')&&target.searchParams.get('journey')!=='v1')await collegeRedirect(v2Entry);}
   return (
     <WorkspaceShell

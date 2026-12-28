@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
+import {auditV2FieldScene} from "./check-bub-v2-fieldwork.mjs";
 
 export async function rehearseFinalPhases({ cc, mc, player, pageAs, click, field, until, db, first, check, output }) {
   // Disposable stage fixtures only: production commands never accept client clock overrides.
@@ -51,7 +52,7 @@ export async function rehearseFinalPhases({ cc, mc, player, pageAs, click, field
   await questStaff(mc, "Select Gamer 01 public question", "Select the Good question with the learner's explicit public-consent choice.");
   await foreground(player);
   check("MC Good judgment yields +50 after the separate -30 stake and displays the private reply", await balance(520) && await player.evaluate("document.querySelector('.bubv2-quest').textContent.includes('PRIVATE TECHNICAL REPLY')"));
-  const peer = await pageAs("g1", 390, 844);
+  const peer = await pageAs("g1", 1440, 900);
   check("A peer receives only the selected consented Good question, without private questions or replies", await peer.evaluate(`fetch('/api/v2/bub/day1?runId=${runId}').then(r=>r.json()).then(data=>data.quest.publicQuestions.length===1&&data.quest.entries.length===0&&!JSON.stringify(data.quest).includes('PRIVATE FREE HELP')&&!JSON.stringify(data.quest).includes('PRIVATE TECHNICAL REPLY'))`));
   await foreground(player);
   await player.evaluate("document.querySelector('.vpp-brand').focus()");
@@ -82,6 +83,7 @@ export async function rehearseFinalPhases({ cc, mc, player, pageAs, click, field
   await until(async () => Boolean((await db.BubV2CompletionGroup.findOne({ groupId: group._id }).lean())?.eodAt), "EOD release failed.");
   await foreground(player); await click(player, "Partial progress"); await field(player, "What I learned", "I can explain the evidence I gathered and distinguish a supported revision."); await field(player, "What remains uncertain", "Some mechanisms still need practice."); await field(player, "My next step", "Review these uncertainties without pretending all work is complete."); await click(player, "Save EOD draft");
   await until(async () => (await db.BubV2Eod.findOne({ userId: "g0" }).lean())?.draftVersion === 1, "EOD draft did not persist.");
+  if(process.argv.includes("--fieldwork"))await auditV2FieldScene({player,name:"EOD base camp",selector:".vpf-eod .bubv2-eod-form",until,check,output});
   await foreground(player);
   check("EOD draft survives refresh and truthful confirmation starts unchecked", await player.evaluate("document.querySelector('[aria-label=\"What I learned\"]').value.includes('distinguish a supported revision')&&!document.querySelector('.bubv2-eod-form input[type=checkbox]').checked"));
   await player.evaluate("document.querySelector('.bubv2-eod-form input[type=checkbox]').focus()");

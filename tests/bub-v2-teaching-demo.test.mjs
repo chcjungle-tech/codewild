@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import mongoose from 'mongoose';
+import {randomUUID} from 'node:crypto';
+import {models,createModels} from '../lib/db.js';
+import {runWithCollege} from '../lib/college-context.js';
+import {bubV2Models} from '../lib/bub-v2-models.js';
+import {prepareBubV2,bubV2Action,bubV2Snapshot} from '../lib/bub-v2-foundation.js';
+import {blankV2Demo} from '../lib/bub-v2-demo.js';
+import {v2ContentFixture,v2DailyFixture} from './bub-v2-content-fixture.mjs';
+
+test('One MC demonstration reaches assigned teams, queues locked teams, respects reassignment and preserves completed work',{skip:!process.env.TEST_MONGODB_URI,timeout:120000},async()=>{
+ const connection=await mongoose.createConnection(process.env.TEST_MONGODB_URI,{dbName:`v2_teaching_${Date.now()}`}).asPromise();
+ try{await runWithCollege({college:{_id:'teaching-fixture'},connection,models:createModels(connection)},async()=>{
+  const db=await bubV2Models();await Promise.all([models.User,models.Cohort,models.DayOneRecord,...Object.values(db)].map(model=>model.init()));
+  const make=(id,role)=>({_id:id,name:id,email:`${id}@teaching.invalid`,role,cohortId:'class',rewardVersion:2});
+  const cc=make('cc','CENTRE_COMMAND'),mc=make('mc','MISSION_COMMANDER'),other=make('other','MISSION_COMMANDER'),players=['a','b','c','d'].map(id=>make(id,'GAMER'));
+  await models.User.insertMany([cc,mc,other,...players]);await models.Cohort.create({_id:'class',name:'Teaching fixture',college:'Fixture',startDate:'2026-12-17'});
+  await models.DayOneRecord.create({_id:'v1',cohortId:'class',userId:'a',data:{keep:'unchanged'}});
+  const at=n=>new Date(Date.parse('2026-12-17T03:30:00Z')+n*60000);
+  const runId=(await prepareBubV2(cc,{runKey:'teaching',name:'Shared teaching',reason:'Test one lecture for assigned teams.',groups:players.map(p=>({id:p._id,name:`Team ${p._id}`,members:[p._id],commanderId:p._id==='c'?'other':'mc'}))},at(-30))).programme.id;
+  const call=(actor,action,body={},minute=188)=>bubV2Action(actor,action,{runId,contentVersion:1,...(action.startsWith('daily-')?{packVersion:1,requestId:randomUUID()}:{}),...body},at(minute));
+  const view=(actor,minute=189)=>bubV2Snapshot(actor,{runId},at(minute));
+  await call(cc,'content-save',{contentVersion:0,content:v2ContentFixture()},-20);await call(cc,'content-approve',{reviewed:true,reason:'Approve this classroom day.'},-10);await call(mc,'day-open',{},0);
+  await call(cc,'daily-content-save',{packVersion:0,content:v2DailyFixture()},180);await call(cc,'daily-content-approve',{reviewed:true,reason:'Approve both worked examples.'},180);
+  const groups=await db.BubV2Group.find({runId}).lean(),group=id=>groups.find(row=>row.members.includes(id))._id,exampleId=v2DailyFixture().examples[0].id;
+  await db.BubV2ForestRelease.insertMany(groups.map(row=>({_id:`discussion-${row._id}`,cohortId:'class',runId,programmeId:'codewild-bub-v2',programmeVersion:2,packVersion:1,groupId:row._id,stage:'DISCUSSION',actorId:row.commanderId,at:at(170)})));
+  for(const id of ['a','d'])await call(mc,'daily-release',{groupId:group(id),stage:'EXAMPLE_1'},185);
+  const old={...blankV2Demo(),understanding:'Previously finished work',chatLink:'https://chatgpt.com/share/old-demo'};
+  await db.BubV2Demo.create({_id:'finished-d',cohortId:'class',runId,programmeId:'codewild-bub-v2',programmeVersion:2,packVersion:1,groupId:group('d'),exampleId,revision:3,draft:old,shared:old,startedAt:at(185),finishedAt:at(186)});
+  const original=JSON.stringify(await db.BubV2Demo.findById('finished-d').lean());
+  const protect=async()=>JSON.stringify(await Promise.all([models.User.find().sort({_id:1}).lean(),models.DayOneRecord.find().lean(),db.BubV2Account.find().sort({_id:1}).lean(),db.BubV2Ledger.find().sort({_id:1}).lean(),db.BubV2LearnerDay.find().lean()]));const before=await protect();
+  const base={exampleId,revision:0},draft={...blankV2Demo(),understanding:'One shared explanation',chatLink:'https://chatgpt.com/share/common-demo'};
+  await assert.rejects(call(players[0],'daily-teaching-save',{...base,draft}),e=>e.status===403);
+  await assert.rejects(call(cc,'daily-teaching-save',{...base,draft}),e=>e.status===403);
+  await assert.rejects(call(mc,'daily-teaching-save',{...base,draft,groupIds:[group('c')]}),/Unknown/);
+  await call(mc,'daily-teaching-save',{...base,draft});
+  const start={...base,revision:1,requestId:'start-once'};await Promise.all([call(mc,'daily-teaching-start',start),call(mc,'daily-teaching-start',start)]);
+  assert.equal(await db.BubV2TeachingEvent.countDocuments({action:'daily-teaching-start'}),1);
+  assert.equal((await view(players[0])).daily.demonstrations.length,0);
+  const share={...base,revision:2,requestId:'share-once'};await Promise.all([call(mc,'daily-teaching-share',share),call(mc,'daily-teaching-share',share)]);
+  assert.equal(await db.BubV2TeachingEvent.countDocuments({action:'daily-teaching-share'}),1);
+  let room=await db.BubV2TeachingDemo.findOne({runId,ownerId:'mc'}).lean();assert.deepEqual(room.publications.map(p=>p.groupId).sort(),[group('a'),group('b')].sort());
+  assert.equal((await view(players[0])).daily.demonstrations[0].shared.understanding,draft.understanding);
+  assert.equal((await view(players[1])).daily.demonstrations.length,0);assert.equal((await view(players[2])).daily.demonstrations.length,0);
+  assert.equal((await view(other)).daily.teaching.length,0);assert.equal((await view(mc)).daily.teaching[0].audience.length,3);
+  assert.equal((await view(mc)).daily.teaching[0].audience.find(row=>row.id===group('b')).ready,false);
+  // Removing a team from this MC must prevent subsequent updates reaching it.
+  await db.BubV2Group.updateOne({_id:group('b')},{$set:{commanderId:'other'}});
+  const changed={...draft,understanding:'New private explanation'};
+  await call(mc,'daily-teaching-save',{...base,revision:3,draft:changed});
+  assert.equal((await view(players[0])).daily.demonstrations[0].shared.understanding,draft.understanding);
+  assert.equal(JSON.stringify((await view(other)).daily).includes(changed.understanding),false);
+  await call(mc,'daily-teaching-share',{...base,revision:4});room=await db.BubV2TeachingDemo.findOne({runId,ownerId:'mc'}).lean();
+  assert.equal(room.publications.find(row=>row.groupId===group('b')).shared.understanding,draft.understanding);
+  await db.BubV2Group.updateOne({_id:group('b')},{$set:{commanderId:'mc'}});
+  await assert.rejects(call(mc,'daily-teaching-finish',{...base,revision:5}),/all your assigned teams/);
+  await call(mc,'daily-teaching-share',{...base,revision:5});
+  const finish={...base,revision:6,requestId:'finish-once'};await Promise.all([call(mc,'daily-teaching-finish',finish),call(mc,'daily-teaching-finish',finish)]);
+  assert.equal(await db.BubV2TeachingEvent.countDocuments({action:'daily-teaching-finish'}),1);
+  assert.equal((await view(players[1])).daily.demonstrations.length,0);
+  await call(mc,'daily-release',{groupId:group('b'),stage:'EXAMPLE_1'},195);
+  assert.ok((await view(players[1],196)).daily.demonstrations[0].finishedAt);
+  assert.equal((await view(players[1],196)).daily.demonstrations[0].shared.understanding,changed.understanding);
+  assert.equal(JSON.stringify(await db.BubV2Demo.findById('finished-d').lean()),original);
+  // A newly assigned team can receive the preserved, completed demonstration.
+  await db.BubV2Group.updateOne({_id:group('b')},{$set:{commanderId:'other'}});
+  await db.BubV2Group.updateOne({_id:group('c')},{$set:{commanderId:'mc'}});
+  const bCopy=JSON.stringify((await db.BubV2TeachingDemo.findOne({runId,ownerId:'mc'}).lean()).publications.find(row=>row.groupId===group('b')));
+  await call(mc,'daily-teaching-share',{...base,revision:7},196);
+  await call(mc,'daily-release',{groupId:group('c'),stage:'EXAMPLE_1'},196);
+  assert.ok((await view(players[2],197)).daily.demonstrations[0].finishedAt);
+  assert.equal(JSON.stringify((await db.BubV2TeachingDemo.findOne({runId,ownerId:'mc'}).lean()).publications.find(row=>row.groupId===group('b'))),bCopy);
+  assert.equal(await protect(),before);assert.equal(await db.BubV2DailyAttempt.countDocuments(),0);
+ });}finally{await connection.dropDatabase();await connection.close();}
+});

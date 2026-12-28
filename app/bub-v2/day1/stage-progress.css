@@ -1,0 +1,47 @@
+.v2-stage-evidence{margin:1.25rem 0;padding:clamp(1rem,2vw,1.75rem);border:1px solid #c1b76b66;border-radius:18px;background:linear-gradient(135deg,#183c2f,#102a21);color:#f2e8b6}
+.v2-stage-evidence h3,.v2-stage-evidence [role=status]>p:first-child{display:flex;align-items:center;gap:.6rem}
+.v2-stage-evidence article+article{margin-top:1.5rem;padding-top:1rem;border-top:1px solid #d7c76b44}
+.v2-stage-evidence label,.v2-stage-evidence small{display:block;margin:.75rem 0}
+.v2-stage-evidence label:has(input){display:flex;align-items:center;gap:.6rem}
+.v2-stage-evidence textarea{display:block;box-sizing:border-box;width:100%;padding:1rem;margin:.5rem 0 1rem;background:#081f18;color:#fff3c7;border:1px solid #d8cb7966;border-radius:12px;resize:vertical;font:inherit;line-height:1.6}
+.v2-stage-evidence textarea:focus-visible{outline:3px solid #eadc87;outline-offset:3px}
+.v2-stage-evidence button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.v2-stage-evidence .vpp-approved-copy{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Staff review only: isolate form controls from the full-width input styles. */
+.bubv2 .v2-stage-review.v2-stage-evidence{width:100%;max-width:1040px;margin:24px 0;padding:0;border:0;border-radius:0;background:none;color:#f2e8b6}
+.bubv2 .v2-stage-review-heading{margin-bottom:22px}
+.bubv2 .v2-stage-review-heading>span{font-size:11px;letter-spacing:.15em;color:#becbb7}
+.bubv2 .v2-stage-review-heading h2{margin:6px 0;font-size:clamp(25px,2.5vw,32px);line-height:1.25}
+.bubv2 .v2-stage-review-heading p{margin:0;color:#cbd7c1;font-size:14px}
+.bubv2 .v2-stage-review .v2-stage-card{padding:clamp(18px,2.2vw,28px);border:1px solid #a5b17c66;border-radius:16px;background:linear-gradient(135deg,#18382c,#102a21);min-width:0}
+.bubv2 .v2-stage-review .v2-stage-card+.v2-stage-card{margin-top:20px}
+.bubv2 .v2-stage-review .v2-stage-card-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.bubv2 .v2-stage-review .v2-stage-card-heading>div{display:flex;align-items:center;gap:12px}
+.bubv2 .v2-stage-review .v2-stage-card-heading h3{margin:0;font-size:21px;line-height:1.3}
+.bubv2 .v2-stage-review .v2-stage-card-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #d1c47844;border-radius:12px;background:#cfbe6320;color:#ead77d}
+.bubv2 .v2-stage-review .v2-stage-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 10px;border:1px solid #bba96666;border-radius:999px;font-size:12px;line-height:1.4;background:#bba96612;color:#efdf9d}
+.bubv2 .v2-stage-review .v2-stage-badge.is-complete{color:#dfefc1;background:#8ba95c22;border-color:#a6c07877}
+.bubv2 .v2-stage-review .v2-stage-help{max-width:76ch;margin:0 0 18px;color:#cbd7c1;font-size:14px;line-height:1.7}
+.bubv2 .v2-stage-review .v2-stage-confirmation-form{max-width:780px}
+.bubv2 .v2-stage-review label.v2-stage-check{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;justify-content:start;gap:12px;box-sizing:border-box;width:100%;min-height:48px;margin:0 0 20px;padding:13px 14px;border:1px solid #b9bd7655;border-radius:10px;background:#081f1855;cursor:pointer;font-size:14px;line-height:1.6}
+.bubv2 .v2-stage-review .v2-stage-check input[type=checkbox]{appearance:auto;box-sizing:border-box;display:block;flex:0 0 20px;width:20px;min-width:20px;max-width:20px;height:20px;min-height:20px;max-height:20px;padding:0;margin:1px 0 0;border-radius:4px;accent-color:#ead77d;cursor:pointer;justify-self:start}
+.bubv2 .v2-stage-review .v2-stage-check>span{min-width:0;text-align:left;color:#f2e8b6}
+.bubv2 .v2-stage-review .v2-stage-check input:focus-visible{outline:3px solid #ead77d;outline-offset:4px}
+.bubv2 .v2-stage-review .v2-stage-note-field>label{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px;font-weight:600}
+.bubv2 .v2-stage-review .v2-stage-note-field>label>span{font-size:11px;font-weight:400;color:#cbd7c1}
+.bubv2 .v2-stage-review .v2-stage-note-field textarea{min-height:104px;height:112px;margin:0;padding:12px 14px;font-size:14px;line-height:1.6}
+.bubv2 .v2-stage-review .v2-stage-note-field small{margin:8px 0 0;color:#c0cdb5;font-size:12px;line-height:1.5}
+.bubv2 .v2-stage-review .v2-stage-card-actions{display:flex;justify-content:flex-start;margin-top:20px}
+.bubv2 .v2-stage-review .v2-stage-card-actions button{width:auto;max-width:100%;min-height:44px;padding:10px 16px;flex:0 1 auto;font-size:13px}
+.bubv2 .v2-stage-review .v2-stage-takeaways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bubv2 .v2-stage-review .v2-stage-takeaway-card{padding:18px;min-width:0;border:1px solid #a5b17c44;border-radius:12px;background:#081f1855}
+.bubv2 .v2-stage-review .v2-stage-takeaway-card>header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bubv2 .v2-stage-review .v2-stage-example-number{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;background:#d8c77617;border:1px solid #d8c77644;border-radius:10px;color:#ead77d;font-size:14px;font-weight:600}
+.bubv2 .v2-stage-review .v2-stage-takeaway-card h4{margin:0 0 4px;font-size:16px}
+.bubv2 .v2-stage-review .v2-stage-takeaway-status{display:flex;align-items:center;gap:5px;font-size:12px;color:#bdc9b6}
+.bubv2 .v2-stage-review .v2-stage-takeaway-status.is-complete{color:#d9e9b6}
+.bubv2 .v2-stage-review .v2-stage-takeaway-card p,.bubv2 .v2-stage-review .v2-stage-confirmed p{margin:0;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+.bubv2 .v2-stage-review .v2-stage-confirmed p+p{margin-top:12px}
+.bubv2 .v2-stage-review .v2-stage-empty{color:#bdc9b6}
+@media(max-width:1100px){.bubv2 .v2-stage-review .v2-stage-takeaways{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,28 @@
+/* Player-only Team Camp. Existing staff and Version 1 panels are unaffected. */
+.vff .vfm-game-popup:has(.vtc){width:min(880px,calc(100vw - 48px));height:min(720px,calc(100dvh - 48px));overflow:hidden}
+.vff .vfm-game-popup:has(.vtc)[open]{display:flex;flex-direction:column}
+.vff .vfm-game-popup:has(.vtc)>header{flex-shrink:0}
+.vff .vfm-game-popup:has(.vtc) .vpp-dialog-content{display:flex;flex:1;min-height:0;padding:22px 26px;overflow:hidden}
+.vtc{display:flex;flex-direction:column;flex:1;min-height:0;font-family:'Geist Variable','Segoe UI',sans-serif;min-width:0;color:#e1e7cd}
+.vtc-summary,.vtc-roster-heading,.vtc-footer,.vtc-debt{flex-shrink:0}
+.vtc-summary{display:flex;align-items:center;gap:16px;padding:0 0 20px;border-bottom:1px solid #a8b87a44}
+.vtc-crest{display:grid;place-items:center;width:64px;height:68px;flex-shrink:0;color:#efda92;background:linear-gradient(145deg,#53673b,#1e3b29);clip-path:polygon(50% 0,94% 24%,94% 76%,50% 100%,6% 76%,6% 24%)}
+.vtc-team-name{flex:1;min-width:0}.vtc-team-name>small,.vtc-credits small{font-size:9px;letter-spacing:1.5px;color:#bdc89f}
+.vff .vtc-team-name h3{font:750 25px/1.25 'Geist Variable','Segoe UI',sans-serif;margin:6px 0 8px;color:#f2dfa1;overflow-wrap:anywhere}
+.vff .vtc-team-name p{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.6;color:#c6d0b6;margin:0}
+.vtc-credits{display:flex;align-items:center;gap:10px;flex-shrink:0;padding:13px 17px;border:1px solid #aa9b5f66;border-radius:12px;background:#233d27;color:#ebd38a}
+.vtc-credits>span{display:grid;gap:5px}.vtc-credits strong{font-size:25px;line-height:1;letter-spacing:.5px;color:#f5e1a0}
+.vtc-roster-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;color:#c8d3b4}.vtc-roster-heading>span{display:flex;gap:8px;align-items:center;font-size:12px}.vtc-roster-heading>small{font-size:10px;color:#aebe9d}
+.vff .vtc-roster{display:grid;align-content:start;flex:1;min-height:0;gap:6px;list-style:none;margin:0;padding:3px 5px 5px 3px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#9f9e64 #132e20;overscroll-behavior:contain}
+.vff .vtc-roster>li{display:flex;align-items:center;gap:14px;padding:8px 16px;margin:0;list-style:none;background:#1a3626;border:1px solid #91a77040;border-radius:10px;min-width:0}
+.vff .vtc-roster>li.is-you{background:linear-gradient(90deg,#34492b,#203d28);border-color:#d2bc78;box-shadow:inset 3px 0 #e8d08c}
+.vtc-avatar{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border:1px solid #93ab715c;border-radius:50%;background:linear-gradient(145deg,#405a36,#153322);color:#eadba6;font-size:15px;font-weight:750}.is-you .vtc-avatar{border-color:#dbc586}
+.vtc-member{flex:1;min-width:0;display:grid;gap:7px}.vtc-member>div{display:flex;align-items:center;gap:9px;min-width:0}.vtc-member strong{font-size:14px;line-height:1.4;color:#f1e7c0;overflow-wrap:anywhere}.vtc-you{font-size:9px;padding:3px 7px;background:#ead493;color:#263b25;border-radius:5px;flex-shrink:0}
+.vtc-checkpoint{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.4;color:#b9cbaa}.vtc-checkpoint svg{flex-shrink:0}
+.vtc-energy{display:flex;align-items:center;gap:9px;flex-shrink:0;color:#eed38a;min-width:92px}.vtc-energy>div{display:grid;gap:6px}.vtc-energy strong{font-size:14px;line-height:1.2;color:#f3e2a4;font-variant-numeric:tabular-nums}.vtc-energy-segments{display:flex;gap:3px}.vtc-energy-segments i{display:block;width:11px;height:4px;border:1px solid #adbb7955;border-radius:2px;background:#112b20}.vtc-energy-segments i.is-filled{background:#e7cf83;border-color:#e7cf83}
+.vtc-footer{display:flex;align-items:center;gap:16px;justify-content:space-between;border-top:1px solid #a7b67a40;padding-top:16px;margin-top:14px}.vff .vtc-footer p{display:flex;align-items:center;gap:7px;font-size:10px;line-height:1.7;color:#b6c5a4;margin:0}.vtc-footer p>svg{flex-shrink:0}
+.vfm-game-popup .vtc-footer .vpp-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;margin:0;white-space:nowrap;font-size:12px}
+.vff .vtc-debt{font-size:12px;color:#f2d399;padding:10px 0;margin:0}.vtc-empty{text-align:center;padding:24px;color:#c9d6b8}.vtc-empty>svg{color:#e4ce8f}.vtc-empty p{line-height:1.7}
+@media(max-height:760px){.vff .vfm-game-popup:has(.vtc) .vpp-dialog-content{padding:16px 22px}.vtc-summary{gap:12px;padding-bottom:12px}.vtc-crest{width:50px;height:55px}.vff .vtc-team-name h3{font-size:22px}.vtc-roster-heading{padding:12px 0 8px}.vff .vtc-roster>li{padding:10px 13px;gap:12px}.vtc-footer{padding-top:10px;margin-top:10px}.vff .vtc-roster{max-height:calc(100dvh - 330px)}}
+@media(prefers-reduced-motion:no-preference){.vtc-roster>li{animation:vtc-arrive .18s ease-out both}@keyframes vtc-arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media(forced-colors:active){.vtc-summary,.vtc-credits,.vff .vtc-roster>li,.vff .vtc-roster>li.is-you{background:Canvas;border-color:CanvasText;color:CanvasText}.vtc-member strong,.vtc-energy strong,.vff .vtc-team-name h3,.vtc-credits strong{color:CanvasText}.vtc-energy-segments i.is-filled{background:Highlight}.vtc-you{background:Highlight;color:HighlightText}}

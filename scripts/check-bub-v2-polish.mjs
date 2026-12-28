@@ -4,7 +4,7 @@ import {resolve} from "node:path";
 import {writeFile} from "node:fs/promises";
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function key(page,key,code,virtual,shift=false){for(const type of ["keyDown","keyUp"])await page.command("Input.dispatchKeyEvent",{type,key,code,windowsVirtualKeyCode:virtual,modifiers:shift?8:0,...(key==="Enter"&&type==="keyDown"?{text:"\r",unmodifiedText:"\r"}:{})});await pause(40);}
-async function keyboardAudit(page,check,label){
+export async function keyboardAudit(page,check,label){
   const missing=await page.evaluate(`Array.from(document.querySelectorAll('input:not([type=hidden]),textarea,select')).filter(e=>e.getClientRects().length&&!e.closest('[hidden],[inert]')&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!e.labels?.length).map(e=>e.outerHTML.slice(0,160))`);
   check(`${label}: visible fields have accessible labels`,missing.length===0);
   const duplicate=await page.evaluate(`{const ids=Array.from(document.querySelectorAll('[id]')).map(e=>e.id);ids.filter((id,index)=>ids.indexOf(id)!==index);}`);

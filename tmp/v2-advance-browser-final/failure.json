@@ -1,0 +1,63 @@
+{
+  "message": "Approved PC submits once to the scheduled group quiz window",
+  "checks": [
+    "Workspace uses VOW branding and the existing expedition theme",
+    "CC sees five existing teams and assigned MC for 25 learners",
+    "Refreshing saved teams preserves CC's preparation note",
+    "Preparation reuses assigned MCs without new group or move controls",
+    "CC preparation saves and opens the actual saved account view",
+    "UI preparation created exactly 25 energy and five credit accounts",
+    "One UI save created one prepared run",
+    "No dropdowns or disclosure controls",
+    "CC desktop has no horizontal overflow",
+    "Predefined bank replaces mandatory CC scenario authoring",
+    "CC reviews the bank one question at a time",
+    "Predefined bank review fits a phone",
+    "CC approves induction and the predefined bank without twelve scenarios",
+    "CC content editor fits a 768px tablet",
+    "CC approves all required packs before advance releases",
+    "New session uses advance controls rather than disabled clock-gated release buttons",
+    "Advance controls fit 1440px",
+    "Advance controls fit 768px",
+    "Advance controls fit 390px",
+    "Advance controls fit 320px",
+    "One individual release schedules the day without opening it early",
+    "Bulk confirmation names all assigned groups and the scheduled tasks",
+    "Cancelling bulk confirmation schedules no additional task",
+    "Bulk scheduling creates two session releases and eight releases for each of five groups",
+    "Successful scheduling shows a positive save notice",
+    "CC schedule is frozen after advance authorization",
+    "Player sees the future opening and cannot check in early",
+    "Advance SOD remains hidden before minute 35",
+    "Scheduled SOD opens without another MC click",
+    "Refresh keeps the saved discovery evidence and its original deadline",
+    "Forest stays hidden through the protected break",
+    "Missing peer originals block discussion despite advance release",
+    "Discussion opens after the last required original, without another MC release",
+    "Only worked example one opens at its time",
+    "Worked example two retains its separate ten-minute window"
+  ],
+  "pages": [
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nEXPEDITION COUNCIL\nDashboard\nCC02\nManage college\nCM\nExpedition setup\nCC01\nExpedition code\nCC03\nJungle events\nCC04\nExpedition records\nCC05\nProject reviews\nCC06\nPlayer monitor\nCC07\nTeam messages\nCC08\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nLeena\nCentre Command\nLog out\nDay 1\nLeena\nCentre Command\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nDaily Five pack approved for MC release.\n\nCURRENT SESSION\nVOW Day 1\n\n23 Dec, 07:55 – 23 Dec, 11:55\n\nOpen\nChange session\nManage teams and MCs\nDelete\nSession and balance rules\nOverview\nContent\nGroups\nReviews\nRewards\nDay 1 basics\nForest\nDaily Five\nDay 1 basics\nContent approval guidance\n\nYou have read-only access to this content.\n\nSchedule and content are locked because MC has opened Day 1. Saved deadlines and learner receipts must keep their original schedule.\n\nRevision 1\nPredefined bank · seven random genres per player\nClass schedule\nHandbook and SOD\nDiscovery questions\nConfigure Day 1 content\nClass date\nChoose date\nClass start time\nChoose time\nClassroom time zone\nCoordinated Universal Time — UTC (UTC)\nSaved classroom time zone. The schedule is read-only.\n\nDay 1 lasts 240 minutes. MC can schedule approved tasks in advance. Players keep their scheduled openings; SOD opens from minute 35.\n\nSaved history: revision 1. Earlier revisions are retained.\n\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to Day 1\nVOW\nVoyage of Wilderness\nVOW WORKSPACE\nVersion 2 classroom rehearsal\nBefore You Board · Version 2\nGUIDE’S LOOKOUT\nDashboard\nMC01\nManage players\nCM\nTrail objectives\nMC02\nRescue camp\nMC03\nHonour nominations\nMC04\nProject reviews\nMC05\nPlayer monitor\nMC06\nTeam messages\nMC07\nWeek 1 & Recovery\nW1\nCalendar\nC1\nAttendance\nA1\nNotifications\nN1\nVersion 2 · Day 1\nV2\nMaya\nMission Commander\nLog out\nBefore You Board\nDay 1\nMaya\nMission Commander\nVOW workspace\nVersion 2 classroom rehearsal\nVOW 2.0\n\nBEFORE YOU BOARD / DAY 1\n\nVOW 2.0 · Day 1\n\nPrepare, release and review your classroom day.\n\nRefresh\n\nMain-game browser access enabled.\n\nCURRENT SESSION\nVOW Day 1\n\n23 Dec, 06:55 – 23 Dec, 10:55\n\nOpen\nChange session\nSession and balance rules\nToday\nLearners\nReleases\nQuestions\nClose day\nGroup in view\nGroup 3\nGroup 4\nGroup 1\nGroup 2\nGroup 5\nChoose a learner\nFind learner\nGamer 01\nGroup 1\nInduction\nDiscovery\nForest\nDaily Five\nBrowser access\nMain-game browser access\n\nMatch the code shown on the learner's intended workstation. MC approval enables only that browser and replaces any previous main-game approval without resetting answers or the deadline.\n\nGamer 01 · F677A516\n\napproved\n\nRevoke browser F677A516\nVOW 2.0 · Before You Board\nVersion 1 remains a separate journey.\nSuccess\n\nMain-game browser access enabled.",
+        "alerts": []
+      }
+    },
+    {
+      "errors": [],
+      "state": {
+        "text": "Skip to activity\nVOW\nVOYAGE OF WILDERNESS\nExpedition\nWeek 1\nDay 1\nGA\nGamer 01\nPlayer · VOW 2.0\nVOW · Version 2 classroom rehearsal\nVOW Day 1\n\nDaily Five original answers submitted.\n\nYOUR EXPEDITION\nWeek 1 / Day 1\nYour energy\n5 / 5\nYour group credits\n500\nRewards\nPending\nDAY 01 · DISCOVER & CONNECT\nYour flight path\n\n9 saved milestones\n\nShow flight map\n07\nBreak\n08\nForest\n09\nPractice\n10\nDaily Five\n11\nEOD\nAll checkpoints\nCHECKPOINT 10 / 11\nSaved\nYour Daily Five\nAvailable\n\nOpens 23 Dec, 10:20 · Complete by 23 Dec, 10:35\n\nYour required acknowledgements, evidence and browser permissions still apply.\nMain-game answer session\n\nBrowser code: F677A516 · approved\n\nCHALLENGE WINDOW\n13:31\nOne group deadline · 23 Dec, 10:35\n\nAI is permitted. Joining late or changing browser does not restart the 15 minutes.\n\nQuestion 1\nQuestion 2\nQuestion 3\nQuestion 4\nQuestion 5\nReview & submit\n\n5 / 5 answers in your saved draft · markers update when you save.\n\nAnswers submitted. Review and rewards follow their own rules.\n\nDaily Five submitted 23 Dec, 10:21 · receipt 6692166e6e. Original answers preserved.\n\nQuestion 1\n\nQUIZ PRIVATE PROMPT 1: explain the fictional concept in your own words.\n\nMy own answer for question 1.\n\nQuestion 2\n\nQUIZ PRIVATE PROMPT 2: explain the fictional concept in your own words.\n\nMy own answer for question 2.\n\nQuestion 3\n\nQUIZ PRIVATE PROMPT 3: explain the fictional concept in your own words.\n\nMy own answer for question 3.\n\nQuestion 4\n\nQUIZ PRIVATE PROMPT 4: explain the fictional concept in your own words.\n\nMy own answer for question 4.\n\nQuestion 5\n\nQUIZ PRIVATE PROMPT 5: explain the fictional concept in your own words.\n\nMy own answer for question 5.\n\nAnswer review status appears after the group window closes. Answer keys stay private.\n\nSaved progress · separate Version 2 accounts\n\nHelp & Question Quest\nBase camp is with you.\nDaily Five · your saved journey\nMeet your group\nSuccess\n\nDaily Five original answers submitted.",
+        "alerts": []
+      }
+    }
+  ]
+}

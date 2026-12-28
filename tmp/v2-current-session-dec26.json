@@ -1,0 +1,148 @@
+{
+  "college": {
+    "_id": "980544aa-d457-4358-a2b4-288eedf00ef3",
+    "slug": "college-for-test",
+    "dbName": "codewild",
+    "connectionProfile": "LEGACY",
+    "status": "ACTIVE"
+  },
+  "runs": [
+    {
+      "id": "1856af7dba4022a37637655ee0a74814c060d760171a1a8de28c3ffe078e3b1c",
+      "name": "VOW Day 1",
+      "cohortId": "alpha",
+      "state": "PREPARED",
+      "timingPolicy": "scheduled-player-openings-v1",
+      "dayState": "OPEN",
+      "version": 2,
+      "schedule": {
+        "date": "2026-12-24",
+        "startTime": "16:00",
+        "timeZone": "Asia/Kolkata"
+      },
+      "approval": {
+        "by": "cmscc:b0c94c820d3d413e8331c87735becf8c",
+        "at": "2026-12-24T04:46:01.061Z"
+      },
+      "openedAt": "2026-12-24T10:30:00.000Z",
+      "sodAt": "2026-12-24T11:05:00.000Z",
+      "groups": [
+        {
+          "_id": "6bd62fed868db53b1675e37fd3edfe3be685593c2f29468e48c8ea99c4f1210c",
+          "name": "Ironclad Ops",
+          "commanderId": "usr_mc01"
+        },
+        {
+          "_id": "a3ac49b5a448343c6da832fd6193548ab43d39fce72b84eb8b2c2656dd0e62ab",
+          "name": "Quantum Forge",
+          "commanderId": "usr_mc01"
+        },
+        {
+          "_id": "1cb1ae2f9410af61226219abd5e82f5ba0228b0431ba609108155b669bbcfcd0",
+          "name": "Headless Angels",
+          "commanderId": "usr_mc01"
+        },
+        {
+          "_id": "aee11c14834b721a92fba717fb0fc1cc35a23b41ab46ffb0155026d6e2da6d18",
+          "name": "Viper Syndicate",
+          "commanderId": "usr_mc01"
+        },
+        {
+          "_id": "f3c3ee3935090cbdcb44b5aad6d7c4253c3e9db2873323a0802e840d46609e45",
+          "name": "Cyber Falcons",
+          "commanderId": "usr_mc01"
+        },
+        {
+          "_id": "7a97fc1664c3a5dd444694554e7336c6acd1d8e812b6bb5103d1bbdd3aa828d3",
+          "name": "Apex Vanguard",
+          "commanderId": "usr_mc01"
+        }
+      ],
+      "forest": {
+        "_id": "8d8a32aee723c072eb3c67aebef67a8e572eea27717c10d99142e773197d3652",
+        "packVersion": 1,
+        "state": "RELEASED"
+      },
+      "daily": {
+        "_id": "a5a1d11c79cbb86833fa2c8e8436627bacb455456a28b34bd3140367435b9456",
+        "packVersion": 6,
+        "state": "RELEASED"
+      },
+      "learners": 1,
+      "startedDiscoveries": 1,
+      "dailyAttempts": 0,
+      "authorizations": 50,
+      "releaseCounts": {
+        "ForestContent": 1,
+        "ForestRelease": 6,
+        "DailyRelease": 0,
+        "QuestRelease": 0,
+        "CompletionGroup": 0,
+        "ForestResponse": 2,
+        "QuestEntry": 0,
+        "Eod": 0,
+        "RewardState": 0
+      },
+      "learnerReceipts": [
+        {
+          "_id": "84bf4f59c0b6f4195d22b5db8a1ecc09d2bc8cb1ed66ee568da96e163d429f38",
+          "userId": "usr_g01",
+          "clockAt": "2026-12-24T10:45:50.886Z",
+          "sodAckAt": "2026-12-24T11:17:31.805Z"
+        }
+      ]
+    }
+  ],
+  "staff": [
+    {
+      "_id": "usr_mc01",
+      "name": "Commander Vikramaditya",
+      "role": "MISSION_COMMANDER"
+    },
+    {
+      "_id": "usr_cc01",
+      "name": "Balaji",
+      "role": "CENTRE_COMMAND",
+      "globalCCId": "cc_789a45c5660c4714c9ccbbf0de119566"
+    },
+    {
+      "_id": "usr_cc02",
+      "name": "Karun",
+      "role": "CENTRE_COMMAND",
+      "globalCCId": "cc_8b4db6119470239555071faabd8ff775"
+    },
+    {
+      "_id": "usr_cc03",
+      "name": "Ranjeetha",
+      "role": "CENTRE_COMMAND",
+      "globalCCId": "cc_17989b328f35f6fa1c8d7cf170a5d934"
+    },
+    {
+      "_id": "cmscc:d62461d271d4e95b22c6c6e1ade72300",
+      "cohortId": "alpha",
+      "globalCCId": "ac5cd805-f959-4ec0-bb5c-5b4774c3c559",
+      "name": "Surjith Kumar",
+      "role": "CENTRE_COMMAND"
+    },
+    {
+      "_id": "cmscc:b0c94c820d3d413e8331c87735becf8c",
+      "cohortId": "alpha",
+      "globalCCId": "cc_8b4db6119470239555071faabd8ff775",
+      "name": "Karun",
+      "role": "CENTRE_COMMAND"
+    },
+    {
+      "_id": "cmscc:edc2afc50d366e3700ae94a7681c6af9",
+      "cohortId": "alpha",
+      "globalCCId": "cc_afa5d095510158c855963b2c7e26c520",
+      "name": "Karun",
+      "role": "CENTRE_COMMAND"
+    },
+    {
+      "_id": "usr_531888a4-1230-4192-bec3-b057a09259bb",
+      "cohortId": "alpha",
+      "name": "Logesh",
+      "role": "MISSION_COMMANDER"
+    }
+  ]
+}

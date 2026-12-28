@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1920,
+    "offset": 0,
+    "iconMargin": "0px",
+    "justify": "center"
+  },
+  {
+    "width": 1440,
+    "offset": 0,
+    "iconMargin": "0px",
+    "justify": "center"
+  },
+  {
+    "width": 1280,
+    "offset": 0,
+    "iconMargin": "0px",
+    "justify": "center"
+  },
+  {
+    "width": 1024,
+    "offset": 0,
+    "iconMargin": "0px",
+    "justify": "center"
+  }
+]

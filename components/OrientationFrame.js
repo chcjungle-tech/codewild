@@ -6,16 +6,20 @@ import { requestLandscapeMode } from "@/lib/landscape-mode.js";
 import { isBubV2PortraitPage } from "@/lib/bub-v2-ui.js";
 export default function OrientationFrame({ children }) {
   const path = usePathname() || "";
-  const portraitAllowed = isBubV2PortraitPage(path);
+  const [publicWelcome, setPublicWelcome] = useState(false);
+  const portraitAllowed = isBubV2PortraitPage(path) || publicWelcome;
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const mounted = useRef(true);
   const landscapeDialog = useRef(null);
   useEffect(() => {
+    setPublicWelcome(Boolean(document.querySelector('[data-vow-welcome]')));
+  }, [path]);
+  useEffect(() => {
     const dialog = landscapeDialog.current;
     const portrait = window.matchMedia("(orientation: portrait) and (max-width: 767px), (orientation: portrait) and (max-width: 1024px) and (any-pointer: coarse)");
     const sync = () => {
-      if (!portraitAllowed && portrait.matches && !dialog.open) dialog.showModal();
+      if (!portraitAllowed && !document.querySelector('[data-vow-welcome]') && portrait.matches && !dialog.open) dialog.showModal();
       else if ((portraitAllowed || !portrait.matches) && dialog.open) dialog.close();
     };
     sync();
@@ -29,7 +33,7 @@ export default function OrientationFrame({ children }) {
   }, [portraitAllowed]);
   useEffect(() => {
     mounted.current = true;
-    if (portraitAllowed) return () => { mounted.current = false; };
+    if (portraitAllowed || document.querySelector('[data-vow-welcome]')) return () => { mounted.current = false; };
     const mobile = window.matchMedia("(any-pointer: coarse)").matches && Math.min(window.screen.width, window.screen.height) <= 1024;
     if (mobile) requestLandscapeMode({ orientation: window.screen.orientation }).then(result => {
       if (mounted.current && result === "unsupported") setStatus("Your browser cannot turn the screen automatically. Rotate your device sideways to continue.");
